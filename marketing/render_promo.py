@@ -188,6 +188,8 @@ def smear(img, amount):
 # ---------- assets ----------
 class Assets:
     def __init__(self, out):
+        if not ARABIC_FONT.is_file():
+            raise SystemExit(f"Missing Arabic font {ARABIC_FONT}; install fonts-dejavu-core")
         font = instantiateVariableFont(TTFont(ROOT / "assets/fonts/Fredoka-Latin.woff"), {"wght": 700}, inplace=True)
         font.flavor = None
         self.font_path = out / "Fredoka-Bold.ttf"
@@ -577,10 +579,11 @@ def render(out, stills):
     audio = out / "iqroqu-original-music.wav"
     soundtrack(audio)
     output = out / "iqroqu-promo-portrait-1080x1920.mp4"
+    partial = output.with_suffix(".partial.mp4")
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
                "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-i", str(audio), "-c:v", "libx264",
                "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
-               "-movflags", "+faststart", "-shortest", str(output)]
+               "-movflags", "+faststart", "-shortest", str(partial)]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
         for number in range(DURATION * FPS):
             t = number / FPS
@@ -591,6 +594,7 @@ def render(out, stills):
         encoder.stdin.close()
         if encoder.wait():
             raise RuntimeError("ffmpeg export failed")
+    partial.replace(output)
     print(output, flush=True)
 
 
