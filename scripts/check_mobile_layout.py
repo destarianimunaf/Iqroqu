@@ -11,7 +11,8 @@ from playwright.async_api import async_playwright
 
 
 SIZES = [(1440, 900), (1280, 720), (768, 1024), (390, 844), (360, 640),
-         (320, 568), (667, 375), (844, 390), (480, 320)]
+         (320, 568), (667, 375), (844, 390), (480, 320),
+         (375, 510), (375, 480), (320, 460), (375, 599), (375, 600)]
 
 MEASURE = """() => {
   const visible = e => e.getBoundingClientRect().width > 0 &&
@@ -25,7 +26,13 @@ MEASURE = """() => {
       errors.push({type: 'offscreen', element: name(e)});
     if (e.scrollHeight > e.clientHeight + 5 || e.scrollWidth > e.clientWidth + 5)
       errors.push({type: 'clipped control', element: name(e)});
+    if (e.tagName === 'BUTTON' && !e.disabled &&
+        !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)))
+      errors.push({type: 'covered hit target', element: name(e)});
   }
+  for (const e of document.querySelectorAll('.stage-island,.exam-island'))
+    if (e.scrollHeight > e.clientHeight + 5 || e.scrollWidth > e.clientWidth + 5)
+      errors.push({type: 'clipped panel', element: name(e)});
   if (document.documentElement.scrollHeight > innerHeight + 1 ||
       document.documentElement.scrollWidth > innerWidth + 1)
     errors.push({type: 'document overflow'});
@@ -70,6 +77,10 @@ async def main(args):
         await page.add_style_tag(content='*,*::before,*::after {animation:none!important;transition:none!important}')
         views = {
             'world': 'state.view="dashboard";render()',
+            'trail': 'state.category="iqro";state.view="category-home";render()',
+            'exams-3-5': 'saveAge("3-5");state.view="exams";render()',
+            'exams-6-8': 'saveAge("6-8");state.view="exams";render()',
+            'exams-9-12': 'saveAge("9-12");state.view="exams";render()',
             'settings-sound': 'pages.settings=0;state.view="pengaturan";render()',
             'settings-reset': 'pages.settings=1;state.view="pengaturan";render()',
         }

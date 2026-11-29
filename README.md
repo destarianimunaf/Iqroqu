@@ -269,7 +269,7 @@ Mencakup ketersediaan aset, audio tanpa suara Arab perangkat, urutan suku kata,
 pemutaran pelan, retry/fallback, interupsi navigasi, lanjut kartu, resume,
 localStorage, XP, streak, unlock modul, reset, bunyi tombol, dan mute terpisah.
 
-Untuk pemeriksaan geometri sembilan ukuran layar (server lokal tetap berjalan):
+Untuk pemeriksaan geometri berbagai ukuran layar (server lokal tetap berjalan):
 
 ```sh
 python3 -m pip install playwright
@@ -279,8 +279,10 @@ python3 scripts/check_mobile_layout.py
 
 Playwright hanya alat pemeriksaan, tidak dikirim ke aplikasi. Opsi `--url`
 mengarahkan pemeriksaan ke hasil deploy dan `--cdp` memakai browser yang sudah
-berjalan. Pemeriksaan mendeteksi kontrol terpotong, dock keluar layar, tabrakan
-tujuan/Raqi, dan tulisan utama terlalu kecil; bukan penilaian kualitas ilustrasi.
+berjalan. Pemeriksaan mencakup ponsel pendek sampai 320×460, semua kelompok
+ujian, serta jalur belajar. Kontrol tertutup, panel terpotong, dock keluar layar,
+tabrakan tujuan/Raqi, pergeseran saat hover, dan tulisan utama terlalu kecil
+dianggap gagal; ini bukan penilaian kualitas ilustrasi.
 
 ## Ilustrasi dan font
 
