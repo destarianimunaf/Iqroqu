@@ -36,7 +36,7 @@ const PRACTICE_LATIN = [
   "T",
   "TS",
   "J",
-  "H",
+  "Ḥ",
   "KH",
   "D",
   "DZ",

@@ -362,6 +362,7 @@ test("23 Quran surahs preserve original order, translation and intact human audi
 test("105 practice cards have bundled human syllables without changing the old path", () => {
   const { run } = app();
   assert.equal(run("APP_DATA.latihan.modules.length"), 6);
+  assert.equal(run('APP_DATA.latihan.modules.every(m=>new Set(m.kartu.map(c=>c.latin)).size===m.kartu.length)'),true,'Ha tenggorokan and Ha have distinct written answers');
   assert.equal(
     run("APP_DATA.latihan.modules.reduce((n,m)=>n+m.kartu.length,0)"),
     105,
