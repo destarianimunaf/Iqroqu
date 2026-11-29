@@ -1,0 +1,9 @@
+# Rendering source is not part of the browser application.
+/marketing/
+/scripts/
+/tests/
+/.git/
+/.github/
+/.gitignore
+/README.md
+/wrangler.jsonc

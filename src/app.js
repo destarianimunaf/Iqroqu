@@ -29,6 +29,7 @@ function render({ preserveSpeech = false } = {}) {
   else if (state.view === "exams") renderExams();
   else if (state.view === "challenge") renderChallenge();
   else if (state.view === "race") renderRace();
+  else if (state.view === "playlab") renderPlayLab();
   attachGlobalHandlers();
   updateMusicPlayback();
   updateBottomNav();
@@ -90,7 +91,8 @@ function attachGlobalHandlers() {
   );
   root.querySelectorAll("[data-activity]").forEach((button) =>
     button.addEventListener("click", () => {
-      if (button.dataset.activity === "race") openRace();
+      if (PLAYLAB_TYPES.includes(button.dataset.activity)) startPlayLab(button.dataset.activity);
+      else if (button.dataset.activity === "race") openRace();
       else if (state.view === "gamehub")
         launchActivity(button.dataset.activity, state.jilidId);
       else {
@@ -113,6 +115,7 @@ function attachGlobalHandlers() {
       else if (state.view === "challenge")
         state.view = state.challenge.returnTo;
       else if (state.view === "race") state.view = state.race.returnTo;
+      else if (state.view === "playlab") state.view = state.lab.returnTo;
       else if (state.view === "reader") state.view = "quran";
       else if (state.view === "gamehub" || state.view === "lesson")
         state.view = state.category === "quran" ? "quran" : "category-home";
@@ -142,6 +145,7 @@ window.addEventListener?.("resize", () => {
         "reader",
         "challenge",
         "race",
+        "playlab",
       ].includes(state.view)
     )
       render();

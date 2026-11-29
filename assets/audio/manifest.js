@@ -5,6 +5,12 @@ window.IQRO_AUDIO = {
     "أَ": [
       "assets/audio/letter-01-64e.mp3"
     ],
+    "أَ بَ تَ ثَ": [
+      "assets/audio/letter-01-64e.mp3",
+      "assets/audio/letter-02-64e.mp3",
+      "assets/audio/letter-03-64e.mp3",
+      "assets/audio/letter-04-64e.mp3"
+    ],
     "أَب": [
       "assets/audio/word-6134457b72080c22.mp3"
     ],
@@ -50,6 +56,15 @@ window.IQRO_AUDIO = {
     "أَنْف": [
       "assets/audio/word-c0bbca3cf57db39d.mp3"
     ],
+    "أُ": [
+      "assets/audio/letter-01-64f.mp3"
+    ],
+    "أُ بُ تُ ثُ": [
+      "assets/audio/letter-01-64f.mp3",
+      "assets/audio/letter-02-64f.mp3",
+      "assets/audio/letter-03-64f.mp3",
+      "assets/audio/letter-04-64f.mp3"
+    ],
     "أُحِبُّ الْقِرَاءَةَ": [
       "assets/audio/word-beb1e445d395c657.mp3"
     ],
@@ -61,6 +76,15 @@ window.IQRO_AUDIO = {
     ],
     "أُمّ": [
       "assets/audio/word-8ebd05c90e7c0766.mp3"
+    ],
+    "إِ": [
+      "assets/audio/letter-01-650.mp3"
+    ],
+    "إِ بِ تِ ثِ": [
+      "assets/audio/letter-01-650.mp3",
+      "assets/audio/letter-02-650.mp3",
+      "assets/audio/letter-03-650.mp3",
+      "assets/audio/letter-04-650.mp3"
     ],
     "إِصْبَع": [
       "assets/audio/word-f238f1f8ad32dd9a.mp3"
@@ -182,8 +206,20 @@ window.IQRO_AUDIO = {
     "ثَمَانِيَة": [
       "assets/audio/word-bdc0cecf75dbb948.mp3"
     ],
+    "ثُ": [
+      "assets/audio/letter-04-64f.mp3"
+    ],
+    "ثِ": [
+      "assets/audio/letter-04-650.mp3"
+    ],
     "جَ": [
       "assets/audio/letter-05-64e.mp3"
+    ],
+    "جَ حَ خَ دَ": [
+      "assets/audio/letter-05-64e.mp3",
+      "assets/audio/letter-06-64e.mp3",
+      "assets/audio/letter-07-64e.mp3",
+      "assets/audio/letter-08-64e.mp3"
     ],
     "جَبَل": [
       "assets/audio/word-6cf9f9d4f2ecfd82.mp3"
@@ -197,11 +233,23 @@ window.IQRO_AUDIO = {
     "جُ": [
       "assets/audio/letter-05-64f.mp3"
     ],
+    "جُ حُ خُ دُ": [
+      "assets/audio/letter-05-64f.mp3",
+      "assets/audio/letter-06-64f.mp3",
+      "assets/audio/letter-07-64f.mp3",
+      "assets/audio/letter-08-64f.mp3"
+    ],
     "جُبْن": [
       "assets/audio/word-b2ee9d2f503f18f1.mp3"
     ],
     "جِ": [
       "assets/audio/letter-05-650.mp3"
+    ],
+    "جِ حِ خِ دِ": [
+      "assets/audio/letter-05-650.mp3",
+      "assets/audio/letter-06-650.mp3",
+      "assets/audio/letter-07-650.mp3",
+      "assets/audio/letter-08-650.mp3"
     ],
     "حَ": [
       "assets/audio/letter-06-64e.mp3"
@@ -215,6 +263,12 @@ window.IQRO_AUDIO = {
     "حَلِيب": [
       "assets/audio/word-595d62df49326233.mp3"
     ],
+    "حُ": [
+      "assets/audio/letter-06-64f.mp3"
+    ],
+    "حِ": [
+      "assets/audio/letter-06-650.mp3"
+    ],
     "حِصَان": [
       "assets/audio/word-930dc8c9e79f5841.mp3"
     ],
@@ -224,8 +278,14 @@ window.IQRO_AUDIO = {
     "خَمْسَة": [
       "assets/audio/word-48028f7b789c669d.mp3"
     ],
+    "خُ": [
+      "assets/audio/letter-07-64f.mp3"
+    ],
     "خُبْز": [
       "assets/audio/word-25386e35c4809756.mp3"
+    ],
+    "خِ": [
+      "assets/audio/letter-07-650.mp3"
     ],
     "دَ": [
       "assets/audio/letter-08-64e.mp3"
@@ -241,6 +301,30 @@ window.IQRO_AUDIO = {
     ],
     "ذَ": [
       "assets/audio/letter-09-64e.mp3"
+    ],
+    "ذَ رَ زَ سَ": [
+      "assets/audio/letter-09-64e.mp3",
+      "assets/audio/letter-10-64e.mp3",
+      "assets/audio/letter-11-64e.mp3",
+      "assets/audio/letter-12-64e.mp3"
+    ],
+    "ذُ": [
+      "assets/audio/letter-09-64f.mp3"
+    ],
+    "ذُ رُ زُ سُ": [
+      "assets/audio/letter-09-64f.mp3",
+      "assets/audio/letter-10-64f.mp3",
+      "assets/audio/letter-11-64f.mp3",
+      "assets/audio/letter-12-64f.mp3"
+    ],
+    "ذِ": [
+      "assets/audio/letter-09-650.mp3"
+    ],
+    "ذِ رِ زِ سِ": [
+      "assets/audio/letter-09-650.mp3",
+      "assets/audio/letter-10-650.mp3",
+      "assets/audio/letter-11-650.mp3",
+      "assets/audio/letter-12-650.mp3"
     ],
     "رَ": [
       "assets/audio/letter-10-64e.mp3"
@@ -278,6 +362,12 @@ window.IQRO_AUDIO = {
     "زَهْرَة": [
       "assets/audio/word-168057bb9602f817.mp3"
     ],
+    "زُ": [
+      "assets/audio/letter-11-64f.mp3"
+    ],
+    "زِ": [
+      "assets/audio/letter-11-650.mp3"
+    ],
     "سَ": [
       "assets/audio/letter-12-64e.mp3"
     ],
@@ -314,6 +404,12 @@ window.IQRO_AUDIO = {
     "شَ": [
       "assets/audio/letter-13-64e.mp3"
     ],
+    "شَ صَ ضَ طَ": [
+      "assets/audio/letter-13-64e.mp3",
+      "assets/audio/letter-14-64e.mp3",
+      "assets/audio/letter-15-64e.mp3",
+      "assets/audio/letter-16-64e.mp3"
+    ],
     "شَجَرَة": [
       "assets/audio/word-b2eeb5cb2b519e52.mp3"
     ],
@@ -323,8 +419,26 @@ window.IQRO_AUDIO = {
     "شَمْس": [
       "assets/audio/word-ff071fd26ca9d949.mp3"
     ],
+    "شُ": [
+      "assets/audio/letter-13-64f.mp3"
+    ],
+    "شُ صُ ضُ طُ": [
+      "assets/audio/letter-13-64f.mp3",
+      "assets/audio/letter-14-64f.mp3",
+      "assets/audio/letter-15-64f.mp3",
+      "assets/audio/letter-16-64f.mp3"
+    ],
     "شُكْرًا": [
       "assets/audio/word-688e39dd4c9ff1c8.mp3"
+    ],
+    "شِ": [
+      "assets/audio/letter-13-650.mp3"
+    ],
+    "شِ صِ ضِ طِ": [
+      "assets/audio/letter-13-650.mp3",
+      "assets/audio/letter-14-650.mp3",
+      "assets/audio/letter-15-650.mp3",
+      "assets/audio/letter-16-650.mp3"
     ],
     "صَ": [
       "assets/audio/letter-14-64e.mp3"
@@ -338,8 +452,20 @@ window.IQRO_AUDIO = {
     "صَبَاحُ الْخَيْرِ": [
       "assets/audio/word-60d34eb42b60f469.mp3"
     ],
+    "صُ": [
+      "assets/audio/letter-14-64f.mp3"
+    ],
+    "صِ": [
+      "assets/audio/letter-14-650.mp3"
+    ],
     "ضَ": [
       "assets/audio/letter-15-64e.mp3"
+    ],
+    "ضُ": [
+      "assets/audio/letter-15-64f.mp3"
+    ],
+    "ضِ": [
+      "assets/audio/letter-15-650.mp3"
     ],
     "طَ": [
       "assets/audio/letter-16-64e.mp3"
@@ -347,8 +473,38 @@ window.IQRO_AUDIO = {
     "طَائِر": [
       "assets/audio/word-60dc4f7c0519a6a0.mp3"
     ],
+    "طُ": [
+      "assets/audio/letter-16-64f.mp3"
+    ],
+    "طِ": [
+      "assets/audio/letter-16-650.mp3"
+    ],
     "ظَ": [
       "assets/audio/letter-17-64e.mp3"
+    ],
+    "ظَ عَ غَ فَ": [
+      "assets/audio/letter-17-64e.mp3",
+      "assets/audio/letter-18-64e.mp3",
+      "assets/audio/letter-19-64e.mp3",
+      "assets/audio/letter-20-64e.mp3"
+    ],
+    "ظُ": [
+      "assets/audio/letter-17-64f.mp3"
+    ],
+    "ظُ عُ غُ فُ": [
+      "assets/audio/letter-17-64f.mp3",
+      "assets/audio/letter-18-64f.mp3",
+      "assets/audio/letter-19-64f.mp3",
+      "assets/audio/letter-20-64f.mp3"
+    ],
+    "ظِ": [
+      "assets/audio/letter-17-650.mp3"
+    ],
+    "ظِ عِ غِ فِ": [
+      "assets/audio/letter-17-650.mp3",
+      "assets/audio/letter-18-650.mp3",
+      "assets/audio/letter-19-650.mp3",
+      "assets/audio/letter-20-650.mp3"
     ],
     "عَ": [
       "assets/audio/letter-18-64e.mp3"
@@ -371,11 +527,23 @@ window.IQRO_AUDIO = {
     "عَيْن": [
       "assets/audio/word-7c134be8f7e56ce5.mp3"
     ],
+    "عُ": [
+      "assets/audio/letter-18-64f.mp3"
+    ],
+    "عِ": [
+      "assets/audio/letter-18-650.mp3"
+    ],
     "عِنَب": [
       "assets/audio/word-9ca02000080fc101.mp3"
     ],
     "غَ": [
       "assets/audio/letter-19-64e.mp3"
+    ],
+    "غُ": [
+      "assets/audio/letter-19-64f.mp3"
+    ],
+    "غِ": [
+      "assets/audio/letter-19-650.mp3"
     ],
     "فَ": [
       "assets/audio/letter-20-64e.mp3"
@@ -386,11 +554,23 @@ window.IQRO_AUDIO = {
     "فَم": [
       "assets/audio/word-f04934a6e5fc8f0f.mp3"
     ],
+    "فُ": [
+      "assets/audio/letter-20-64f.mp3"
+    ],
+    "فِ": [
+      "assets/audio/letter-20-650.mp3"
+    ],
     "فِيل": [
       "assets/audio/word-c2a4f86ae6648db0.mp3"
     ],
     "قَ": [
       "assets/audio/letter-21-64e.mp3"
+    ],
+    "قَ كَ لَ مَ": [
+      "assets/audio/letter-21-64e.mp3",
+      "assets/audio/letter-22-64e.mp3",
+      "assets/audio/letter-23-64e.mp3",
+      "assets/audio/letter-24-64e.mp3"
     ],
     "قَدَم": [
       "assets/audio/word-e5773fff55780b0a.mp3"
@@ -400,6 +580,24 @@ window.IQRO_AUDIO = {
     ],
     "قَمَر": [
       "assets/audio/word-778b9722bd24b9e9.mp3"
+    ],
+    "قُ": [
+      "assets/audio/letter-21-64f.mp3"
+    ],
+    "قُ كُ لُ مُ": [
+      "assets/audio/letter-21-64f.mp3",
+      "assets/audio/letter-22-64f.mp3",
+      "assets/audio/letter-23-64f.mp3",
+      "assets/audio/letter-24-64f.mp3"
+    ],
+    "قِ": [
+      "assets/audio/letter-21-650.mp3"
+    ],
+    "قِ كِ لِ مِ": [
+      "assets/audio/letter-21-650.mp3",
+      "assets/audio/letter-22-650.mp3",
+      "assets/audio/letter-23-650.mp3",
+      "assets/audio/letter-24-650.mp3"
     ],
     "قِطّ": [
       "assets/audio/word-f2272548c83c1b03.mp3"
@@ -419,6 +617,12 @@ window.IQRO_AUDIO = {
     "كَيْفَ حَالُكَ؟": [
       "assets/audio/word-bfc3c4e48bdd6c4c.mp3"
     ],
+    "كُ": [
+      "assets/audio/letter-22-64f.mp3"
+    ],
+    "كِ": [
+      "assets/audio/letter-22-650.mp3"
+    ],
     "كِتَاب": [
       "assets/audio/word-d1d4d016d7578359.mp3"
     ],
@@ -427,6 +631,12 @@ window.IQRO_AUDIO = {
     ],
     "لَا": [
       "assets/audio/word-56a4caaf2f0bf634.mp3"
+    ],
+    "لُ": [
+      "assets/audio/letter-23-64f.mp3"
+    ],
+    "لِ": [
+      "assets/audio/letter-23-650.mp3"
     ],
     "لِسَان": [
       "assets/audio/word-f502127939103fed.mp3"
@@ -470,6 +680,12 @@ window.IQRO_AUDIO = {
     "نَ": [
       "assets/audio/letter-25-64e.mp3"
     ],
+    "نَ وَ هَ يَ": [
+      "assets/audio/letter-25-64e.mp3",
+      "assets/audio/letter-26-64e.mp3",
+      "assets/audio/letter-27-64e.mp3",
+      "assets/audio/letter-28-64e.mp3"
+    ],
     "نَجْم": [
       "assets/audio/word-cee2def7e4bb95c1.mp3"
     ],
@@ -482,14 +698,32 @@ window.IQRO_AUDIO = {
     "نُ": [
       "assets/audio/letter-25-64f.mp3"
     ],
+    "نُ وُ هُ يُ": [
+      "assets/audio/letter-25-64f.mp3",
+      "assets/audio/letter-26-64f.mp3",
+      "assets/audio/letter-27-64f.mp3",
+      "assets/audio/letter-28-64f.mp3"
+    ],
     "نِ": [
       "assets/audio/letter-25-650.mp3"
+    ],
+    "نِ وِ هِ يِ": [
+      "assets/audio/letter-25-650.mp3",
+      "assets/audio/letter-26-650.mp3",
+      "assets/audio/letter-27-650.mp3",
+      "assets/audio/letter-28-650.mp3"
     ],
     "هَ": [
       "assets/audio/letter-27-64e.mp3"
     ],
     "هَذَا كِتَابِي": [
       "assets/audio/word-11d245633be47e5b.mp3"
+    ],
+    "هُ": [
+      "assets/audio/letter-27-64f.mp3"
+    ],
+    "هِ": [
+      "assets/audio/letter-27-650.mp3"
     ],
     "وَ": [
       "assets/audio/letter-26-64e.mp3"
@@ -509,11 +743,23 @@ window.IQRO_AUDIO = {
     "وَعَلَيْكُمُ السَّلَامُ": [
       "assets/audio/word-16ad3ec448dec5cf.mp3"
     ],
+    "وُ": [
+      "assets/audio/letter-26-64f.mp3"
+    ],
+    "وِ": [
+      "assets/audio/letter-26-650.mp3"
+    ],
     "يَ": [
       "assets/audio/letter-28-64e.mp3"
     ],
     "يَد": [
       "assets/audio/word-efcb3139535a8c3e.mp3"
+    ],
+    "يُ": [
+      "assets/audio/letter-28-64f.mp3"
+    ],
+    "يِ": [
+      "assets/audio/letter-28-650.mp3"
     ]
   },
   "sources": {
@@ -521,6 +767,18 @@ window.IQRO_AUDIO = {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/UK3VL2",
       "original": "1_a_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-01-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/ZUZI5N",
+      "original": "1_u_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-01-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/RQZK7N",
+      "original": "1_i_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-02-64b.mp3": {
@@ -583,6 +841,18 @@ window.IQRO_AUDIO = {
       "original": "4_tsa_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-04-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/9NYAEU",
+      "original": "4_tsu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-04-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/LRAXPM",
+      "original": "4_tsi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-05-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/XTQUEQ",
@@ -607,10 +877,34 @@ window.IQRO_AUDIO = {
       "original": "6_qa_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-06-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/CDSBBV",
+      "original": "6_qu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-06-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/EMWLWS",
+      "original": "6_qi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-07-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/RGFN8M",
       "original": "7_qho_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-07-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/DS8R0A",
+      "original": "7_qhu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-07-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/ULIKZJ",
+      "original": "7_qhi_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-08-64e.mp3": {
@@ -637,6 +931,18 @@ window.IQRO_AUDIO = {
       "original": "9_dza_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-09-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/TFK0WC",
+      "original": "9_dzu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-09-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/DHQOUO",
+      "original": "9_dzi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-10-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/D94F7M",
@@ -659,6 +965,18 @@ window.IQRO_AUDIO = {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/DTLYCW",
       "original": "11_za_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-11-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/W5F7KU",
+      "original": "11_zu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-11-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/N6JNKK",
+      "original": "11_zi_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-12-64e.mp3": {
@@ -685,10 +1003,34 @@ window.IQRO_AUDIO = {
       "original": "13_sya_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-13-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/TJUQP5",
+      "original": "13_syu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-13-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/NGOBCZ",
+      "original": "13_syi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-14-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/SG7H8R",
       "original": "14_sho_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-14-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/IQW44S",
+      "original": "14_shu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-14-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/OVUG3J",
+      "original": "14_shi_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-15-64e.mp3": {
@@ -697,10 +1039,34 @@ window.IQRO_AUDIO = {
       "original": "15_dho_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-15-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/YTNEFG",
+      "original": "15_dhu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-15-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/9XEKJT",
+      "original": "15_dhi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-16-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/IJ9ZIH",
       "original": "16_tho_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-16-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/HTGVEM",
+      "original": "16_thu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-16-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/I1EZRZ",
+      "original": "16_thi_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-17-64e.mp3": {
@@ -709,10 +1075,34 @@ window.IQRO_AUDIO = {
       "original": "17_dzho_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-17-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/MYXDJE",
+      "original": "17_dzhu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-17-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/LHLQOF",
+      "original": "17_dzhi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-18-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/JJCGVV",
       "original": "18_a_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-18-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/AVFNEV",
+      "original": "18_u_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-18-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/TZY1FX",
+      "original": "18_i_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-19-64e.mp3": {
@@ -721,10 +1111,34 @@ window.IQRO_AUDIO = {
       "original": "19_gho_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-19-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/JLYHU8",
+      "original": "19_ghu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-19-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/LHVQQD",
+      "original": "19_ghi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-20-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/8QBFEM",
       "original": "20_fa_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-20-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/ZL6HCS",
+      "original": "20_fu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-20-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/EKT2P1",
+      "original": "20_fi_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-21-64e.mp3": {
@@ -733,16 +1147,52 @@ window.IQRO_AUDIO = {
       "original": "21_qo_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-21-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/ISPB2P",
+      "original": "21_qu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-21-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/NEBPUV",
+      "original": "21_qi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-22-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/FA2BKH",
       "original": "22_ka_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-22-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/GRSHM4",
+      "original": "22_ku_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-22-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/BLCGTV",
+      "original": "22_ki_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-23-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/SRHJQI",
       "original": "23_la_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-23-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/Y79BAN",
+      "original": "23_lu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-23-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/NZY45R",
+      "original": "23_li_1_1.wav",
       "license": "CC0-1.0"
     },
     "letter-24-64e.mp3": {
@@ -787,16 +1237,52 @@ window.IQRO_AUDIO = {
       "original": "26_wa_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-26-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/MJ0EG2",
+      "original": "26_wu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-26-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/E9SBYN",
+      "original": "26_wi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-27-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/Z3INBQ",
       "original": "27_ha_1_1.wav",
       "license": "CC0-1.0"
     },
+    "letter-27-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/7UMNIM",
+      "original": "27_hu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-27-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/EH3LKY",
+      "original": "27_hi_1_1.wav",
+      "license": "CC0-1.0"
+    },
     "letter-28-64e.mp3": {
       "type": "human",
       "source": "https://doi.org/10.34820/FK2/XACWLX/0U7LJS",
       "original": "28_ya_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-28-64f.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/AUGPDW",
+      "original": "28_yu_1_1.wav",
+      "license": "CC0-1.0"
+    },
+    "letter-28-650.mp3": {
+      "type": "human",
+      "source": "https://doi.org/10.34820/FK2/XACWLX/5DI7QV",
+      "original": "28_yi_1_1.wav",
       "license": "CC0-1.0"
     },
     "prayer-01a8bd58fefe0a12.mp3": {

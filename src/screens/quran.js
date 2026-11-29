@@ -1,7 +1,7 @@
-// Pembaca enam surah utuh. Teks, arti, dan audio dibundel, bukan diambil saat main.
+// Pembaca surah utuh. Teks, arti, dan audio dibundel, bukan diambil saat main.
 function renderQuranHome() {
   const modules = APP_DATA.quran.modules;
-  setScreen(`${topbar("Taman Qur’an", true)}<div class="section-intro quran-intro"><span class="eyebrow">BISMILLAH, SATU AYAT HARI INI</span><h1>Dekat dengan Al-Qur’an</h1><p>Enam surah lengkap. Dengarkan Al-Husary, baca, lalu ulangi bersama.</p></div>
+  setScreen(`${topbar("Taman Qur’an", true)}<div class="section-intro quran-intro"><span class="eyebrow">BISMILLAH, SATU AYAT HARI INI</span><h1>Dekat dengan Al-Qur’an</h1><p>${modules.length} surah lengkap. Dengarkan Al-Husary, baca, lalu ulangi bersama.</p></div>
     <div class="surah-grid">${pageItems("surahs", modules)
       .map(
         (mod) =>

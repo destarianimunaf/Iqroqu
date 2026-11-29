@@ -1,4 +1,4 @@
-"""Bundle six complete short surahs, Indonesian meanings and original qari audio.
+"""Bundle Al-Fatihah and Ad-Duha through An-Nas with original qari audio.
 
 Uses the documented Al Quran Cloud editions API. Existing MP3s are reused by
 ayah reference; only missing whole ayahs are downloaded. No runtime API or key.
@@ -6,17 +6,29 @@ ayah reference; only missing whole ayahs are downloaded. No runtime API or key.
 import hashlib
 import json
 import unicodedata
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.alquran.cloud/v1"
-SURAHS = [1, 114, 113, 112, 108, 103]
+SURAHS = [1, 114, 113, 112, 108, 103] + [n for n in range(93, 115) if n not in (114, 113, 112, 108, 103)]
 
 
 def fetch(url):
-    with urlopen(Request(url, headers={"User-Agent": "IqroQu educational reader"}), timeout=60) as response:
-        return response.read()
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers={"User-Agent": "IqroQu educational reader"}), timeout=60) as response:
+                return response.read()
+        except Exception:
+            if attempt == 2:
+                raise
+
+
+def download_audio(audio):
+    path, url = audio
+    if not path.exists():
+        path.write_bytes(fetch(url))
 
 
 def main():
@@ -25,6 +37,9 @@ def main():
         url = f"{API}/surah/{number}/editions/quran-uthmani,id.indonesian,ar.husary"
         editions = json.loads(fetch(url))["data"]
         arabic, translation, recitation = editions
+        assert len(arabic['ayahs']) == len(translation['ayahs']) == len(recitation['ayahs']) == arabic['numberOfAyahs']
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            list(pool.map(download_audio, [(ROOT / f"assets/audio/husary-{number}-{a['numberInSurah']}.mp3", a['audio']) for a in recitation['ayahs']]))
         cards = []
         for ayah, meaning, audio in zip(arabic["ayahs"], translation["ayahs"], recitation["ayahs"]):
             assert ayah["number"] == meaning["number"] == audio["number"]

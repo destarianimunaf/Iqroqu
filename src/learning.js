@@ -95,6 +95,7 @@ function rewardChallenge(key, score, total) {
   return improvement * 3;
 }
 function launchActivity(type, moduleId) {
+  if (PLAYLAB_TYPES.includes(type)) { startPlayLab(type); return; }
   state.jilidId = moduleId;
   const starters = {
     quiz: startQuiz,

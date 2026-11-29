@@ -142,8 +142,9 @@ XP tantangan hanya bertambah ketika skor terbaik meningkat. Membuka topik atau
 mendengarkan audio tidak menandai pelajaran selesai. Lima game lama ditambah
 **Balon Bunyi** dan **Kata yang Hilang**, dengan feedback yang sama.
 
-Taman Qur’an berisi Al-Fatihah, An-Nas, Al-Falaq, Al-Ikhlas, Al-Kautsar, dan
-Al-‘Asr secara utuh (**28 ayat**). Satu ayat ditampilkan setiap layar beserta
+Taman Qur’an berisi Al-Fatihah serta Ad-Duha sampai An-Nas secara utuh
+(**23 surah, 163 ayat**). Enam surah sebelumnya tetap di posisi yang sama.
+Satu ayat ditampilkan setiap layar beserta
 arti Kemenag RI dan rekaman Al-Husary. **Coba hafalan** menyembunyikan teks;
 **Aku hafal** menandai progres secara eksplisit. Ini bukan mushaf 30 juz penuh.
 Untuk mengimpor ulang, jalankan `python3 scripts/import_quran_lessons.py`.
@@ -152,6 +153,33 @@ rekaman menyimpan referensi ayat, URL sumber, dan SHA-256 di `src/data/quran.js`
 
 Ilustrasi dunia dan Raqi baru memakai WebP (bersama-sama sekitar 252 KB).
 Tidak ada framework, video, canvas loop, runtime API, atau dependensi baru.
+
+### Latihan Iqro dan permainan tambahan
+
+**Pohon Cerita → Latihan Iqro** berisi enam topik bebas: 28 huruf fathah,
+kasrah, dan dhammah, ditambah tujuh rangkaian per harakat (**105 kartu**).
+Rangkaian adalah empat huruf **terpisah**, bukan kata bersambung atau ayat.
+Audio memakai rekaman manusia CC0 yang sama; setiap suku kata diputar berurutan.
+Data ini ada di `src/data/practice.js`, terpisah dari Jilid 1–6 sehingga ID dan
+urutan kartu/progres lama tetap utuh. Saat mengubah matriks huruf, samakan bagian
+latihan pada `scripts/generate_arabic_audio.py`, lalu regenerasi manifest audio.
+
+**Rumah Main** kini memiliki 11 variasi. Tiga tambahan khusus huruf tersedia
+langsung tanpa memilih modul: **Lampu Harakat** (bunyi a/i/u),
+**Kunang-Kunang** (cari harakat berbeda), dan **Jejak Ingatan** (ingat tiga
+huruf lalu susun dari kanan ke kiri). Jejak Ingatan dibuka pelan-pelan melalui
+tombol, bukan batas waktu; koreksi boleh diulang. XP hanya bertambah saat
+memperbaiki skor terbaik, dan tidak menandai pelajaran atau membuka jalur.
+Implementasi ada di `src/screens/playlab.js` dan `src/styles/playlab.css`;
+tidak ada timer/loop animasi baru. Ketiganya tetap memakai feedback Raqi,
+rekaman huruf, serta aturan game tanpa zoom.
+
+### Video promosi
+
+Sumber video sosial portrait **9:16** (bukan 16:9 landscape) tersedia di
+[`marketing/`](marketing/README.md): ekspor 24 detik, 1080×1920, musik original
+yang disintesis lokal, Raqi asli, dan ilustrasi anak. Renderer terpisah dari
+aplikasi; aplikasi tidak mengunduh video atau memuat dependensi render.
 
 ## Penyimpanan progres
 

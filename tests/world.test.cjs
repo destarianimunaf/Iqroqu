@@ -93,7 +93,7 @@ test("paths gate old IDs while topics and Quran remain freely explorable", () =>
     run('isModuleLocked("tajwid", APP_DATA.tajwid.modules, 1)'),
     true,
   );
-  for (const key of ["arab", "nabi", "doa", "sholat", "quran"])
+  for (const key of ["arab", "nabi", "doa", "sholat", "quran", "latihan"])
     assert.equal(
       run(`isModuleLocked('${key}', APP_DATA.${key}.modules, 1)`),
       false,
@@ -259,11 +259,11 @@ test("Quran game cards keep short verse references instead of full translations"
   assert.ok(run('root.innerHTML').includes(verse.ket), "the reader retains the complete translation");
 });
 
-test("six Quran surahs are complete, ordered, translated and backed by intact human audio", () => {
+test("23 Quran surahs preserve original order, translation and intact human audio", () => {
   const { run, storage } = app();
   const modules = JSON.parse(run("JSON.stringify(QURAN_LIBRARY.modules)"));
   assert.deepEqual(
-    modules.map((m) => [m.number, m.kartu.length]),
+    modules.slice(0, 6).map((m) => [m.number, m.kartu.length]),
     [
       [1, 7],
       [114, 6],
@@ -273,6 +273,10 @@ test("six Quran surahs are complete, ordered, translated and backed by intact hu
       [103, 3],
     ],
   );
+  assert.equal(modules.length, 23);
+  assert.equal(modules.reduce((count, mod) => count + mod.kartu.length, 0), 163);
+  assert.deepEqual(modules.map(m=>m.number).sort((a,b)=>a-b), [1, ...Array.from({length:22},(_,i)=>93+i)]);
+  assert.deepEqual(modules.slice(6).map(m=>m.kartu.length), [11,8,8,19,5,8,8,11,11,8,9,5,4,7,6,3,5]);
   for (const mod of modules)
     for (const [index, card] of mod.kartu.entries()) {
       assert.equal(card.ayah, index + 1);
@@ -302,4 +306,61 @@ test("six Quran surahs are complete, ordered, translated and backed by intact hu
   );
   run('markCardSeen("quran", "q1", 0)');
   assert.equal(run('getProgress("quran", "q1").seen.length'), 1);
+});
+
+test('105 practice cards have bundled human syllables without changing the old path', () => {
+  const { run } = app();
+  assert.equal(run('APP_DATA.latihan.modules.length'), 6);
+  assert.equal(run('APP_DATA.latihan.modules.reduce((n,m)=>n+m.kartu.length,0)'), 105);
+  assert.equal(run('APP_DATA.latihan.modules.every(m=>m.kartu.every(c=>window.IQRO_AUDIO.entries[c.arab]?.length > 0))'), true);
+  assert.equal(run('APP_DATA.latihan.modules.every(m=>m.kartu.every(c=>window.IQRO_AUDIO.entries[c.arab].every(p=>window.IQRO_AUDIO.sources[p.split("/").pop()].type==="human")))'), true);
+  run('openModule("latihan","rangkaian-u")');
+  assert.equal(run('state.view'), 'lesson');
+  assert.equal(run('getProgress("latihan","rangkaian-u").seen.length'), 0);
+  assert.equal(run('APP_DATA.iqro.modules.map(m=>m.id).join(",")'), 'i1,i2,i3,i4,i5,i6');
+});
+
+test('new letter games have unambiguous answers, guard double scores and preserve lesson progress', () => {
+  const { run, storage } = app();
+  for (const type of ['harakat','different']) {
+    run(`state.view="main";startPlayLab("${type}")`);
+    assert.equal(run('state.view'), 'playlab');
+    assert.equal(run('gameGesturesLocked()'), true);
+    assert.equal(run('state.lab.rounds.length'), 5);
+    if (type === 'different') assert.equal(run('state.lab.rounds.every(r=>r.options.filter(c=>c===r.target).length===1 && r.options[r.correct]===r.target && new Set(r.options.map(c=>c.letter)).size===1)'), true);
+    for (let i=0; i<5; i++) {
+      run('answerLab(-1)');
+      assert.equal(run('state.lab.answered'), false);
+      run('answerLab(state.lab.type==="harakat" ? state.lab.rounds[state.lab.index].options.indexOf(state.lab.rounds[state.lab.index].correct) : state.lab.rounds[state.lab.index].correct)');
+      assert.equal(run('state.lab.score'), i+1);
+      run('answerLab(0)');
+      assert.equal(run('state.lab.score'), i+1);
+      run('nextLabRound()');
+    }
+    const xp = storage.get('iqro-ceria-xp');
+    run('render()');
+    assert.equal(storage.get('iqro-ceria-xp'), xp, 'rendering results cannot award twice');
+    assert.equal(storage.has('iqro-ceria-progress-v2'), false, 'games cannot complete learning cards');
+    assert.equal(run('isModuleLocked("iqro",APP_DATA.iqro.modules,1)'), true);
+  }
+});
+
+test('memory sequence is hidden explicitly, ordered, and mistakes do not improve the best score', () => {
+  const { run, node } = app();
+  run('state.view="gamehub";startPlayLab("recall")');
+  assert.equal(run('state.lab.returnTo'), 'gamehub');
+  assert.equal(run('state.lab.rounds.every(r=>r.options.length===6 && new Set(r.options.map(c=>c.arab)).size===6 && r.sequence.every(c=>r.options.includes(c)))'), true);
+  run('answerLab(0)');
+  assert.equal(run('state.lab.picked.length'), 0, 'cannot answer while looking at the sequence');
+  node('labHide').handlers.click();
+  assert.equal(run('state.lab.reveal'), false);
+  run('answerLab(state.lab.rounds[0].options.findIndex(c=>c!==state.lab.rounds[0].sequence[0]))');
+  assert.equal(run('state.lab.picked.length'), 0);
+  for (let i=0;i<3;i++) run(`answerLab(state.lab.rounds[0].options.indexOf(state.lab.rounds[0].sequence[${i}]))`);
+  assert.equal(run('state.lab.answered'), true);
+  assert.equal(run('state.lab.score'), 0, 'a corrected round is not scored as unaided');
+  run('nextLabRound()');
+  node('labHide').handlers.click();
+  for (let i=0;i<3;i++) run(`answerLab(state.lab.rounds[1].options.indexOf(state.lab.rounds[1].sequence[${i}]))`);
+  assert.equal(run('state.lab.score'), 1);
 });

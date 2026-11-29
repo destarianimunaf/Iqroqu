@@ -47,6 +47,12 @@ async def main():
     vocabulary = re.findall(r'\{ arab: "([^"]+)"', lessons.split("const ARAB_MODULES = [")[1].split("const DOA_MODULES")[0])
     prayers = re.findall(r'\{ arab: "([^"]+)"', lessons.split("const DOA_MODULES = [")[1].split("const APP_DATA")[0])
     iqro = re.findall(r'\{ arab: "([^"]+)"', lessons.split("const IQRO_MODULES = [")[1].split("const SHOLAT_MODULES")[0])
+    # Keep this matrix in sync with src/data/practice.js. These are isolated
+    # syllables, never connected words or a substitute for Quran recitation.
+    for mark in ('َ', 'ِ', 'ُ'):
+        syllables = [('إ' if letter == 'أ' and mark == 'ِ' else letter) + mark for letter in LETTERS]
+        iqro.extend(syllables)
+        iqro.extend(' '.join(syllables[i:i + 4]) for i in range(0, len(syllables), 4))
     entries, sources = {}, {}
     # The dataset is CC0; only the isolated syllables actually used are bundled.
     metadata_cache = OUT / ".dataset.json"
@@ -56,7 +62,7 @@ async def main():
     sem = asyncio.Semaphore(8)
 
     async def native(text):
-        index = LETTERS.index(text[0]) + 1
+        index = LETTERS.index('أ' if text[0] == 'إ' else text[0]) + 1
         endings = MARKS[text[1]]
         candidates = [f for f in files if re.fullmatch(str(index) + r'_[a-z]+_1_1.wav', f['label']) and f['label'].split('_')[1].endswith(endings)]
         # Match the whole vowel ending, not 'an' when looking for 'a'.
@@ -98,7 +104,7 @@ async def main():
             sources[name]['collection'] = collection
         print(collection.title(), text, flush=True)
 
-    singles = sorted({word for text in iqro for word in text.split() if len(word) == 2 and word[0] in LETTERS and word[1] in MARKS})
+    singles = sorted({word for text in iqro for word in text.split() if len(word) == 2 and word[0] in LETTERS + 'إ' and word[1] in MARKS})
     await asyncio.gather(*(native(text) for text in singles), *(neural(text) for text in dict.fromkeys(vocabulary)), *(neural(text, 'prayers') for text in dict.fromkeys(prayers)))
     for text in iqro:
         words = text.split()

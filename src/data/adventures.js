@@ -41,7 +41,7 @@ const WORLD_DESTINATIONS = [
     id: "main",
     title: "Rumah Main",
     subtitle: "Banyak cara jadi hebat",
-    tag: "7 CARA MAIN",
+    tag: "BANYAK CARA MAIN",
     icon: "game",
     color: "#cf8e38",
     scene: "school",
@@ -161,6 +161,9 @@ const AGE_GROUPS = [
   },
 ];
 const ACTIVITY_TYPES = [
+  { id: "harakat", title: "Lampu Harakat", description: "Kelompokkan huruf ke bunyi a, i, atau u.", icon: "sun", color: "#e9bf74" },
+  { id: "different", title: "Kunang-Kunang", description: "Cari satu huruf yang harakatnya berbeda.", icon: "search", color: "#a9bf91" },
+  { id: "recall", title: "Jejak Ingatan", description: "Ingat tiga huruf, lalu susun kembali.", icon: "trail", color: "#c3add1" },
   {
     id: "race",
     title: "Lari Bintang",
@@ -220,7 +223,7 @@ const ACTIVITY_TYPES = [
 ];
 CATEGORY_META.quran = {
   label: "Taman Qur’an",
-  desc: "Enam surah lengkap, satu ayat setiap langkah",
+  desc: "Surah lengkap, satu ayat setiap langkah",
   badgeImg: IMG_CARD_IQRO,
   heroTitle: "Bersahabat dengan Al-Qur’an",
   heroDesc: "Dengar Al-Husary, baca ayatnya, dan ulangi pelan-pelan.",
