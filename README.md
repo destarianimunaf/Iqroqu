@@ -1,7 +1,7 @@
 # IqroQu
 
 Game belajar Islam untuk anak: Iqro, Qur'an, tajwid, sholat, kisah nabi, bahasa
-Arab, dan doa harian. Semua pelajaran dan lima mini-game berjalan di browser,
+Arab, dan doa harian. Semua pelajaran dan delapan mini-game berjalan di browser,
 tanpa akun, server aplikasi, framework, atau proses build.
 
 ## Menjalankan aplikasi
@@ -22,6 +22,7 @@ index.html                 Kerangka halaman dan urutan pemuatan skrip
 src/
   app.js                   Titik masuk dan perpindahan layar
   state.js                 Progres, favorit, XP, streak, dan state permainan
+  learning.js              Usia, halaman pilihan, navigasi, dan skor tantangan
   audio.js                 Pemutaran contoh suara, fallback, dan musik latar
   ui.js                    Ikon, komponen bersama, dan helper tampilan
   data/
@@ -29,23 +30,38 @@ src/
     lessons.js             Semua isi pelajaran dan urutan kartu
     images.js              Jalur ilustrasi yang dipakai tampilan
     icons.js               Nama dan pemetaan atlas ikon ilustrasi
+    world-icons.js         Ikon SVG ringan untuk dunia bergambar
+    adventures.js          Tempat tujuan, jalur/topik, usia, dan variasi permainan
+    quran.js               Enam surah utuh, arti Kemenag, dan sumber audio
+    race.js                Teman lari dan pengaturan lintasan
   screens/
-    menu.js                Beranda, pencapaian, favorit, dan pengaturan
-    lessons.js             Peta modul dan kartu belajar
+    menu.js                Pencapaian, favorit, dan ruang orang tua
+    world.js               Peta dunia, jalur bertahap, topik, dan rumah main
+    quran.js               Rak surah dan pembaca satu ayat per layar
+    challenges.js          Ujian mini usia, balon bunyi, dan kata yang hilang
+    race.js                Lari Bintang, lompatan, jeda, dan hasil lomba
+    lessons.js             Kartu belajar dan motion lanjut kartu
     games.js               Menu game, lima mini-game, dan hasil permainan
     welcome.js             Intro promosi IqroQu
   styles/
     base.css               Gaya dasar komponen
     game.css               Tema taman bermain, responsif, dan animasi
     playful.css            Atlas ikon, bentuk tombol, dan perayaan Raqi
+    world.css              Dunia ilustrasi satu layar dan layout tanpa scroll
+    race.css               Lintasan dan sprite anak untuk Lari Bintang
+    controls.css           Bentuk tombol pil dan pilihan membulat yang konsisten
+    motion.css             Intro bergerak, perayaan, dan mode kurangi gerakan
 assets/
+  fonts/                   Fredoka lokal (~35 KB) dan lisensi OFL
   images/                  Ilustrasi yang sebelumnya tertanam di HTML
   audio/                   MP3, manifest.js, dan catatan sumber rekaman
 scripts/
   generate_arabic_audio.py  Membuat ulang contoh audio
+  import_quran_lessons.py   Impor enam surah lengkap dan ayat Al-Husary
 tests/
   audio.test.cjs           Audio, lanjut kartu, dan resume pelajaran
   progress.test.cjs        Progres, XP, streak, timer, dan reset
+  race.test.cjs            Lompatan, peringkat, jeda, dan hadiah tanpa duplikasi
   static.test.cjs          Jalur berkas tampilan dan aset
   helpers/load-app.cjs     Memuat skrip dengan urutan yang sama seperti browser
 ```
@@ -56,11 +72,14 @@ tests/
 | --- | --- |
 | Kata Arab, arti, dan contoh pelajaran | `src/data/lessons.js` |
 | Judul dunia belajar dan warna kategori | `src/data/categories.js` |
+| Peta dunia, usia, jalur, topik, dan pilihan game | `src/data/adventures.js` |
 | Gambar Raqi atau ilustrasi kartu | `assets/images/` dan `src/data/images.js` |
 | Intro saat pertama buka | `src/screens/welcome.js` |
 | Tombol “Aku bisa!” dan perpindahan kartu | `src/screens/lessons.js` |
-| Warna, ukuran, tampilan HP, dan motion | `src/styles/game.css` |
-| Ikon ilustrasi dan gerak/perayaan Raqi | `src/data/icons.js` dan `src/styles/playful.css` |
+| Dunia baru, ukuran layar, dan tampilan HP | `src/styles/world.css` |
+| Ikon ilustrasi | `src/data/icons.js` dan `src/styles/playful.css` |
+| Intro dan gerak/perayaan Raqi | `src/styles/motion.css` |
+| Bentuk tombol dan pilihan | `src/styles/controls.css` |
 | Kredit footer seluruh layar | `setScreen()` di `src/ui.js` |
 | Suara dan penanganan gagal memutar | `src/audio.js` |
 
@@ -74,6 +93,54 @@ tambahan agar progres pengguna lama tidak bergeser.
 
 ## Progres pemain
 
+## Dunia satu layar
+
+Beranda adalah dunia ilustrasi orisinal dengan lima tempat: **Jejak Iqro**,
+**Taman Qur’an**, **Pohon Cerita**, **Rumah Main**, dan **Pulau Tantangan**.
+Iqro/tajwid memakai jalur bertahap; kisah nabi dan kosakata boleh dibuka bebas;
+sholat/doa menggabungkan topik dengan latihan. Tidak semuanya diubah menjadi stage.
+Daftar panjang memakai tombol halaman. Lembar latihan juga hanya menampilkan
+satu soal setiap layar. Dokumen tidak membutuhkan scroll vertikal.
+Layar pendek memakai susunan mendatar yang lebih ringkas. Dock disembunyikan
+saat bermain di layar pendek; tombol **Kembali** tetap tersedia. Pilihan doa
+panjang memakai nama topik, dan kartu memori memberi potongan bacaan bertanda
+elipsis, bukan teks lengkap yang terpotong oleh kotak. Bacaan serta audio lengkap
+tetap tersedia di pelajaran dan pembaca ayat.
+
+### Lari Bintang
+
+Pilih Adam, Zahra, atau Alya, lalu berlomba dengan dua teman virtual. Tap lintasan,
+tombol **Lompat**, atau Spasi untuk melewati empat pagar dan mengumpulkan huruf.
+Huruf yang terkumpul dibacakan memakai audio Iqro yang sudah ada dan bisa didengar
+lagi di hasil lomba. Pagar yang terlewat hanya memperlambat, tidak mengakhiri game.
+Ada jeda manual, dan pindah tab menjeda otomatis. Tombol Kembali menghentikan timer.
+
+Raqi tetap memakai berkas maskot asli, `assets/images/mascot.webp`. Tiga anak adalah
+ilustrasi orisinal dalam satu sprite WebP sekitar 135 KB, bukan pengganti Raqi atau
+karakter dari game lain. Gerak memakai dua frame CSS dan satu timer 100 ms; tidak
+ada video, canvas, pustaka game, atau permintaan API baru. Mode kurangi gerakan
+mematikan animasi sprite. XP hanya diberikan untuk peningkatan huruf yang berhasil
+dikumpulkan; permainan tidak membuka tahap atau mengubah progres kartu belajar.
+
+Ujian mini usia **3–5**, **6–8**, dan **9–12** mencampur kategori dan bentuk soal.
+Usia hanya rekomendasi, dapat diganti di **Ruang orang tua**. Hasil disimpan lokal;
+XP tantangan hanya bertambah ketika skor terbaik meningkat. Membuka topik atau
+mendengarkan audio tidak menandai pelajaran selesai. Lima game lama ditambah
+**Balon Bunyi** dan **Kata yang Hilang**, dengan feedback yang sama.
+
+Taman Qur’an berisi Al-Fatihah, An-Nas, Al-Falaq, Al-Ikhlas, Al-Kautsar, dan
+Al-‘Asr secara utuh (**28 ayat**). Satu ayat ditampilkan setiap layar beserta
+arti Kemenag RI dan rekaman Al-Husary. **Coba hafalan** menyembunyikan teks;
+**Aku hafal** menandai progres secara eksplisit. Ini bukan mushaf 30 juz penuh.
+Untuk mengimpor ulang, jalankan `python3 scripts/import_quran_lessons.py`.
+Teks sumber tidak dipotong; file audio yang sudah ada dipakai ulang. Setiap
+rekaman menyimpan referensi ayat, URL sumber, dan SHA-256 di `src/data/quran.js`.
+
+Ilustrasi dunia dan Raqi baru memakai WebP (bersama-sama sekitar 252 KB).
+Tidak ada framework, video, canvas loop, runtime API, atau dependensi baru.
+
+## Penyimpanan progres
+
 Progres, favorit, XP, musik, dan streak tersimpan di localStorage perangkat.
 Semua kunci penyimpanan lama tetap dipakai. Setiap 100 XP menaikkan level;
 misi harian menghitung 20 XP pada hari kalender yang sama. Reset di Pengaturan
@@ -81,8 +148,11 @@ juga menghapus progres misi harian.
 
 ## Motion
 
-Intro promosi tanpa suara muncul sekali per tab, bisa dilewati atau diputar
-ulang lewat **Putar intro IqroQu** di beranda. Pengaturan perangkat “kurangi
+Intro promosi tanpa suara muncul sekali per versi/tab, bisa dilewati atau diputar
+ulang lewat tombol **Intro** di beranda. Ilustrasi mengambang dan Raqi memakai
+aset lokal serta CSS, bukan unduhan video. Huruf antarmuka memakai **Fredoka**
+berlisensi OFL yang disimpan lokal; tulisan Arab tetap memakai **Amiri**.
+Pengaturan perangkat “kurangi
 gerakan” menonaktifkan animasi tanpa menyembunyikan isinya.
 
 **Aku bisa!** menyimpan kartu lalu otomatis berpindah dengan sapuan seperti air
@@ -95,23 +165,21 @@ izin suara; bila perangkat masih memblokirnya, tombol dengarkan tetap tersedia.
 
 Raqi bergerak memakai gambar yang sudah dimuat dan CSS `transform`, tanpa
 video, library animasi, atau loop JavaScript per frame. Popup **Hebat! Kamu
-bisa!** tampil singkat sebelum kartu mengalir ke langkah berikutnya. Hasil
+bisa!** tampil sekitar satu detik sebelum kartu mengalir ke langkah berikutnya. Hasil
 game juga menampilkan perayaan Raqi dan tombol **Lanjut petualangan** untuk
 membuka materi yang belum selesai, tanpa melewati kunci modul.
 
-Di HP, dock navigasi disembunyikan selama pelajaran dan permainan agar tidak
-menutupi tombol. Tombol **Kembali** tetap tersedia; dock muncul lagi di peta
-dan menu utama. Di desktop, rail navigasi tetap terlihat.
+Dock ringkas berada di bawah pada HP dan desktop. Area konten menyisakan ruang
+dock, safe area, dan footer agar tidak menutupi tombol. Tombol **Kembali** tetap tersedia.
 
-Selama pelajaran dan kelima game, pinch/double-tap serta pintasan zoom browser
-dinonaktifkan agar ketukan bermain tidak memperbesar layar. Scroll tetap bisa
-dipakai, dan zoom kembali normal saat keluar ke peta atau menu utama.
-Kelima game memakai notifikasi Raqi, gerak benar/salah, dan ikon ilustrasi yang
+Selama pelajaran dan permainan, pinch/double-tap serta pintasan zoom browser
+dinonaktifkan agar ketukan bermain tidak memperbesar layar. Zoom kembali normal
+saat keluar ke peta atau menu utama. Semua game memakai notifikasi Raqi, gerak benar/salah, dan ikon ilustrasi yang
 sama. Lembar latihan menampilkan koreksi setelah **Periksa Jawaban** ditekan;
 jawaban tidak dibocorkan saat memilih. Semua motion ini mengikuti “kurangi gerakan”.
 Di **Cocok Kartu**, pasangan yang belum cocok tetap terbuka sampai tombol
-**Coba pasangan lain** ditekan, supaya doa panjang bisa dibaca sambil scroll
-tanpa dikejar waktu. Pasangan benar tetap tersimpan otomatis.
+**Coba pasangan lain** ditekan, supaya doa panjang bisa dibaca tanpa dikejar waktu.
+Bacaan panjang memakai tiga pasang kartu yang lebih besar. Pasangan benar tetap tersimpan otomatis.
 
 ## Pelafalan dan audio
 

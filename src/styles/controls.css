@@ -1,0 +1,83 @@
+/* Shared toy controls. Large illustrated choices stay rounded, not rectangular. */
+:root {
+  --control-radius: 999px;
+  --choice-radius: 32px;
+}
+.btn,
+.hero-cta,
+.age-chip,
+.age-tab,
+.audio-tool-btn,
+.back-btn,
+.intro-start,
+.intro-skip,
+.intro-replay,
+.setting-btn,
+.setting-toggle,
+.mini-action,
+.tf-btn,
+.reader-listen,
+.quiz-opt,
+.ws-opt,
+.world-race-link {
+  border-radius: var(--control-radius);
+}
+.topic-card,
+.activity-card,
+.game-tile,
+.surah-card,
+.runner-choice,
+.match-card,
+.order-chip,
+.challenge-option {
+  border-radius: var(--choice-radius);
+}
+.race-letter { border-radius: 28px; }
+.quiz-card .speaker-btn { border-radius: 50%; }
+.btn-primary,
+.btn-ok,
+.hero-cta {
+  background: #269b86;
+  border-color: #1b786b;
+  box-shadow: 0 5px #1b786b, inset 0 2px #ffffff45;
+  color: #fff;
+}
+.btn-secondary {
+  background: #fffaf0;
+  border-color: #b8b4d5;
+  box-shadow: 0 4px #b8b4d5, inset 0 2px #fff;
+  color: #625486;
+}
+.world-welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.world-welcome-actions .intro-replay {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  min-height: 0;
+  border: 1px solid #d7c686;
+  background: #fff8d9;
+  font-size: 11px;
+  color: #6c663d;
+  box-shadow: 0 3px #cdbb7c66;
+}
+.world-welcome-actions .intro-replay .world-icon {
+  width: 16px;
+  height: 16px;
+}
+@media (max-height: 700px), (max-width: 480px) {
+  .world-welcome-actions { gap: 5px; }
+  .world-welcome-actions .intro-replay {
+    font-size: 9px;
+    padding: 5px 9px;
+  }
+}
+/* Avoid the map destinations on compact screens; age remains in parent settings. */
+@media (max-width: 340px), (max-height: 599px) and (min-width: 480px) {
+  .world-welcome-actions .age-chip { display: none; }
+}

@@ -233,23 +233,37 @@ test('failed qari audio retries local then the provider, never substituting devi
   assert.match(h.node('audioNote').innerHTML, /audioRetry/);
 });
 
+test('age listening rounds and missing-word hints share the real speaker control', () => {
+  const h = harness();
+  h.run('startAgeExam("3-5")');
+  assert.match(h.node('app').innerHTML, /id="btnSpeak"/);
+  assert.equal(h.audios[0].src, h.run('audioExamples(state.challenge.questions[0].speech)[0]'));
+  h.node('btnSpeak').handlers.click();
+  assert.equal(h.audios[0].src, h.run('audioExamples(state.challenge.questions[0].speech)[0]'));
+  h.run('startExtraActivity("missing", "quran", "q112")');
+  assert.match(h.node('app').innerHTML, /id="btnSpeak"/);
+  assert.equal(h.audios[0].src, h.run('audioExamples(state.challenge.questions[0].speech)[0]'));
+});
+
 test('map and Favorites reopen the first unread vocabulary card without changing saved progress', () => {
   const h = harness();
   h.run('saveProgress({"arab:a8":{seen:[],selesai:true},"arab:a9":{seen:[0],selesai:false}}); saveFavorites(["arab:a9"])');
   const saved = h.run('JSON.stringify(loadProgress())');
   const mapButton = h.node('map-a9');
-  mapButton.dataset.node = 'a9';
+  mapButton.dataset.openModule = 'a9';
+  mapButton.dataset.category = 'arab';
   const favoriteButton = h.node('favorite-a9');
-  favoriteButton.dataset.openCat = 'arab';
-  favoriteButton.dataset.openMod = 'a9';
+  favoriteButton.dataset.category = 'arab';
+  favoriteButton.dataset.openModule = 'a9';
+  let activeButton = mapButton;
   h.node('app').querySelectorAll = selector => {
-    if (selector === '[data-node]:not([disabled])') return [mapButton];
-    if (selector === '[data-open-cat]') return [favoriteButton];
+    if (selector === '[data-open-module]') return [activeButton];
     return [];
   };
   h.run('state.category="arab"; state.view="category-home"; render()');
   mapButton.handlers.click();
   assert.equal(h.run('state.cardIndex'), 1);
+  activeButton = favoriteButton;
   h.run('state.view="favorit"; render()');
   favoriteButton.handlers.click();
   assert.equal(h.run('state.cardIndex'), 1);
@@ -284,6 +298,34 @@ test('Aku bisa advances exactly once, cancels on navigation, and opens games aft
   assert.equal(h.run('getProgress("arab","a9").selesai'), false, 'never complete skipped cards');
 });
 
+test('the welcome motion opens, skips, and replays without missing artwork or changing progress', () => {
+  const h = harness();
+  const dialog = h.node('welcomeDialog');
+  const session = new Map();
+  h.context.document.body = h.node('body');
+  h.context.sessionStorage = {
+    getItem: key => session.get(key),
+    setItem: (key, value) => session.set(key, value),
+  };
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; dialog.onclose(); };
+  const before = h.run('JSON.stringify(loadProgress())');
+  h.run('showWelcome()');
+  assert.equal(dialog.open, true);
+  assert.ok(dialog.innerHTML.includes(h.run('IMG_MASCOT')));
+  assert.ok(!dialog.innerHTML.includes('undefined'));
+  assert.match(dialog.innerHTML, /intro-orbit orbit-book/);
+  h.node('skipIntro').handlers.click();
+  assert.equal(dialog.open, false);
+  assert.equal(session.get(h.run('WELCOME_SEEN_KEY')), '1');
+  h.run('state.view="dashboard";render()');
+  h.node('welcomeReplay').handlers.click();
+  assert.equal(dialog.open, true, 'the home button replays even after the intro was seen');
+  h.node('startIntro').handlers.click();
+  assert.equal(dialog.open, false);
+  assert.equal(h.run('JSON.stringify(loadProgress())'), before);
+});
+
 test('illustrated icons preserve Arabic content and accessible labels', () => {
   const h = harness();
   const markup = '<button aria-label="Suara ⭐ بَ" title="Putar ▶">بَ ▶ ☆</button>';
@@ -316,7 +358,7 @@ test('success continues to unread, unlocked learning without marking skipped car
 test('icon-only favorites and face-down matching controls keep accessible names', () => {
   const h = harness();
   h.run('saveFavorites(["iqro:" + APP_DATA.iqro.modules[0].id]); renderFavorit()');
-  assert.match(h.node('app').innerHTML, /class="favorit-remove" aria-label="Hapus .+ dari favorit"/);
+  assert.match(h.node('app').innerHTML, /data-remove-favorite="i1" data-category="iqro" aria-label="Hapus .+ dari favorit"/);
   h.run('state.category="iqro"; startMatch(APP_DATA.iqro.modules[0].id)');
   assert.match(h.node('app').innerHTML, /aria-label="Buka kartu 1" aria-pressed="false"/);
 });
@@ -333,6 +375,8 @@ test('worksheet corrections describe each result without relying on icon or colo
     render();
   `);
   assert.match(h.node('app').innerHTML, /Soal 1: Belum tepat\. Jawaban:/);
+  assert.doesNotMatch(h.node('app').innerHTML, /Soal 2: Benar\. Jawaban:/, 'only one question fits the viewport');
+  h.node('sheetNext').handlers.click();
   assert.match(h.node('app').innerHTML, /Soal 2: Benar\. Jawaban:/);
 });
 

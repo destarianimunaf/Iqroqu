@@ -3,56 +3,46 @@
 function renderGameHub() {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === state.jilidId);
-  const canOrder = mod.kartu.length >= 3;
-  setScreen(`
-    ${topbar(mod.judul + " · Main", true)}
-    ${mascot("Sekarang ada 5 game seru buat dicoba! Pilih salah satu yuk 🎮", "point")}
-    <div class="game-grid">
-      <button class="game-tile quiz" id="tileQuiz">
-        <div class="icon">${gameIcon(cat.quizMode === "audio" ? "sound" : "star")}</div>
-        <h3>${cat.quizLabel}</h3>
-        <p>${cat.quizDesc}</p>
-      </button>
-      <button class="game-tile match" id="tileMatch">
-        <div class="icon">${gameIcon("puzzle")}</div>
-        <h3>Cocok Kartu</h3>
-        <p>${cat.matchDesc}</p>
-      </button>
-      <button class="game-tile tf" id="tileTF">
-        <div class="icon">${gameIcon("check")}</div>
-        <h3>Benar / Salah</h3>
-        <p>Tebak cepat, pasangannya benar atau salah?</p>
-      </button>
-      <button class="game-tile order" id="tileOrder" ${canOrder ? "" : "disabled style=\"opacity:.5\""}>
-        <div class="icon">${gameIcon("list")}</div>
-        <h3>Urutkan Yuk!</h3>
-        <p>Susun kartu sesuai urutan yang benar</p>
-      </button>
-      <button class="game-tile sheet" id="tileSheet">
-        <div class="icon">${gameIcon("sheet")}</div>
-        <h3>Lembar Latihan</h3>
-        <p>Kerjakan soal-soal seperti lembar kerja beneran!</p>
-      </button>
-    </div>
-  `);
-  document.getElementById("tileQuiz").addEventListener("click", () => startQuiz(state.jilidId));
-  document.getElementById("tileMatch").addEventListener("click", () => startMatch(state.jilidId));
-  document.getElementById("tileSheet").addEventListener("click", () => startSheet(state.jilidId));
-  document.getElementById("tileTF").addEventListener("click", () => startTF(state.jilidId));
-  const tileOrder = document.getElementById("tileOrder");
-  if (canOrder) tileOrder.addEventListener("click", () => startOrder(state.jilidId));
+  const ids = {
+    quiz: "tileQuiz",
+    match: "tileMatch",
+    tf: "tileTF",
+    order: "tileOrder",
+    sheet: "tileSheet",
+  };
+  setScreen(`${topbar(mod.judul + " · Main", true)}<div class="section-intro"><span class="eyebrow">SATU TOPIK, BANYAK CARA MAIN</span><h1>Latihan jadi petualangan</h1><p>${mod.judul} · Pilih permainanmu sendiri.</p></div>
+    <div class="game-grid">${pageItems("gamehub", ACTIVITY_TYPES)
+      .map(
+        (a) =>
+          `<button class="game-tile ${a.id}" id="${ids[a.id] || "tile-" + a.id}" data-activity="${a.id}" ${a.id === "order" && mod.kartu.length < 3 ? "disabled" : ""}><div class="icon">${worldIcon(a.icon)}</div><h3>${a.id === "quiz" ? cat.quizLabel : a.title}</h3><p>${a.id === "quiz" ? cat.quizDesc : a.description}</p></button>`,
+      )
+      .join("")}</div>${pager("gamehub", ACTIVITY_TYPES.length)}`);
 }
 
 // ---------------- GAME: Susun Urutan (tap sesuai urutan asli) ----------------
 function startOrder(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
-  const n = Math.min(5, mod.kartu.length);
-  const startAt = mod.kartu.length > n ? Math.floor(Math.random() * (mod.kartu.length - n + 1)) : 0;
+  const longCards = mod.kartu.some(
+    (card) => card.arab.length > 35 || card.latin.length > 30,
+  );
+  const n = Math.min(longCards ? 3 : 5, mod.kartu.length);
+  const startAt =
+    mod.kartu.length > n
+      ? Math.floor(Math.random() * (mod.kartu.length - n + 1))
+      : 0;
   const correctOrder = Array.from({ length: n }, (_, i) => startAt + i);
   state.view = "order";
   state.jilidId = jilidId;
-  state.order = { correctOrder, display: shuffle(correctOrder), picks: [], total: n, done: false, reveal: false, xpGiven: false };
+  state.order = {
+    correctOrder,
+    display: shuffle(correctOrder),
+    picks: [],
+    total: n,
+    done: false,
+    reveal: false,
+    xpGiven: false,
+  };
   render();
 }
 function renderOrder() {
@@ -62,8 +52,16 @@ function renderOrder() {
 
   if (o.done) {
     const right = o.picks.every((idx, i) => idx === o.correctOrder[i]);
-    let stars = right ? 3 : (o.picks.filter((idx, i) => idx === o.correctOrder[i]).length >= Math.ceil(o.total / 2) ? 2 : 1);
-    if (!o.xpGiven) { addXP(o.total * 3 + stars * 2); o.xpGiven = true; }
+    let stars = right
+      ? 3
+      : o.picks.filter((idx, i) => idx === o.correctOrder[i]).length >=
+          Math.ceil(o.total / 2)
+        ? 2
+        : 1;
+    if (!o.xpGiven) {
+      addXP(o.total * 3 + stars * 2);
+      o.xpGiven = true;
+    }
     renderCelebration(mod, { stars, right, total: o.total }, "order");
     return;
   }
@@ -72,18 +70,24 @@ function renderOrder() {
     ${topbar(mod.judul + " · Urutkan", true)}
     ${mascot("Ketuk kartu sesuai urutan yang benar, dari pertama sampai terakhir ya! 🔢", "point")}
     <div class="order-tip">${o.reveal ? "Ini urutan pilihanmu:" : `Langkah ke-${o.picks.length + 1} dari ${o.total}`}</div>
-    <div class="order-grid" id="orderGrid">
-      ${o.display.map((idx) => {
-        const placedAt = o.picks.indexOf(idx);
-        const placed = placedAt !== -1;
-        let cls = placed ? "placed" : "";
-        if (o.reveal && placed) cls += placedAt === o.correctOrder.indexOf(idx) ? " right" : " wrong";
-        return `<button class="order-chip ${cls}" data-idx="${idx}" disabled>
-          <div class="oc-arab">${mod.kartu[idx].arab}</div>
-          <div class="oc-latin">${mod.kartu[idx].latin}</div>
+    <div class="order-grid" id="orderGrid" style="--order-count:${o.total}">
+      ${o.display
+        .map((idx) => {
+          const card = mod.kartu[idx];
+          const longCard = card.arab.length > 35 || card.latin.length > 30;
+          const placedAt = o.picks.indexOf(idx);
+          const placed = placedAt !== -1;
+          let cls = placed ? "placed" : "";
+          if (o.reveal && placed)
+            cls +=
+              placedAt === o.correctOrder.indexOf(idx) ? " right" : " wrong";
+          return `<button class="order-chip ${cls}" data-idx="${idx}" disabled>
+          <div class="oc-arab ${longCard ? "oc-topic" : ""}">${longCard ? learningLabel(card) : card.arab}</div>
+          ${!longCard ? `<div class="oc-latin">${card.latin}</div>` : ""}
           ${placed ? `<span class="oc-badge">${placedAt + 1}</span>` : `<span class="oc-badge">?</span>`}
         </button>`;
-      }).join("")}
+        })
+        .join("")}
     </div>
   `);
 
@@ -99,8 +103,14 @@ function renderOrder() {
         if (o.picks.length >= o.total) o.reveal = true;
         render();
         speak(mod.kartu[idx].arab);
-        showAnswerFeedback(correct, [root.querySelector(`.order-chip[data-idx="${idx}"]`)]);
-        if (o.reveal) scheduleGameStep(() => { o.done = true; render({ preserveSpeech: true }); }, 1400);
+        showAnswerFeedback(correct, [
+          root.querySelector(`.order-chip[data-idx="${idx}"]`),
+        ]);
+        if (o.reveal)
+          scheduleGameStep(() => {
+            o.done = true;
+            render({ preserveSpeech: true });
+          }, 1400);
       });
     });
   }
@@ -119,7 +129,7 @@ function startSheet(jilidId) {
   });
   state.view = "sheet";
   state.jilidId = jilidId;
-  state.sheet = { questions, submitted: false, xpGiven: false };
+  state.sheet = { questions, submitted: false, xpGiven: false, page: 0 };
   render();
 }
 function renderSheet() {
@@ -132,58 +142,95 @@ function renderSheet() {
   const persen = Math.round((benar / total) * 100);
   const bintang = persen >= 90 ? 3 : persen >= 60 ? 2 : 1;
 
-  if (s.submitted && !s.xpGiven) { addXP(benar * 3 + bintang * 2); s.xpGiven = true; }
+  if (s.submitted && !s.xpGiven) {
+    addXP(benar * 3 + bintang * 2);
+    s.xpGiven = true;
+  }
 
   const holes = Array.from({ length: 8 }, () => `<span></span>`).join("");
 
-  const rows = s.questions.map((q, i) => {
-    const kartu = mod.kartu[q.cardIdx];
-    const numCls = !s.submitted ? "" : q.chosen === q.cardIdx ? "correct" : "wrong";
-    const numIcon = !s.submitted ? String(i + 1) : q.chosen === q.cardIdx ? "✓" : "✗";
-    const opts = q.options.map((optIdx, oi) => {
-      const letter = ["A", "B", "C", "D"][oi];
-      let cls = q.chosen === optIdx ? "selected" : "";
-      if (s.submitted) {
-        if (optIdx === q.cardIdx) cls += " correct";
-        else if (q.chosen === optIdx) cls += " wrong";
-      }
-      return `<button class="ws-opt ${cls}" data-q="${i}" data-opt="${optIdx}" ${s.submitted ? "disabled" : ""}>
-        <b>${letter}.</b> ${mod.kartu[optIdx].latin}
+  const rows = s.questions
+    .slice(s.page || 0, (s.page || 0) + 1)
+    .map((q, localIndex) => {
+      const i = (s.page || 0) + localIndex;
+      const kartu = mod.kartu[q.cardIdx];
+      const numCls = !s.submitted
+        ? ""
+        : q.chosen === q.cardIdx
+          ? "correct"
+          : "wrong";
+      const numIcon = !s.submitted
+        ? String(i + 1)
+        : q.chosen === q.cardIdx
+          ? "✓"
+          : "✗";
+      const opts = q.options
+        .map((optIdx, oi) => {
+          const letter = ["A", "B", "C", "D"][oi];
+          let cls = q.chosen === optIdx ? "selected" : "";
+          if (s.submitted) {
+            if (optIdx === q.cardIdx) cls += " correct";
+            else if (q.chosen === optIdx) cls += " wrong";
+          }
+          return `<button class="ws-opt ${cls}" data-q="${i}" data-opt="${optIdx}" ${s.submitted ? "disabled" : ""}>
+        <b>${letter}.</b> ${learningLabel(mod.kartu[optIdx])}
       </button>`;
-    }).join("");
-    return `
+        })
+        .join("");
+      return `
       <div class="ws-q">
         <div class="ws-q-head">
           <span class="ws-q-num ${numCls}">${numIcon}</span>
           <span class="ws-q-arab ${arabSizeClass(kartu.arab)}">${kartu.arab}</span>
         </div>
         <div class="ws-options">${opts}</div>
-        ${s.submitted ? `<p class="ws-result">Soal ${i + 1}: ${q.chosen === q.cardIdx ? "Benar" : "Belum tepat"}. Jawaban: ${kartu.latin}</p>` : ""}
+        ${s.submitted ? `<p class="ws-result">Soal ${i + 1}: ${q.chosen === q.cardIdx ? "Benar" : "Belum tepat"}. Jawaban: ${learningLabel(kartu)}</p>` : ""}
       </div>`;
-  }).join("");
+    })
+    .join("");
 
   setScreen(`
     ${topbar(mod.judul + " · Lembar Latihan", true)}
     ${mascot(s.submitted ? "Sudah selesai dikoreksi! Lihat hasilnya di atas ya 📝" : "Kerjakan tiap nomor, lalu tekan Periksa Jawaban kalau sudah selesai semua! ✏️", "read")}
-    ${s.submitted ? `
+    ${
+      s.submitted
+        ? `
       <div class="ws-stamp">
         NILAI ${persen} ${"⭐".repeat(bintang)}${"☆".repeat(3 - bintang)}
         <div style="font-size:12px;font-weight:700;margin-top:4px">Benar ${benar} dari ${total} soal</div>
-      </div>` : ""}
+      </div>`
+        : ""
+    }
     <div class="worksheet-paper">
       <div class="worksheet-holes">${holes}</div>
       <div class="ws-title">📝 Lembar Latihan — ${mod.judul}</div>
       <div class="ws-instruction">Lingkari (tap) jawaban A/B/C/D yang paling tepat untuk tiap nomor ya!</div>
       ${rows}
     </div>
+    <div class="worksheet-pagination"><button class="round-control" id="sheetPrev" ${(s.page || 0) === 0 ? "disabled" : ""} aria-label="Soal sebelumnya">${worldIcon("left")}</button><span>Soal ${(s.page || 0) + 1} / ${total}</span><button class="round-control" id="sheetNext" ${(s.page || 0) + 1 >= total ? "disabled" : ""} aria-label="Soal berikutnya">${worldIcon("arrow")}</button></div>
     <div class="ws-submit-row">
-      ${s.submitted
-        ? `<button class="btn btn-primary" id="btnSheetUlangi">Kerjakan Lagi 🔁</button>
+      ${
+        s.submitted
+          ? `<button class="btn btn-primary" id="btnSheetUlangi">Kerjakan Lagi 🔁</button>
            <button class="btn btn-secondary" id="btnSheetGameLain" style="margin-top:10px">Main Game Lain 🎮</button>`
-        : `<button class="btn btn-ok" id="btnSheetSubmit" ${semuaTerjawab ? "" : "disabled"}>Periksa Jawaban ✓</button>
-           <p style="font-size:12px;color:#8A7F9C;font-weight:700;margin-top:8px">${semuaTerjawab ? "Semua sudah dijawab, yuk periksa!" : "Jawab semua nomor dulu ya (" + s.questions.filter(q=>q.chosen!==null).length + "/" + total + ")"}</p>`}
+          : `<button class="btn btn-ok" id="btnSheetSubmit" ${semuaTerjawab ? "" : "disabled"}>Periksa Jawaban ✓</button>
+           <p style="font-size:12px;color:#8A7F9C;font-weight:700;margin-top:8px">${semuaTerjawab ? "Semua sudah dijawab, yuk periksa!" : "Jawab semua nomor dulu ya (" + s.questions.filter((q) => q.chosen !== null).length + "/" + total + ")"}</p>`
+      }
     </div>
   `);
+
+  document.getElementById("sheetPrev").addEventListener("click", () => {
+    if (s.page > 0) {
+      s.page--;
+      render();
+    }
+  });
+  document.getElementById("sheetNext").addEventListener("click", () => {
+    if (s.page + 1 < total) {
+      s.page++;
+      render();
+    }
+  });
 
   if (!s.submitted) {
     document.querySelectorAll(".ws-opt").forEach((btn) => {
@@ -195,16 +242,30 @@ function renderSheet() {
       });
     });
     const submitBtn = document.getElementById("btnSheetSubmit");
-    if (submitBtn) submitBtn.addEventListener("click", () => {
-      if (s.submitted) return;
-      s.submitted = true;
-      render();
-      const allCorrect = s.questions.every((q) => q.chosen === q.cardIdx);
-      showAnswerFeedback(allCorrect, [], allCorrect ? "Hebat! Semua jawaban benar!" : "Sudah diperiksa. Yuk, lihat koreksinya!");
-    });
+    if (submitBtn)
+      submitBtn.addEventListener("click", () => {
+        if (s.submitted) return;
+        s.submitted = true;
+        render();
+        const allCorrect = s.questions.every((q) => q.chosen === q.cardIdx);
+        showAnswerFeedback(
+          allCorrect,
+          [],
+          allCorrect
+            ? "Hebat! Semua jawaban benar!"
+            : "Sudah diperiksa. Yuk, lihat koreksinya!",
+        );
+      });
   } else {
-    document.getElementById("btnSheetUlangi").addEventListener("click", () => startSheet(mod.id));
-    document.getElementById("btnSheetGameLain").addEventListener("click", () => { state.view = "gamehub"; render(); });
+    document
+      .getElementById("btnSheetUlangi")
+      .addEventListener("click", () => startSheet(mod.id));
+    document
+      .getElementById("btnSheetGameLain")
+      .addEventListener("click", () => {
+        state.view = "gamehub";
+        render();
+      });
   }
 }
 
@@ -226,7 +287,15 @@ function startTF(jilidId) {
   });
   state.view = "tf";
   state.jilidId = jilidId;
-  state.tf = { rounds, index: 0, score: 0, total, answered: false, hearts: 3, xpGiven: false };
+  state.tf = {
+    rounds,
+    index: 0,
+    score: 0,
+    total,
+    answered: false,
+    hearts: 3,
+    xpGiven: false,
+  };
   render();
 }
 function renderTF() {
@@ -235,8 +304,15 @@ function renderTF() {
   const t = state.tf;
   const kehabisanNyawa = t.hearts <= 0;
   if (t.index >= t.total || kehabisanNyawa) {
-    if (!t.xpGiven) { addXP(t.score * 4 + (kehabisanNyawa ? 0 : 5)); t.xpGiven = true; }
-    renderCelebration(mod, { score: t.score, total: t.total, kehabisan: kehabisanNyawa }, "tf");
+    if (!t.xpGiven) {
+      addXP(t.score * 4 + (kehabisanNyawa ? 0 : 5));
+      t.xpGiven = true;
+    }
+    renderCelebration(
+      mod,
+      { score: t.score, total: t.total, kehabisan: kehabisanNyawa },
+      "tf",
+    );
     return;
   }
 
@@ -249,9 +325,9 @@ function renderTF() {
     <div class="hearts-row" aria-label="Sisa ${t.hearts} dari 3 nyawa" style="text-align:center">${"❤️".repeat(t.hearts)}${"🤍".repeat(3 - t.hearts)}</div>
     <div class="quiz-question" style="text-align:center;margin-bottom:6px">Soal ${t.index + 1} dari ${t.total}</div>
     <div class="tf-card">
-      <div class="tf-arab">${kartu.arab}</div>
-      <div class="tf-latin">${r.shownLatin}</div>
-      <div class="tf-hint">Apakah tulisan latin di atas cocok dengan bacaan Arabnya?</div>
+      <div class="tf-arab ${arabSizeClass(kartu.arab)}">${kartu.arab}</div>
+      <div class="tf-latin">${learningLabel(mod.kartu.find((card) => card.latin === r.shownLatin))}</div>
+      <div class="tf-hint">Apakah petunjuk di atas cocok dengan bacaan Arabnya?</div>
     </div>
     <div class="tf-buttons">
       <button class="tf-btn tf-yes" data-ans="true">Benar ✅</button>
@@ -273,7 +349,11 @@ function renderTF() {
         t.hearts -= 1;
       }
       showAnswerFeedback(chosen === r.isTrue, [btn]);
-      scheduleGameStep(() => { t.index += 1; t.answered = false; render(); }, 1300);
+      scheduleGameStep(() => {
+        t.index += 1;
+        t.answered = false;
+        render();
+      }, 1300);
     });
   });
 }
@@ -286,7 +366,15 @@ function startQuiz(jilidId) {
   const pool = shuffle(mod.kartu.map((k, i) => i)).slice(0, totalSoal);
   state.view = "quiz";
   state.jilidId = jilidId;
-  state.quiz = { pool, index: 0, score: 0, total: totalSoal, answered: false, hearts: 3, xpGiven: false };
+  state.quiz = {
+    pool,
+    index: 0,
+    score: 0,
+    total: totalSoal,
+    answered: false,
+    hearts: 3,
+    xpGiven: false,
+  };
   render();
 }
 function renderQuiz() {
@@ -295,8 +383,15 @@ function renderQuiz() {
   const q = state.quiz;
   const kehabisanNyawa = q.hearts <= 0;
   if (q.index >= q.total || kehabisanNyawa) {
-    if (!q.xpGiven) { addXP(q.score * 4 + (kehabisanNyawa ? 0 : 5)); q.xpGiven = true; }
-    renderCelebration(mod, { score: q.score, total: q.total, kehabisan: kehabisanNyawa }, "quiz");
+    if (!q.xpGiven) {
+      addXP(q.score * 4 + (kehabisanNyawa ? 0 : 5));
+      q.xpGiven = true;
+    }
+    renderCelebration(
+      mod,
+      { score: q.score, total: q.total, kehabisan: kehabisanNyawa },
+      "quiz",
+    );
     return;
   }
 
@@ -314,7 +409,7 @@ function renderQuiz() {
       <div class="quiz-question">Soal ${q.index + 1} dari ${q.total}</div>
       ${isAudio ? `<button class="speaker-btn" id="btnSpeakQuiz" aria-label="Dengarkan pelafalan">${gameIcon("sound")}</button><div class="audio-source" id="quizAudioSource" hidden></div>` : `<div class="clue-box">${kartu.ket}</div>`}
       <div class="quiz-options ${isAudio ? "audio-options" : "text-options"}" id="quizOptions">
-        ${options.map((i) => `<button class="quiz-opt" data-idx="${i}">${mod.kartu[i].latin}</button>`).join("")}
+        ${options.map((i) => `<button class="quiz-opt" data-idx="${i}">${learningLabel(mod.kartu[i])}</button>`).join("")}
       </div>
       <div class="quiz-feedback" id="quizFeedback"></div>
       <div style="margin-top:10px"><span class="quiz-score">⭐ ${q.score}/${q.total}</span></div>
@@ -324,7 +419,11 @@ function renderQuiz() {
 
   if (isAudio) {
     const speakBtn = document.getElementById("btnSpeakQuiz");
-    const doSpeak = () => { stopSpeech(); speakBtn.classList.add("speaking"); speak(kartu.arab, () => speakBtn.classList.remove("speaking")); };
+    const doSpeak = () => {
+      stopSpeech();
+      speakBtn.classList.add("speaking");
+      speak(kartu.arab, () => speakBtn.classList.remove("speaking"));
+    };
     speakBtn.addEventListener("click", doSpeak);
     // The first question must start inside the game tile's tap, not a timer.
     doSpeak();
@@ -349,11 +448,17 @@ function renderQuiz() {
         q.score += 1;
       } else {
         btn.classList.add("wrong");
-        document.querySelector(`.quiz-opt[data-idx="${cardIdx}"]`).classList.add("correct");
+        document
+          .querySelector(`.quiz-opt[data-idx="${cardIdx}"]`)
+          .classList.add("correct");
         q.hearts -= 1;
       }
       showAnswerFeedback(chosen === cardIdx, [btn]);
-      scheduleGameStep(() => { q.index += 1; q.answered = false; render(); }, 1400);
+      scheduleGameStep(() => {
+        q.index += 1;
+        q.answered = false;
+        render();
+      }, 1400);
     });
   });
 }
@@ -362,7 +467,11 @@ function renderQuiz() {
 function startMatch(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
-  const n = Math.min(6, mod.kartu.length);
+  // Long prayers and verses need readable faces, not twelve tiny cards.
+  const longFaces = mod.kartu.some(
+    (card) => card.arab.length > 35 || card.latin.length > 60,
+  );
+  const n = Math.min(longFaces ? 3 : 6, mod.kartu.length);
   const chosen = shuffle(mod.kartu.map((k, i) => i)).slice(0, n);
   let cards = [];
   chosen.forEach((idx) => {
@@ -372,13 +481,23 @@ function startMatch(jilidId) {
   cards = shuffle(cards);
   state.view = "match";
   state.jilidId = jilidId;
-  state.match = { cards, flipped: [], matched: [], moves: 0, busy: false, total: n, xpGiven: false };
+  state.match = {
+    cards,
+    flipped: [],
+    matched: [],
+    moves: 0,
+    busy: false,
+    total: n,
+    xpGiven: false,
+  };
   render();
 }
 function renderMatch() {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === state.jilidId);
-  const longFaces = mod.kartu.some((card) => card.arab.length > 35 || card.latin.length > 60);
+  const longFaces = mod.kartu.some(
+    (card) => card.arab.length > 35 || card.latin.length > 60,
+  );
   const m = state.match;
 
   if (m.matched.length === m.cards.length) {
@@ -386,7 +505,10 @@ function renderMatch() {
     let stars = 1;
     if (m.moves <= maxMoves) stars = 3;
     else if (m.moves <= maxMoves + 3) stars = 2;
-    if (!m.xpGiven) { addXP(m.total * 3 + stars * 2); m.xpGiven = true; }
+    if (!m.xpGiven) {
+      addXP(m.total * 3 + stars * 2);
+      m.xpGiven = true;
+    }
     renderCelebration(mod, { moves: m.moves, stars }, "match");
     return;
   }
@@ -397,39 +519,62 @@ function renderMatch() {
     <div class="match-stats">
       <span class="pill">🔁 Langkah: ${m.moves}</span>
       <span class="pill">✅ ${m.matched.length / 2}/${m.total} pasang</span>
+      ${longFaces ? '<span class="pill">Potongan bacaan & topik</span>' : ""}
     </div>
-    ${m.reviewMismatch ? `<div class="match-review">
+    ${
+      m.reviewMismatch
+        ? `<div class="match-review">
       <p role="status">Belum cocok. Baca kedua kartu dulu, lalu coba pasangan lain.</p>
       <button class="btn btn-secondary" id="btnMatchRetry">${gameIcon("repeat")} Coba pasangan lain</button>
-    </div>` : ""}
+    </div>`
+        : ""
+    }
     <div class="match-grid${longFaces ? " long-faces" : ""}" id="matchGrid">
-      ${m.cards.map((c, pos) => {
-        const isMatched = m.matched.includes(c.uid);
-        const isFlipped = m.flipped.some((f) => f.uid === c.uid) || isMatched;
-        const label = isFlipped
-          ? (c.type === "arab" ? mod.kartu[c.idx].arab : mod.kartu[c.idx].latin)
-          : "❓";
-        const faceClass = isFlipped ? (c.type === "arab" ? "face-arab" : "face-latin") : "";
-        return `<button class="match-card ${isFlipped ? "flipped" : ""} ${isMatched ? "matched" : ""} ${faceClass}"
+      ${m.cards
+        .map((c, pos) => {
+          const card = mod.kartu[c.idx];
+          const isMatched = m.matched.includes(c.uid);
+          const isFlipped = m.flipped.some((f) => f.uid === c.uid) || isMatched;
+          // A memory tile shows an explicit excerpt, not a clipped whole prayer.
+          // Full Arabic text and recitation stay unchanged in the lesson/reader.
+          const excerpt =
+            card.arab.length > 70
+              ? card.arab.split(/\s+/).slice(0, 5).join(" ") + " …"
+              : card.arab;
+          const label = isFlipped
+            ? c.type === "arab"
+              ? excerpt
+              : learningLabel(card)
+            : "❓";
+          const faceClass = isFlipped
+            ? c.type === "arab"
+              ? "face-arab"
+              : "face-latin"
+            : "";
+          return `<button class="match-card ${isFlipped ? "flipped" : ""} ${isMatched ? "matched" : ""} ${faceClass}"
                   aria-label="${isFlipped ? label : "Buka kartu " + (pos + 1)}" aria-pressed="${isFlipped}"
                   data-pos="${pos}" ${isMatched || m.reviewMismatch ? "disabled" : ""}>${label}</button>`;
-      }).join("")}
+        })
+        .join("")}
     </div>
     <div class="audio-note hidden" id="audioNote"></div>
   `);
 
   document.querySelectorAll(".match-card").forEach((btn) => {
-    btn.addEventListener("click", () => onMatchCardClick(Number(btn.dataset.pos)));
+    btn.addEventListener("click", () =>
+      onMatchCardClick(Number(btn.dataset.pos)),
+    );
   });
   const retry = document.getElementById("btnMatchRetry");
-  if (m.reviewMismatch && retry) retry.addEventListener("click", () => {
-    m.reviewMismatch = false;
-    m.flipped = [];
-    m.busy = false;
-    render({ preserveSpeech: true });
-    const firstCard = root.querySelector(".match-card:not([disabled])");
-    if (firstCard) firstCard.focus({ preventScroll: true });
-  });
+  if (m.reviewMismatch && retry)
+    retry.addEventListener("click", () => {
+      m.reviewMismatch = false;
+      m.flipped = [];
+      m.busy = false;
+      render({ preserveSpeech: true });
+      const firstCard = root.querySelector(".match-card:not([disabled])");
+      if (firstCard) firstCard.focus({ preventScroll: true });
+    });
 }
 function onMatchCardClick(pos) {
   const m = state.match;
@@ -455,7 +600,14 @@ function onMatchCardClick(pos) {
       m.reviewMismatch = true;
       render({ preserveSpeech: true });
     }
-    showAnswerFeedback(isMatch, m.flipped.map((flipped) => root.querySelector(`.match-card[data-pos="${m.cards.indexOf(flipped)}"]`)));
+    showAnswerFeedback(
+      isMatch,
+      m.flipped.map((flipped) =>
+        root.querySelector(
+          `.match-card[data-pos="${m.cards.indexOf(flipped)}"]`,
+        ),
+      ),
+    );
     if (isMatch) {
       // Start inside the matching tap, not after the response timer: fresh
       // players on gesture-restricted devices must be activated synchronously.
@@ -471,11 +623,21 @@ function onMatchCardClick(pos) {
 }
 
 // ---------------- Celebration ----------------
-const CELEB_TITLE = { quiz: "Kuis Selesai!", match: "Semua Kartu Cocok!", order: "Urutan Selesai!", tf: "Tebakan Selesai!" };
-const CELEB_START = { quiz: startQuiz, match: startMatch, order: startOrder, tf: startTF };
+const CELEB_TITLE = {
+  quiz: "Kuis Selesai!",
+  match: "Semua Kartu Cocok!",
+  order: "Urutan Selesai!",
+  tf: "Tebakan Selesai!",
+};
+const CELEB_START = {
+  quiz: startQuiz,
+  match: startMatch,
+  order: startOrder,
+  tf: startTF,
+};
 function renderCelebration(mod, result, kind) {
   const gagalNyawa = (kind === "quiz" || kind === "tf") && result.kehabisan;
-  const title = gagalNyawa ? "Nyawa Habis!" : (CELEB_TITLE[kind] || "Selesai!");
+  const title = gagalNyawa ? "Nyawa Habis!" : CELEB_TITLE[kind] || "Selesai!";
   let desc = "";
   if (kind === "quiz" || kind === "tf") {
     desc = gagalNyawa
@@ -508,22 +670,32 @@ function renderCelebration(mod, result, kind) {
   document.getElementById("btnUlangi").addEventListener("click", () => {
     (CELEB_START[kind] || startQuiz)(mod.id);
   });
-  if (!gagalNyawa) document.getElementById("btnNextAdventure").addEventListener("click", continueLearning);
-  document.getElementById("btnGameLain").addEventListener("click", () => { state.view = "gamehub"; render(); });
-  document.getElementById("btnKeRak").addEventListener("click", () => { state.view = "category-home"; render(); });
+  if (!gagalNyawa)
+    document
+      .getElementById("btnNextAdventure")
+      .addEventListener("click", continueLearning);
+  document.getElementById("btnGameLain").addEventListener("click", () => {
+    state.view = "gamehub";
+    render();
+  });
+  document.getElementById("btnKeRak").addEventListener("click", () => {
+    state.view = "category-home";
+    render();
+  });
 }
 
 // Continue to unread learning, without unlocking or marking skipped cards.
 function continueLearning() {
   const modules = APP_DATA[state.category].modules;
-  const next = modules.find((mod, index) => !isModuleLocked(state.category, modules, index) && !getProgress(state.category, mod.id).selesai);
+  const next = modules.find(
+    (mod, index) =>
+      !isModuleLocked(state.category, modules, index) &&
+      !getProgress(state.category, mod.id).selesai,
+  );
   if (next) {
-    state.jilidId = next.id;
-    state.cardIndex = getResumeCardIndex(state.category, next.id);
-    state.view = "lesson";
+    openModule(state.category, next.id);
   } else {
-    state.view = "category-home";
+    goTo(state.category === "quran" ? "quran" : "category-home");
   }
-  render();
   window.scrollTo({ top: 0 });
 }

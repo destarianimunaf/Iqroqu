@@ -114,7 +114,7 @@ html.game-session, html.game-session body { touch-action: pan-x pan-y; }
 .celebrate-card .btn { width: 100%; margin-top: 12px; }
 .lesson-success { position: fixed; z-index: 2000; top: 50%; left: 50%; translate: -50% -50%; width: min(300px, calc(100% - 56px)); display: flex; flex-direction: column; align-items: center; padding: 12px 18px 22px; border: 5px solid white; border-radius: 30px; color: #2d6261; background: #fff9e7; box-shadow: 0 8px 0 #77be9a66, 0 20px 50px #22575633; pointer-events: none; animation: successPopup 760ms both; }
 .lesson-success[hidden] { display: none; }
-.lesson-success strong { font: 900 26px/1.2 "Baloo 2", "Nunito", sans-serif; }
+.lesson-success strong { font: 900 26px/1.2 "Fredoka", sans-serif; }
 .lesson-success small { margin-top: 6px; font-weight: 800; }
 .flashcard.card-flow-out { animation-delay: 340ms; }
 .flashcard.card-flow-out::after { animation-delay: 340ms; }
