@@ -58,9 +58,19 @@ function audioExamples(text) {
   if (recording) return [recording.clip];
   return window.IQRO_AUDIO ? window.IQRO_AUDIO.entries[text.normalize("NFC")] : null;
 }
-function audioRecording(text) {
+function audioRecording(text, reference) {
   const key = text.normalize("NFC");
-  if (typeof QURAN_LIBRARY !== "undefined" && QURAN_LIBRARY.recordings[key]) return QURAN_LIBRARY.recordings[key];
+  if (typeof QURAN_LIBRARY !== "undefined") {
+    // Repeated verse text must still play the ayah currently being read.
+    if (!reference && state.category === "quran" && state.view === "reader") {
+      const mod = APP_DATA.quran.modules.find((m) => m.id === state.jilidId);
+      reference = mod ? `${mod.number}:${state.cardIndex + 1}` : null;
+    }
+    const verse = QURAN_LIBRARY.ayahRecordings?.[reference];
+    if (verse?.sourceText.normalize("NFC") === key) return verse;
+    const firstReference = QURAN_LIBRARY.recordings[key];
+    if (firstReference) return QURAN_LIBRARY.ayahRecordings[firstReference];
+  }
   return window.IQRO_RECORDINGS ? window.IQRO_RECORDINGS.entries[key] : null;
 }
 function audioSourceLabel(text) {

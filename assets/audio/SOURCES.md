@@ -3,7 +3,7 @@
 ## Expanded Quran reader and Iqro practice
 
 `src/data/quran.js` bundles Al-Fatihah and all surahs 93–114: **23 complete
-surahs / 163 ayahs**, with unmodified Uthmani text, `id.indonesian` translation
+surahs / 164 ayahs**, with unmodified Uthmani text, `id.indonesian` translation
 and Al-Husary recitation from the editions API above. Rebuild with
 `python3 scripts/import_quran_lessons.py`. Per-ayah provenance and SHA-256 stay
 in that generated file. Existing short-surah module IDs and order are unchanged.

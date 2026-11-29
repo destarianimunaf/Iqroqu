@@ -143,9 +143,11 @@ mendengarkan audio tidak menandai pelajaran selesai. Lima game lama ditambah
 **Balon Bunyi** dan **Kata yang Hilang**, dengan feedback yang sama.
 
 Taman Qur’an berisi Al-Fatihah serta Ad-Duha sampai An-Nas secara utuh
-(**23 surah, 163 ayat**). Enam surah sebelumnya tetap di posisi yang sama.
+(**23 surah, 164 ayat**). Enam surah sebelumnya tetap di posisi yang sama.
 Satu ayat ditampilkan setiap layar beserta
-arti Kemenag RI dan rekaman Al-Husary. **Coba hafalan** menyembunyikan teks;
+arti Kemenag RI dan rekaman Al-Husary. **Coba hafalan** menyembunyikan teks.
+Pada layar pendek, **Arti** membuka terjemahan per halaman agar ayat tetap
+utuh dan tulisan tidak dipaksa mengecil atau terpotong.
 **Aku hafal** menandai progres secara eksplisit. Ini bukan mushaf 30 juz penuh.
 Untuk mengimpor ulang, jalankan `python3 scripts/import_quran_lessons.py`.
 Teks sumber tidak dipotong; file audio yang sudah ada dipakai ulang. Setiap

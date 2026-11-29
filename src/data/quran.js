@@ -1240,7 +1240,172 @@ const QURAN_LIBRARY = {
     }
   ],
   "recordings": {
-    "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ": {
+    "﻿بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ": "1:1",
+    "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ": "1:2",
+    "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ": "1:3",
+    "مَٰلِكِ يَوْمِ ٱلدِّينِ": "1:4",
+    "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ": "1:5",
+    "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ": "1:6",
+    "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ": "1:7",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ": "114:1",
+    "مَلِكِ ٱلنَّاسِ": "114:2",
+    "إِلَٰهِ ٱلنَّاسِ": "114:3",
+    "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ": "114:4",
+    "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ": "114:5",
+    "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ": "114:6",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ": "113:1",
+    "مِن شَرِّ مَا خَلَقَ": "113:2",
+    "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ": "113:3",
+    "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ": "113:4",
+    "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ": "113:5",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ": "112:1",
+    "ٱللَّهُ ٱلصَّمَدُ": "112:2",
+    "لَمْ يَلِدْ وَلَمْ يُولَدْ": "112:3",
+    "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ": "112:4",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ": "108:1",
+    "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ": "108:2",
+    "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ": "108:3",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ": "103:1",
+    "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ": "103:2",
+    "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ": "103:3",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلضُّحَىٰ": "93:1",
+    "وَٱلَّيْلِ إِذَا سَجَىٰ": "93:2",
+    "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ": "93:3",
+    "وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ مِنَ ٱلْأُولَىٰ": "93:4",
+    "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ": "93:5",
+    "أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ": "93:6",
+    "وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ": "93:7",
+    "وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ": "93:8",
+    "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ": "93:9",
+    "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ": "93:10",
+    "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ": "93:11",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ": "94:1",
+    "وَوَضَعْنَا عَنكَ وِزْرَكَ": "94:2",
+    "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ": "94:3",
+    "وَرَفَعْنَا لَكَ ذِكْرَكَ": "94:4",
+    "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا": "94:5",
+    "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا": "94:6",
+    "فَإِذَا فَرَغْتَ فَٱنصَبْ": "94:7",
+    "وَإِلَىٰ رَبِّكَ فَٱرْغَب": "94:8",
+    "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلتِّينِ وَٱلزَّيْتُونِ": "95:1",
+    "وَطُورِ سِينِينَ": "95:2",
+    "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ": "95:3",
+    "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍۢ": "95:4",
+    "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ": "95:5",
+    "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ": "95:6",
+    "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ": "95:7",
+    "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ": "95:8",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ": "96:1",
+    "خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ": "96:2",
+    "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ": "96:3",
+    "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ": "96:4",
+    "عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ": "96:5",
+    "كَلَّآ إِنَّ ٱلْإِنسَٰنَ لَيَطْغَىٰٓ": "96:6",
+    "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ": "96:7",
+    "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ": "96:8",
+    "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ": "96:9",
+    "عَبْدًا إِذَا صَلَّىٰٓ": "96:10",
+    "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ": "96:11",
+    "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ": "96:12",
+    "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ": "96:13",
+    "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ": "96:14",
+    "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ": "96:15",
+    "نَاصِيَةٍۢ كَٰذِبَةٍ خَاطِئَةٍۢ": "96:16",
+    "فَلْيَدْعُ نَادِيَهُۥ": "96:17",
+    "سَنَدْعُ ٱلزَّبَانِيَةَ": "96:18",
+    "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩": "96:19",
+    "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ": "97:1",
+    "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ": "97:2",
+    "لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ": "97:3",
+    "تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍۢ": "97:4",
+    "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ": "97:5",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ": "98:1",
+    "رَسُولٌۭ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًۭا مُّطَهَّرَةًۭ": "98:2",
+    "فِيهَا كُتُبٌۭ قَيِّمَةٌۭ": "98:3",
+    "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ": "98:4",
+    "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ": "98:5",
+    "إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَٰلِدِينَ فِيهَآ ۚ أُو۟لَٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ": "98:6",
+    "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ": "98:7",
+    "جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّٰتُ عَدْنٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًۭا ۖ رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ": "98:8",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا": "99:1",
+    "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا": "99:2",
+    "وَقَالَ ٱلْإِنسَٰنُ مَا لَهَا": "99:3",
+    "يَوْمَئِذٍۢ تُحَدِّثُ أَخْبَارَهَا": "99:4",
+    "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا": "99:5",
+    "يَوْمَئِذٍۢ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًۭا لِّيُرَوْا۟ أَعْمَٰلَهُمْ": "99:6",
+    "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ": "99:7",
+    "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ": "99:8",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَٰدِيَٰتِ ضَبْحًۭا": "100:1",
+    "فَٱلْمُورِيَٰتِ قَدْحًۭا": "100:2",
+    "فَٱلْمُغِيرَٰتِ صُبْحًۭا": "100:3",
+    "فَأَثَرْنَ بِهِۦ نَقْعًۭا": "100:4",
+    "فَوَسَطْنَ بِهِۦ جَمْعًا": "100:5",
+    "إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌۭ": "100:6",
+    "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌۭ": "100:7",
+    "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ": "100:8",
+    "۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ": "100:9",
+    "وَحُصِّلَ مَا فِى ٱلصُّدُورِ": "100:10",
+    "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍۢ لَّخَبِيرٌۢ": "100:11",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْقَارِعَةُ": "101:1",
+    "مَا ٱلْقَارِعَةُ": "101:2",
+    "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ": "101:3",
+    "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ": "101:4",
+    "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ": "101:5",
+    "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ": "101:6",
+    "فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ": "101:7",
+    "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ": "101:8",
+    "فَأُمُّهُۥ هَاوِيَةٌۭ": "101:9",
+    "وَمَآ أَدْرَىٰكَ مَا هِيَهْ": "101:10",
+    "نَارٌ حَامِيَةٌۢ": "101:11",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلْهَىٰكُمُ ٱلتَّكَاثُرُ": "102:1",
+    "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ": "102:2",
+    "كَلَّا سَوْفَ تَعْلَمُونَ": "102:3",
+    "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ": "102:4",
+    "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ": "102:5",
+    "لَتَرَوُنَّ ٱلْجَحِيمَ": "102:6",
+    "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ": "102:7",
+    "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ": "102:8",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَيْلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ": "104:1",
+    "ٱلَّذِى جَمَعَ مَالًۭا وَعَدَّدَهُۥ": "104:2",
+    "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ": "104:3",
+    "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ": "104:4",
+    "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ": "104:5",
+    "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ": "104:6",
+    "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ": "104:7",
+    "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌۭ": "104:8",
+    "فِى عَمَدٍۢ مُّمَدَّدَةٍۭ": "104:9",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ": "105:1",
+    "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ": "105:2",
+    "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ": "105:3",
+    "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ": "105:4",
+    "فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ": "105:5",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ لِإِيلَٰفِ قُرَيْشٍ": "106:1",
+    "إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ": "106:2",
+    "فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ": "106:3",
+    "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ": "106:4",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ": "107:1",
+    "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ": "107:2",
+    "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ": "107:3",
+    "فَوَيْلٌۭ لِّلْمُصَلِّينَ": "107:4",
+    "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ": "107:5",
+    "ٱلَّذِينَ هُمْ يُرَآءُونَ": "107:6",
+    "وَيَمْنَعُونَ ٱلْمَاعُونَ": "107:7",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ": "109:1",
+    "لَآ أَعْبُدُ مَا تَعْبُدُونَ": "109:2",
+    "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ": "109:3",
+    "وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ": "109:4",
+    "لَكُمْ دِينُكُمْ وَلِىَ دِينِ": "109:6",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ": "110:1",
+    "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا": "110:2",
+    "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا": "110:3",
+    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ": "111:1",
+    "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ": "111:2",
+    "سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ": "111:3",
+    "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ": "111:4",
+    "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ": "111:5"
+  },
+  "ayahRecordings": {
+    "1:1": {
       "clip": "assets/audio/husary-1-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/1.mp3",
       "provider": "Al Quran Cloud",
@@ -1251,7 +1416,7 @@ const QURAN_LIBRARY = {
       "sha256": "74bedd2a73d9c49a6b80c7113cb20724ac18fac9e458b479bd6d9b96131098c4",
       "prefixedBasmala": false
     },
-    "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ": {
+    "1:2": {
       "clip": "assets/audio/husary-1-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/2.mp3",
       "provider": "Al Quran Cloud",
@@ -1262,7 +1427,7 @@ const QURAN_LIBRARY = {
       "sha256": "621daf46a50e4cd1d6ab452dcc719b6684d703122d59e16390ff2579ca3063a7",
       "prefixedBasmala": false
     },
-    "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ": {
+    "1:3": {
       "clip": "assets/audio/husary-1-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/3.mp3",
       "provider": "Al Quran Cloud",
@@ -1273,7 +1438,7 @@ const QURAN_LIBRARY = {
       "sha256": "c4b32923b008a6a435473c98e344f6efbf12a214ab4e0743fc518340873f0645",
       "prefixedBasmala": false
     },
-    "مَٰلِكِ يَوْمِ ٱلدِّينِ": {
+    "1:4": {
       "clip": "assets/audio/husary-1-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/4.mp3",
       "provider": "Al Quran Cloud",
@@ -1284,7 +1449,7 @@ const QURAN_LIBRARY = {
       "sha256": "c0462704cb831076243ee31cf36981867c4152e22aa5747608f294dfb5fbe13a",
       "prefixedBasmala": false
     },
-    "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ": {
+    "1:5": {
       "clip": "assets/audio/husary-1-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/5.mp3",
       "provider": "Al Quran Cloud",
@@ -1295,7 +1460,7 @@ const QURAN_LIBRARY = {
       "sha256": "65e7ccaf385ae9f5541e5db576a01dd607ba48e694f02b577c72eeddce215f10",
       "prefixedBasmala": false
     },
-    "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ": {
+    "1:6": {
       "clip": "assets/audio/husary-1-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6.mp3",
       "provider": "Al Quran Cloud",
@@ -1306,7 +1471,7 @@ const QURAN_LIBRARY = {
       "sha256": "6609f16eb1f2aa9af7ec789b3f990dd1ecb4ef1f1a3b99993875b1418d02f126",
       "prefixedBasmala": false
     },
-    "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ": {
+    "1:7": {
       "clip": "assets/audio/husary-1-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/7.mp3",
       "provider": "Al Quran Cloud",
@@ -1317,7 +1482,7 @@ const QURAN_LIBRARY = {
       "sha256": "0454f21794633bd17d944de14d4820c0c9ca0c34d6891a1e4a3536b8ef21ada5",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ": {
+    "114:1": {
       "clip": "assets/audio/husary-114-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6231.mp3",
       "provider": "Al Quran Cloud",
@@ -1328,7 +1493,7 @@ const QURAN_LIBRARY = {
       "sha256": "cb100cc6c9e55b68b0e42818b720c2f2ddebd63137b8ad29305cec62765d45a1",
       "prefixedBasmala": true
     },
-    "مَلِكِ ٱلنَّاسِ": {
+    "114:2": {
       "clip": "assets/audio/husary-114-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6232.mp3",
       "provider": "Al Quran Cloud",
@@ -1339,7 +1504,7 @@ const QURAN_LIBRARY = {
       "sha256": "b087bc7c9dd2f02b6127970ff2b8af9c3d89834c897425950b7f9b8e08826ee5",
       "prefixedBasmala": false
     },
-    "إِلَٰهِ ٱلنَّاسِ": {
+    "114:3": {
       "clip": "assets/audio/husary-114-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6233.mp3",
       "provider": "Al Quran Cloud",
@@ -1350,7 +1515,7 @@ const QURAN_LIBRARY = {
       "sha256": "93f11784172d97701a306e0a0e939e6365570275fc06714ee16032eb1fb2ce16",
       "prefixedBasmala": false
     },
-    "مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ": {
+    "114:4": {
       "clip": "assets/audio/husary-114-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6234.mp3",
       "provider": "Al Quran Cloud",
@@ -1361,7 +1526,7 @@ const QURAN_LIBRARY = {
       "sha256": "26b3c0cc2852b4e0e4d2b023d860acf4aea34efe1c9ec03026dbffd05101545d",
       "prefixedBasmala": false
     },
-    "ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ": {
+    "114:5": {
       "clip": "assets/audio/husary-114-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6235.mp3",
       "provider": "Al Quran Cloud",
@@ -1372,7 +1537,7 @@ const QURAN_LIBRARY = {
       "sha256": "caf92b2464e7175cb2f920e2508edaf65794085e15719366fd0f0219e526b098",
       "prefixedBasmala": false
     },
-    "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ": {
+    "114:6": {
       "clip": "assets/audio/husary-114-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6236.mp3",
       "provider": "Al Quran Cloud",
@@ -1383,7 +1548,7 @@ const QURAN_LIBRARY = {
       "sha256": "98362b0dec00996306fe897b3cfb43ac8fdde45b10c227ee2638081c51781108",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ": {
+    "113:1": {
       "clip": "assets/audio/husary-113-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6226.mp3",
       "provider": "Al Quran Cloud",
@@ -1394,7 +1559,7 @@ const QURAN_LIBRARY = {
       "sha256": "6a67020b9e254654e6d5c22c6faf223822fb2873657644667dbf3ef608c0b9c3",
       "prefixedBasmala": true
     },
-    "مِن شَرِّ مَا خَلَقَ": {
+    "113:2": {
       "clip": "assets/audio/husary-113-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6227.mp3",
       "provider": "Al Quran Cloud",
@@ -1405,7 +1570,7 @@ const QURAN_LIBRARY = {
       "sha256": "0447c5c61bed3ce245a48c8ca16117ea34e3b55f4dfff4d090f77a7bda7b4c78",
       "prefixedBasmala": false
     },
-    "وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ": {
+    "113:3": {
       "clip": "assets/audio/husary-113-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6228.mp3",
       "provider": "Al Quran Cloud",
@@ -1416,7 +1581,7 @@ const QURAN_LIBRARY = {
       "sha256": "fc4d283d13941e0dacbdef9daac75a25f9bd016ef8cd2fb86da0deed0aac378a",
       "prefixedBasmala": false
     },
-    "وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ": {
+    "113:4": {
       "clip": "assets/audio/husary-113-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6229.mp3",
       "provider": "Al Quran Cloud",
@@ -1427,7 +1592,7 @@ const QURAN_LIBRARY = {
       "sha256": "39411a7dec1943721eaad5052a23c651f86bdcd2406bd8fe60ef9d84f0a68a7b",
       "prefixedBasmala": false
     },
-    "وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ": {
+    "113:5": {
       "clip": "assets/audio/husary-113-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6230.mp3",
       "provider": "Al Quran Cloud",
@@ -1438,7 +1603,7 @@ const QURAN_LIBRARY = {
       "sha256": "378494e738feb895d0c5b1b5c7dd4b773ee213353b9d1da01200e196c38baea3",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ": {
+    "112:1": {
       "clip": "assets/audio/husary-112-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6222.mp3",
       "provider": "Al Quran Cloud",
@@ -1449,7 +1614,7 @@ const QURAN_LIBRARY = {
       "sha256": "82490778557bf37e62ee61e4a7af14dab26b9d814dda3d5807afc79e9806e564",
       "prefixedBasmala": true
     },
-    "ٱللَّهُ ٱلصَّمَدُ": {
+    "112:2": {
       "clip": "assets/audio/husary-112-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6223.mp3",
       "provider": "Al Quran Cloud",
@@ -1460,7 +1625,7 @@ const QURAN_LIBRARY = {
       "sha256": "a92be1f40341efeb5326e220994653f46fe4ab800e78eba69e5db26f69a8d6b0",
       "prefixedBasmala": false
     },
-    "لَمْ يَلِدْ وَلَمْ يُولَدْ": {
+    "112:3": {
       "clip": "assets/audio/husary-112-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6224.mp3",
       "provider": "Al Quran Cloud",
@@ -1471,7 +1636,7 @@ const QURAN_LIBRARY = {
       "sha256": "3dff67f6b5bd648460fd75a98252e31f670ee86d7b2e5ef5e14615ed9fd1aa1c",
       "prefixedBasmala": false
     },
-    "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ": {
+    "112:4": {
       "clip": "assets/audio/husary-112-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6225.mp3",
       "provider": "Al Quran Cloud",
@@ -1482,7 +1647,7 @@ const QURAN_LIBRARY = {
       "sha256": "3d4c495f51ca8506d2bb12eedb3068b1c575f04b2e6b544d68f7601f1e0a1565",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ": {
+    "108:1": {
       "clip": "assets/audio/husary-108-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6205.mp3",
       "provider": "Al Quran Cloud",
@@ -1493,7 +1658,7 @@ const QURAN_LIBRARY = {
       "sha256": "57aeae39aad4cfb692f69c0ba98744a593c4c12158935ed27a18db3d283b3744",
       "prefixedBasmala": true
     },
-    "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ": {
+    "108:2": {
       "clip": "assets/audio/husary-108-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6206.mp3",
       "provider": "Al Quran Cloud",
@@ -1504,7 +1669,7 @@ const QURAN_LIBRARY = {
       "sha256": "8f9304aea9d7e392753c6f47d16febc044cfbdb91db6e6b7c5546232f577e1c5",
       "prefixedBasmala": false
     },
-    "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ": {
+    "108:3": {
       "clip": "assets/audio/husary-108-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6207.mp3",
       "provider": "Al Quran Cloud",
@@ -1515,7 +1680,7 @@ const QURAN_LIBRARY = {
       "sha256": "6aac888ba631760bb8cfee8044828dfae7b6deea1edc8e73b2677bad34ffb4d5",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَصْرِ": {
+    "103:1": {
       "clip": "assets/audio/husary-103-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6177.mp3",
       "provider": "Al Quran Cloud",
@@ -1526,7 +1691,7 @@ const QURAN_LIBRARY = {
       "sha256": "8a792410e111ddf4396076c0b8200db40f7c6ed7ae2006b5f4f140ce563a3146",
       "prefixedBasmala": true
     },
-    "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ": {
+    "103:2": {
       "clip": "assets/audio/husary-103-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6178.mp3",
       "provider": "Al Quran Cloud",
@@ -1537,7 +1702,7 @@ const QURAN_LIBRARY = {
       "sha256": "860eff25ac0bbf67747b56aba5a6de0bbbee0db7ec2797752e03b89bb1e8088e",
       "prefixedBasmala": false
     },
-    "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ": {
+    "103:3": {
       "clip": "assets/audio/husary-103-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6179.mp3",
       "provider": "Al Quran Cloud",
@@ -1548,7 +1713,7 @@ const QURAN_LIBRARY = {
       "sha256": "3a0312ff3fb66ddf945a0fe241d1cda844076e3e07ba63d90c4f15348277b822",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلضُّحَىٰ": {
+    "93:1": {
       "clip": "assets/audio/husary-93-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6080.mp3",
       "provider": "Al Quran Cloud",
@@ -1559,7 +1724,7 @@ const QURAN_LIBRARY = {
       "sha256": "7bdb17efa5e360ae84449fe9036fa5a518e31c8ba48f4228856ac2a50fcb1422",
       "prefixedBasmala": true
     },
-    "وَٱلَّيْلِ إِذَا سَجَىٰ": {
+    "93:2": {
       "clip": "assets/audio/husary-93-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6081.mp3",
       "provider": "Al Quran Cloud",
@@ -1570,7 +1735,7 @@ const QURAN_LIBRARY = {
       "sha256": "c66ad0754d9ffee055483d5dfb2cba7a217ad0d6aad49ffe9405161fe81770d2",
       "prefixedBasmala": false
     },
-    "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ": {
+    "93:3": {
       "clip": "assets/audio/husary-93-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6082.mp3",
       "provider": "Al Quran Cloud",
@@ -1581,7 +1746,7 @@ const QURAN_LIBRARY = {
       "sha256": "80b2ec654903dcb1491048accdfdbe16dd64a84e794ab4e81cf172ffa20a5797",
       "prefixedBasmala": false
     },
-    "وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ مِنَ ٱلْأُولَىٰ": {
+    "93:4": {
       "clip": "assets/audio/husary-93-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6083.mp3",
       "provider": "Al Quran Cloud",
@@ -1592,7 +1757,7 @@ const QURAN_LIBRARY = {
       "sha256": "abf24a62d18978eeeb15da9246667641e94aef7b694de8e04639d314a54c2dbb",
       "prefixedBasmala": false
     },
-    "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ": {
+    "93:5": {
       "clip": "assets/audio/husary-93-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6084.mp3",
       "provider": "Al Quran Cloud",
@@ -1603,7 +1768,7 @@ const QURAN_LIBRARY = {
       "sha256": "d362b5cea41e74a4006dd3d6649dde60cbc76b49012971712c9aa58c7717f7bd",
       "prefixedBasmala": false
     },
-    "أَلَمْ يَجِدْكَ يَتِيمًۭا فَـَٔاوَىٰ": {
+    "93:6": {
       "clip": "assets/audio/husary-93-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6085.mp3",
       "provider": "Al Quran Cloud",
@@ -1614,7 +1779,7 @@ const QURAN_LIBRARY = {
       "sha256": "9dda1f7a7d4f35efc0ac788405ffa2a0acf899bb000989bb24032e0b0de22c93",
       "prefixedBasmala": false
     },
-    "وَوَجَدَكَ ضَآلًّۭا فَهَدَىٰ": {
+    "93:7": {
       "clip": "assets/audio/husary-93-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6086.mp3",
       "provider": "Al Quran Cloud",
@@ -1625,7 +1790,7 @@ const QURAN_LIBRARY = {
       "sha256": "9e4b4a2a49cc2c1f8ea6c775cdc459bb007bba36638cb35f96b0ac50722953d1",
       "prefixedBasmala": false
     },
-    "وَوَجَدَكَ عَآئِلًۭا فَأَغْنَىٰ": {
+    "93:8": {
       "clip": "assets/audio/husary-93-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6087.mp3",
       "provider": "Al Quran Cloud",
@@ -1636,7 +1801,7 @@ const QURAN_LIBRARY = {
       "sha256": "402480e2348caa676615a679b46507cc9e24d423a2bd3ae561f68e8ae014deaa",
       "prefixedBasmala": false
     },
-    "فَأَمَّا ٱلْيَتِيمَ فَلَا تَقْهَرْ": {
+    "93:9": {
       "clip": "assets/audio/husary-93-9.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6088.mp3",
       "provider": "Al Quran Cloud",
@@ -1647,7 +1812,7 @@ const QURAN_LIBRARY = {
       "sha256": "cd7955fc04ad54b1712a7bb83c12abf264ced4abdfa892616f0c5737b2d3d0df",
       "prefixedBasmala": false
     },
-    "وَأَمَّا ٱلسَّآئِلَ فَلَا تَنْهَرْ": {
+    "93:10": {
       "clip": "assets/audio/husary-93-10.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6089.mp3",
       "provider": "Al Quran Cloud",
@@ -1658,7 +1823,7 @@ const QURAN_LIBRARY = {
       "sha256": "f49e47b98288a104e7fb52ae9994aed3e229d3741b912754f31f004523cec2fc",
       "prefixedBasmala": false
     },
-    "وَأَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ": {
+    "93:11": {
       "clip": "assets/audio/husary-93-11.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6090.mp3",
       "provider": "Al Quran Cloud",
@@ -1669,7 +1834,7 @@ const QURAN_LIBRARY = {
       "sha256": "ef8fc97b4878642938e71487dd9e94ecf31b6f4b874b2cd9e544ae3d9c0843fe",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلَمْ نَشْرَحْ لَكَ صَدْرَكَ": {
+    "94:1": {
       "clip": "assets/audio/husary-94-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6091.mp3",
       "provider": "Al Quran Cloud",
@@ -1680,7 +1845,7 @@ const QURAN_LIBRARY = {
       "sha256": "468fa58bdf8f3984478856d7e896f3dc7fbfc80ede8b5a28f00422df5d53ed71",
       "prefixedBasmala": true
     },
-    "وَوَضَعْنَا عَنكَ وِزْرَكَ": {
+    "94:2": {
       "clip": "assets/audio/husary-94-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6092.mp3",
       "provider": "Al Quran Cloud",
@@ -1691,7 +1856,7 @@ const QURAN_LIBRARY = {
       "sha256": "fadabc46fd3f42158823db8611b78058e1638ef23211767c2337a0efb3ec4982",
       "prefixedBasmala": false
     },
-    "ٱلَّذِىٓ أَنقَضَ ظَهْرَكَ": {
+    "94:3": {
       "clip": "assets/audio/husary-94-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6093.mp3",
       "provider": "Al Quran Cloud",
@@ -1702,7 +1867,7 @@ const QURAN_LIBRARY = {
       "sha256": "99de3e1f46f22bcbda6b4fbd69d6f1be359bf256944c88d57a28a6a43803a48d",
       "prefixedBasmala": false
     },
-    "وَرَفَعْنَا لَكَ ذِكْرَكَ": {
+    "94:4": {
       "clip": "assets/audio/husary-94-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6094.mp3",
       "provider": "Al Quran Cloud",
@@ -1713,7 +1878,7 @@ const QURAN_LIBRARY = {
       "sha256": "264dad6d5e60c6d5245fc513d131a72e099d1b0b04dec7145c11c9064149f918",
       "prefixedBasmala": false
     },
-    "فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا": {
+    "94:5": {
       "clip": "assets/audio/husary-94-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6095.mp3",
       "provider": "Al Quran Cloud",
@@ -1724,7 +1889,7 @@ const QURAN_LIBRARY = {
       "sha256": "88dd17a33353c866616f32ebf5bc67e423e3c1be33d2544656b0a518e62dd2bc",
       "prefixedBasmala": false
     },
-    "إِنَّ مَعَ ٱلْعُسْرِ يُسْرًۭا": {
+    "94:6": {
       "clip": "assets/audio/husary-94-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6096.mp3",
       "provider": "Al Quran Cloud",
@@ -1735,7 +1900,7 @@ const QURAN_LIBRARY = {
       "sha256": "982cf82bb3b23a130258886372899798b7e5373c2143003a1f768ad70cf05977",
       "prefixedBasmala": false
     },
-    "فَإِذَا فَرَغْتَ فَٱنصَبْ": {
+    "94:7": {
       "clip": "assets/audio/husary-94-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6097.mp3",
       "provider": "Al Quran Cloud",
@@ -1746,7 +1911,7 @@ const QURAN_LIBRARY = {
       "sha256": "99489396b645329d3c21c1ea516ee32ffabb933a3cfba0f5c66f1ec4f0669dd4",
       "prefixedBasmala": false
     },
-    "وَإِلَىٰ رَبِّكَ فَٱرْغَب": {
+    "94:8": {
       "clip": "assets/audio/husary-94-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6098.mp3",
       "provider": "Al Quran Cloud",
@@ -1757,7 +1922,7 @@ const QURAN_LIBRARY = {
       "sha256": "338714c5aab902512d5d09bb972021dcf58cea1a1e255c75fc22704211db6613",
       "prefixedBasmala": false
     },
-    "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلتِّينِ وَٱلزَّيْتُونِ": {
+    "95:1": {
       "clip": "assets/audio/husary-95-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6099.mp3",
       "provider": "Al Quran Cloud",
@@ -1768,7 +1933,7 @@ const QURAN_LIBRARY = {
       "sha256": "52c49e27269aa6881ae5fb386f65a7ccbe3acee953dcd498d43e4da211fc82d8",
       "prefixedBasmala": true
     },
-    "وَطُورِ سِينِينَ": {
+    "95:2": {
       "clip": "assets/audio/husary-95-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6100.mp3",
       "provider": "Al Quran Cloud",
@@ -1779,7 +1944,7 @@ const QURAN_LIBRARY = {
       "sha256": "7d58cce5ebfb7523c6ca915759c7b7197849b3f218ad0edb10c4215e93bb2d63",
       "prefixedBasmala": false
     },
-    "وَهَٰذَا ٱلْبَلَدِ ٱلْأَمِينِ": {
+    "95:3": {
       "clip": "assets/audio/husary-95-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6101.mp3",
       "provider": "Al Quran Cloud",
@@ -1790,7 +1955,7 @@ const QURAN_LIBRARY = {
       "sha256": "68869a0fc33efd164a8011199586f41d27acb41807731d0e96bd5e1211a14425",
       "prefixedBasmala": false
     },
-    "لَقَدْ خَلَقْنَا ٱلْإِنسَٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍۢ": {
+    "95:4": {
       "clip": "assets/audio/husary-95-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6102.mp3",
       "provider": "Al Quran Cloud",
@@ -1801,7 +1966,7 @@ const QURAN_LIBRARY = {
       "sha256": "7a260cfffe9e256dfa389d474ee391b4fb9f167019007ac3b01c76278ee22d87",
       "prefixedBasmala": false
     },
-    "ثُمَّ رَدَدْنَٰهُ أَسْفَلَ سَٰفِلِينَ": {
+    "95:5": {
       "clip": "assets/audio/husary-95-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6103.mp3",
       "provider": "Al Quran Cloud",
@@ -1812,7 +1977,7 @@ const QURAN_LIBRARY = {
       "sha256": "799c8e876baa8c94b53b4c389e995ebde10970ea938120bc61b602709fa54f5a",
       "prefixedBasmala": false
     },
-    "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَلَهُمْ أَجْرٌ غَيْرُ مَمْنُونٍۢ": {
+    "95:6": {
       "clip": "assets/audio/husary-95-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6104.mp3",
       "provider": "Al Quran Cloud",
@@ -1823,7 +1988,7 @@ const QURAN_LIBRARY = {
       "sha256": "64c7557a3352dcfd7abcbfcb6e13b4c8c140ed5844e9772c2c1e548d0207f5c7",
       "prefixedBasmala": false
     },
-    "فَمَا يُكَذِّبُكَ بَعْدُ بِٱلدِّينِ": {
+    "95:7": {
       "clip": "assets/audio/husary-95-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6105.mp3",
       "provider": "Al Quran Cloud",
@@ -1834,7 +1999,7 @@ const QURAN_LIBRARY = {
       "sha256": "890c1e1d3dba532b7b5d481153e583c090a7c7766863e60abd95bcd50054c8d5",
       "prefixedBasmala": false
     },
-    "أَلَيْسَ ٱللَّهُ بِأَحْكَمِ ٱلْحَٰكِمِينَ": {
+    "95:8": {
       "clip": "assets/audio/husary-95-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6106.mp3",
       "provider": "Al Quran Cloud",
@@ -1845,7 +2010,7 @@ const QURAN_LIBRARY = {
       "sha256": "4207a2dc167e154bb85d3dd3b220406d1b0d73cfa2c9712cab8c3b60158f85dc",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ": {
+    "96:1": {
       "clip": "assets/audio/husary-96-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6107.mp3",
       "provider": "Al Quran Cloud",
@@ -1856,7 +2021,7 @@ const QURAN_LIBRARY = {
       "sha256": "c947642dee4575390ea927274136fcb940f3231c7416677844d559feb6f99661",
       "prefixedBasmala": true
     },
-    "خَلَقَ ٱلْإِنسَٰنَ مِنْ عَلَقٍ": {
+    "96:2": {
       "clip": "assets/audio/husary-96-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6108.mp3",
       "provider": "Al Quran Cloud",
@@ -1867,7 +2032,7 @@ const QURAN_LIBRARY = {
       "sha256": "96f2d486b9a3acca98a3cd03da326b416064ffc4795813ec7bd00853da2d73c0",
       "prefixedBasmala": false
     },
-    "ٱقْرَأْ وَرَبُّكَ ٱلْأَكْرَمُ": {
+    "96:3": {
       "clip": "assets/audio/husary-96-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6109.mp3",
       "provider": "Al Quran Cloud",
@@ -1878,7 +2043,7 @@ const QURAN_LIBRARY = {
       "sha256": "ae03e325e285874f56053ce65e3d73d4f50766169f9268784b7ecc9bd52467fb",
       "prefixedBasmala": false
     },
-    "ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ": {
+    "96:4": {
       "clip": "assets/audio/husary-96-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6110.mp3",
       "provider": "Al Quran Cloud",
@@ -1889,7 +2054,7 @@ const QURAN_LIBRARY = {
       "sha256": "c9ca2b2521baa7ef410f837cee1b3cd97b32482ca4c2221a028c4eb51c2b4345",
       "prefixedBasmala": false
     },
-    "عَلَّمَ ٱلْإِنسَٰنَ مَا لَمْ يَعْلَمْ": {
+    "96:5": {
       "clip": "assets/audio/husary-96-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6111.mp3",
       "provider": "Al Quran Cloud",
@@ -1900,7 +2065,7 @@ const QURAN_LIBRARY = {
       "sha256": "3f35b94483664bd9bb438d3bed7bef039f3727bfeb5d035ed77ecabd9c37640a",
       "prefixedBasmala": false
     },
-    "كَلَّآ إِنَّ ٱلْإِنسَٰنَ لَيَطْغَىٰٓ": {
+    "96:6": {
       "clip": "assets/audio/husary-96-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6112.mp3",
       "provider": "Al Quran Cloud",
@@ -1911,7 +2076,7 @@ const QURAN_LIBRARY = {
       "sha256": "4bc5e4575c7a51c36855836d638ce51f0418dde4a61c552d42e3bf6dae7ae66f",
       "prefixedBasmala": false
     },
-    "أَن رَّءَاهُ ٱسْتَغْنَىٰٓ": {
+    "96:7": {
       "clip": "assets/audio/husary-96-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6113.mp3",
       "provider": "Al Quran Cloud",
@@ -1922,7 +2087,7 @@ const QURAN_LIBRARY = {
       "sha256": "32368634cf2bb54f023375824d86d328cccb4dbc7377d9ec6bd7a96722293154",
       "prefixedBasmala": false
     },
-    "إِنَّ إِلَىٰ رَبِّكَ ٱلرُّجْعَىٰٓ": {
+    "96:8": {
       "clip": "assets/audio/husary-96-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6114.mp3",
       "provider": "Al Quran Cloud",
@@ -1933,7 +2098,7 @@ const QURAN_LIBRARY = {
       "sha256": "ce67865a1e731d584a322757501e53aabf0d7ca138ee2da86021d37d7f106029",
       "prefixedBasmala": false
     },
-    "أَرَءَيْتَ ٱلَّذِى يَنْهَىٰ": {
+    "96:9": {
       "clip": "assets/audio/husary-96-9.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6115.mp3",
       "provider": "Al Quran Cloud",
@@ -1944,7 +2109,7 @@ const QURAN_LIBRARY = {
       "sha256": "48cb18559f7acf7c4bb8861d2a2d995210ca7760075ecb9adadd0dfb8b178f8f",
       "prefixedBasmala": false
     },
-    "عَبْدًا إِذَا صَلَّىٰٓ": {
+    "96:10": {
       "clip": "assets/audio/husary-96-10.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6116.mp3",
       "provider": "Al Quran Cloud",
@@ -1955,7 +2120,7 @@ const QURAN_LIBRARY = {
       "sha256": "8e615f92e9e93dc54f5edaa6867b1e4f60c4da45f2ff0c50afeb113db79135eb",
       "prefixedBasmala": false
     },
-    "أَرَءَيْتَ إِن كَانَ عَلَى ٱلْهُدَىٰٓ": {
+    "96:11": {
       "clip": "assets/audio/husary-96-11.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6117.mp3",
       "provider": "Al Quran Cloud",
@@ -1966,7 +2131,7 @@ const QURAN_LIBRARY = {
       "sha256": "bc2b3ca52b37f0ba376b65954de28982474326214e427ed48d977c4bcd597da9",
       "prefixedBasmala": false
     },
-    "أَوْ أَمَرَ بِٱلتَّقْوَىٰٓ": {
+    "96:12": {
       "clip": "assets/audio/husary-96-12.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6118.mp3",
       "provider": "Al Quran Cloud",
@@ -1977,7 +2142,7 @@ const QURAN_LIBRARY = {
       "sha256": "1ebf8e409667df8844ace654556ad53642cd0392b92ebad7c2898e4d2e5855ba",
       "prefixedBasmala": false
     },
-    "أَرَءَيْتَ إِن كَذَّبَ وَتَوَلَّىٰٓ": {
+    "96:13": {
       "clip": "assets/audio/husary-96-13.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6119.mp3",
       "provider": "Al Quran Cloud",
@@ -1988,7 +2153,7 @@ const QURAN_LIBRARY = {
       "sha256": "fd4601378dc65af9e6b111511669b3e46919921eb7c89536fa3ceadfd7f4c13c",
       "prefixedBasmala": false
     },
-    "أَلَمْ يَعْلَم بِأَنَّ ٱللَّهَ يَرَىٰ": {
+    "96:14": {
       "clip": "assets/audio/husary-96-14.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6120.mp3",
       "provider": "Al Quran Cloud",
@@ -1999,7 +2164,7 @@ const QURAN_LIBRARY = {
       "sha256": "e5b151f0b784221f4f200489a1647bf1222b4c7b17f2618781c5468f81dd258e",
       "prefixedBasmala": false
     },
-    "كَلَّا لَئِن لَّمْ يَنتَهِ لَنَسْفَعًۢا بِٱلنَّاصِيَةِ": {
+    "96:15": {
       "clip": "assets/audio/husary-96-15.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6121.mp3",
       "provider": "Al Quran Cloud",
@@ -2010,7 +2175,7 @@ const QURAN_LIBRARY = {
       "sha256": "796eb5580f1eb896fa6baffa1f46b9c417a0f9da8f5a6fc4657c19023cbe6747",
       "prefixedBasmala": false
     },
-    "نَاصِيَةٍۢ كَٰذِبَةٍ خَاطِئَةٍۢ": {
+    "96:16": {
       "clip": "assets/audio/husary-96-16.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6122.mp3",
       "provider": "Al Quran Cloud",
@@ -2021,7 +2186,7 @@ const QURAN_LIBRARY = {
       "sha256": "ca047f446da83639b734d366a79210698845ec3e68166c1488b3c51c74447de0",
       "prefixedBasmala": false
     },
-    "فَلْيَدْعُ نَادِيَهُۥ": {
+    "96:17": {
       "clip": "assets/audio/husary-96-17.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6123.mp3",
       "provider": "Al Quran Cloud",
@@ -2032,7 +2197,7 @@ const QURAN_LIBRARY = {
       "sha256": "0fb79098d43c51f4e05340408d806022a41d6457dcfc9d2e06ea76f20642ddcc",
       "prefixedBasmala": false
     },
-    "سَنَدْعُ ٱلزَّبَانِيَةَ": {
+    "96:18": {
       "clip": "assets/audio/husary-96-18.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6124.mp3",
       "provider": "Al Quran Cloud",
@@ -2043,7 +2208,7 @@ const QURAN_LIBRARY = {
       "sha256": "85b4ed58dc810fb797a8138a91eb46f39298960b9b9af9b824037a64d7de5af0",
       "prefixedBasmala": false
     },
-    "كَلَّا لَا تُطِعْهُ وَٱسْجُدْ وَٱقْتَرِب ۩": {
+    "96:19": {
       "clip": "assets/audio/husary-96-19.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6125.mp3",
       "provider": "Al Quran Cloud",
@@ -2054,7 +2219,7 @@ const QURAN_LIBRARY = {
       "sha256": "9c55b92169201ce4be22397c6ed6881d978c5648357b4d1d003650bcfd89037e",
       "prefixedBasmala": false
     },
-    "بِّسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِنَّآ أَنزَلْنَٰهُ فِى لَيْلَةِ ٱلْقَدْرِ": {
+    "97:1": {
       "clip": "assets/audio/husary-97-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6126.mp3",
       "provider": "Al Quran Cloud",
@@ -2065,7 +2230,7 @@ const QURAN_LIBRARY = {
       "sha256": "728a9961292cb7e5f84939c327397b38075bf15d2b205c58902ee605c301347b",
       "prefixedBasmala": true
     },
-    "وَمَآ أَدْرَىٰكَ مَا لَيْلَةُ ٱلْقَدْرِ": {
+    "97:2": {
       "clip": "assets/audio/husary-97-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6127.mp3",
       "provider": "Al Quran Cloud",
@@ -2076,7 +2241,7 @@ const QURAN_LIBRARY = {
       "sha256": "e734507f1fa22cb699903b635d0c2390cc90fb0e1b92966dbf46eb632055d950",
       "prefixedBasmala": false
     },
-    "لَيْلَةُ ٱلْقَدْرِ خَيْرٌۭ مِّنْ أَلْفِ شَهْرٍۢ": {
+    "97:3": {
       "clip": "assets/audio/husary-97-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6128.mp3",
       "provider": "Al Quran Cloud",
@@ -2087,7 +2252,7 @@ const QURAN_LIBRARY = {
       "sha256": "519b33d0f78619a9978fcd9b83b5245ad2b1afe2e3836a902187465545a5cb57",
       "prefixedBasmala": false
     },
-    "تَنَزَّلُ ٱلْمَلَٰٓئِكَةُ وَٱلرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍۢ": {
+    "97:4": {
       "clip": "assets/audio/husary-97-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6129.mp3",
       "provider": "Al Quran Cloud",
@@ -2098,7 +2263,7 @@ const QURAN_LIBRARY = {
       "sha256": "61a7ae23a89dbe3563b827feb9b969f487e5cbbc865afcff24a8a543911f354b",
       "prefixedBasmala": false
     },
-    "سَلَٰمٌ هِىَ حَتَّىٰ مَطْلَعِ ٱلْفَجْرِ": {
+    "97:5": {
       "clip": "assets/audio/husary-97-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6130.mp3",
       "provider": "Al Quran Cloud",
@@ -2109,7 +2274,7 @@ const QURAN_LIBRARY = {
       "sha256": "7c885bd6a51f7988752a1b8b552521783340d730a37350b53557a4df0fce2634",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ لَمْ يَكُنِ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ مُنفَكِّينَ حَتَّىٰ تَأْتِيَهُمُ ٱلْبَيِّنَةُ": {
+    "98:1": {
       "clip": "assets/audio/husary-98-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6131.mp3",
       "provider": "Al Quran Cloud",
@@ -2120,7 +2285,7 @@ const QURAN_LIBRARY = {
       "sha256": "96c7fa2c40736c128e32c11a63ccbfa50dd2beb8d7b1f7247046fc1794ba5554",
       "prefixedBasmala": true
     },
-    "رَسُولٌۭ مِّنَ ٱللَّهِ يَتْلُوا۟ صُحُفًۭا مُّطَهَّرَةًۭ": {
+    "98:2": {
       "clip": "assets/audio/husary-98-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6132.mp3",
       "provider": "Al Quran Cloud",
@@ -2131,7 +2296,7 @@ const QURAN_LIBRARY = {
       "sha256": "def420c8832e63947e2e5e1829bc3042823196e10c9c77aa98fcced9f2912e76",
       "prefixedBasmala": false
     },
-    "فِيهَا كُتُبٌۭ قَيِّمَةٌۭ": {
+    "98:3": {
       "clip": "assets/audio/husary-98-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6133.mp3",
       "provider": "Al Quran Cloud",
@@ -2142,7 +2307,7 @@ const QURAN_LIBRARY = {
       "sha256": "2c48ef30d1a9f9c836146290602864496bc88c5ac3125140674d7a72131ae0ad",
       "prefixedBasmala": false
     },
-    "وَمَا تَفَرَّقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَةُ": {
+    "98:4": {
       "clip": "assets/audio/husary-98-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6134.mp3",
       "provider": "Al Quran Cloud",
@@ -2153,7 +2318,7 @@ const QURAN_LIBRARY = {
       "sha256": "9ebf6d00654e249c34e1f5948895267356fed516839a10611168c6888a8d1d17",
       "prefixedBasmala": false
     },
-    "وَمَآ أُمِرُوٓا۟ إِلَّا لِيَعْبُدُوا۟ ٱللَّهَ مُخْلِصِينَ لَهُ ٱلدِّينَ حُنَفَآءَ وَيُقِيمُوا۟ ٱلصَّلَوٰةَ وَيُؤْتُوا۟ ٱلزَّكَوٰةَ ۚ وَذَٰلِكَ دِينُ ٱلْقَيِّمَةِ": {
+    "98:5": {
       "clip": "assets/audio/husary-98-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6135.mp3",
       "provider": "Al Quran Cloud",
@@ -2164,7 +2329,7 @@ const QURAN_LIBRARY = {
       "sha256": "6cec84bed1282e302b06d850cb52d6aae66616e36d703231ccd13e2e286a6c78",
       "prefixedBasmala": false
     },
-    "إِنَّ ٱلَّذِينَ كَفَرُوا۟ مِنْ أَهْلِ ٱلْكِتَٰبِ وَٱلْمُشْرِكِينَ فِى نَارِ جَهَنَّمَ خَٰلِدِينَ فِيهَآ ۚ أُو۟لَٰٓئِكَ هُمْ شَرُّ ٱلْبَرِيَّةِ": {
+    "98:6": {
       "clip": "assets/audio/husary-98-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6136.mp3",
       "provider": "Al Quran Cloud",
@@ -2175,7 +2340,7 @@ const QURAN_LIBRARY = {
       "sha256": "58faecd3aaace2b6e95e49fa9c93be5ab04f1a4a47438750c021ef5c50dbb5dc",
       "prefixedBasmala": false
     },
-    "إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ هُمْ خَيْرُ ٱلْبَرِيَّةِ": {
+    "98:7": {
       "clip": "assets/audio/husary-98-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6137.mp3",
       "provider": "Al Quran Cloud",
@@ -2186,7 +2351,7 @@ const QURAN_LIBRARY = {
       "sha256": "934487193d7f970a394c3399602c4db6a717d84fbf9124312a6f65fb946c7883",
       "prefixedBasmala": false
     },
-    "جَزَآؤُهُمْ عِندَ رَبِّهِمْ جَنَّٰتُ عَدْنٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًۭا ۖ رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ۚ ذَٰلِكَ لِمَنْ خَشِىَ رَبَّهُۥ": {
+    "98:8": {
       "clip": "assets/audio/husary-98-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6138.mp3",
       "provider": "Al Quran Cloud",
@@ -2197,7 +2362,7 @@ const QURAN_LIBRARY = {
       "sha256": "148a5d49b3d6105992f3e11f9b86770d0f3e9b4650bb4b5c94770b5b96c4e6ec",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِذَا زُلْزِلَتِ ٱلْأَرْضُ زِلْزَالَهَا": {
+    "99:1": {
       "clip": "assets/audio/husary-99-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6139.mp3",
       "provider": "Al Quran Cloud",
@@ -2208,7 +2373,7 @@ const QURAN_LIBRARY = {
       "sha256": "acb94023f0ec1a3df2198526571fd9669c634693b87ecf25f767ca383e97a6a5",
       "prefixedBasmala": true
     },
-    "وَأَخْرَجَتِ ٱلْأَرْضُ أَثْقَالَهَا": {
+    "99:2": {
       "clip": "assets/audio/husary-99-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6140.mp3",
       "provider": "Al Quran Cloud",
@@ -2219,7 +2384,7 @@ const QURAN_LIBRARY = {
       "sha256": "ae35eeac745b3cc1d205d6abf4673d9aaab7f03892a4aa771ec916ac5c926696",
       "prefixedBasmala": false
     },
-    "وَقَالَ ٱلْإِنسَٰنُ مَا لَهَا": {
+    "99:3": {
       "clip": "assets/audio/husary-99-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6141.mp3",
       "provider": "Al Quran Cloud",
@@ -2230,7 +2395,7 @@ const QURAN_LIBRARY = {
       "sha256": "20be9fa682cd56062120ee9e132743398eaf7e897a732f92f8f632a9d1078cc4",
       "prefixedBasmala": false
     },
-    "يَوْمَئِذٍۢ تُحَدِّثُ أَخْبَارَهَا": {
+    "99:4": {
       "clip": "assets/audio/husary-99-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6142.mp3",
       "provider": "Al Quran Cloud",
@@ -2241,7 +2406,7 @@ const QURAN_LIBRARY = {
       "sha256": "91199521027ab32762d4b3431f8786c17ca0e94b224baa642a0a768c0d738da8",
       "prefixedBasmala": false
     },
-    "بِأَنَّ رَبَّكَ أَوْحَىٰ لَهَا": {
+    "99:5": {
       "clip": "assets/audio/husary-99-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6143.mp3",
       "provider": "Al Quran Cloud",
@@ -2252,7 +2417,7 @@ const QURAN_LIBRARY = {
       "sha256": "f7342bfab5368d2846649ea3aa298c3f901575759e5d63fede2ead54da10cb53",
       "prefixedBasmala": false
     },
-    "يَوْمَئِذٍۢ يَصْدُرُ ٱلنَّاسُ أَشْتَاتًۭا لِّيُرَوْا۟ أَعْمَٰلَهُمْ": {
+    "99:6": {
       "clip": "assets/audio/husary-99-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6144.mp3",
       "provider": "Al Quran Cloud",
@@ -2263,7 +2428,7 @@ const QURAN_LIBRARY = {
       "sha256": "f0335d4ecf13d5b5a71a8609dbca33bc0448d564faeea00bd36dfab4f4e1b121",
       "prefixedBasmala": false
     },
-    "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًۭا يَرَهُۥ": {
+    "99:7": {
       "clip": "assets/audio/husary-99-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6145.mp3",
       "provider": "Al Quran Cloud",
@@ -2274,7 +2439,7 @@ const QURAN_LIBRARY = {
       "sha256": "8c96eb722b7def496d29f96393142cf17e52b56c59e0c42899cbb028713f0105",
       "prefixedBasmala": false
     },
-    "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍۢ شَرًّۭا يَرَهُۥ": {
+    "99:8": {
       "clip": "assets/audio/husary-99-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6146.mp3",
       "provider": "Al Quran Cloud",
@@ -2285,7 +2450,7 @@ const QURAN_LIBRARY = {
       "sha256": "459589ce0308f4b203e23a433f960af93bd67db176a406a7ea37a92cd31903ca",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَٱلْعَٰدِيَٰتِ ضَبْحًۭا": {
+    "100:1": {
       "clip": "assets/audio/husary-100-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6147.mp3",
       "provider": "Al Quran Cloud",
@@ -2296,7 +2461,7 @@ const QURAN_LIBRARY = {
       "sha256": "2dfb0c1b7f35ba82e5bb605302816e43b3c4f2c78352fbced0541b8d35dff99c",
       "prefixedBasmala": true
     },
-    "فَٱلْمُورِيَٰتِ قَدْحًۭا": {
+    "100:2": {
       "clip": "assets/audio/husary-100-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6148.mp3",
       "provider": "Al Quran Cloud",
@@ -2307,7 +2472,7 @@ const QURAN_LIBRARY = {
       "sha256": "e4944fd1db67a9ae2b32b854678745f73b26fc0e3a88d4da00af2d3bc12856e4",
       "prefixedBasmala": false
     },
-    "فَٱلْمُغِيرَٰتِ صُبْحًۭا": {
+    "100:3": {
       "clip": "assets/audio/husary-100-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6149.mp3",
       "provider": "Al Quran Cloud",
@@ -2318,7 +2483,7 @@ const QURAN_LIBRARY = {
       "sha256": "4d585e389d59127397db697bb17a489e2439c8c4133f68586c18cf25104302dc",
       "prefixedBasmala": false
     },
-    "فَأَثَرْنَ بِهِۦ نَقْعًۭا": {
+    "100:4": {
       "clip": "assets/audio/husary-100-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6150.mp3",
       "provider": "Al Quran Cloud",
@@ -2329,7 +2494,7 @@ const QURAN_LIBRARY = {
       "sha256": "7809c629dde0f0e9c81644e7b428b415c465a0fca77836b5ddc5ed02cbb64cd5",
       "prefixedBasmala": false
     },
-    "فَوَسَطْنَ بِهِۦ جَمْعًا": {
+    "100:5": {
       "clip": "assets/audio/husary-100-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6151.mp3",
       "provider": "Al Quran Cloud",
@@ -2340,7 +2505,7 @@ const QURAN_LIBRARY = {
       "sha256": "0fd4573a1a762cc6d2225dea57c5cd479574066d6831708e9123261c1f3c0eed",
       "prefixedBasmala": false
     },
-    "إِنَّ ٱلْإِنسَٰنَ لِرَبِّهِۦ لَكَنُودٌۭ": {
+    "100:6": {
       "clip": "assets/audio/husary-100-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6152.mp3",
       "provider": "Al Quran Cloud",
@@ -2351,7 +2516,7 @@ const QURAN_LIBRARY = {
       "sha256": "7e3ac9b2f498349b84b6ef96674e436303b0c6c6916c4b964a7fee0fea5027e7",
       "prefixedBasmala": false
     },
-    "وَإِنَّهُۥ عَلَىٰ ذَٰلِكَ لَشَهِيدٌۭ": {
+    "100:7": {
       "clip": "assets/audio/husary-100-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6153.mp3",
       "provider": "Al Quran Cloud",
@@ -2362,7 +2527,7 @@ const QURAN_LIBRARY = {
       "sha256": "c324e3bcac0c465cf9444bd80111f9c3dcc2479eb1bfeaf5570bb2aa81ef4f13",
       "prefixedBasmala": false
     },
-    "وَإِنَّهُۥ لِحُبِّ ٱلْخَيْرِ لَشَدِيدٌ": {
+    "100:8": {
       "clip": "assets/audio/husary-100-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6154.mp3",
       "provider": "Al Quran Cloud",
@@ -2373,7 +2538,7 @@ const QURAN_LIBRARY = {
       "sha256": "18928d5618d9a2829624f1c4f72beea307773f05e13af50f482e2e5cdd062053",
       "prefixedBasmala": false
     },
-    "۞ أَفَلَا يَعْلَمُ إِذَا بُعْثِرَ مَا فِى ٱلْقُبُورِ": {
+    "100:9": {
       "clip": "assets/audio/husary-100-9.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6155.mp3",
       "provider": "Al Quran Cloud",
@@ -2384,7 +2549,7 @@ const QURAN_LIBRARY = {
       "sha256": "61f2f057068ba20927146a4fea80d4c02b44adb1e5f947612f40b8ea9547c360",
       "prefixedBasmala": false
     },
-    "وَحُصِّلَ مَا فِى ٱلصُّدُورِ": {
+    "100:10": {
       "clip": "assets/audio/husary-100-10.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6156.mp3",
       "provider": "Al Quran Cloud",
@@ -2395,7 +2560,7 @@ const QURAN_LIBRARY = {
       "sha256": "874227443f82d4e7da02f9f30bc821b3b84b7c2a46c487869a72f050857e1301",
       "prefixedBasmala": false
     },
-    "إِنَّ رَبَّهُم بِهِمْ يَوْمَئِذٍۢ لَّخَبِيرٌۢ": {
+    "100:11": {
       "clip": "assets/audio/husary-100-11.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6157.mp3",
       "provider": "Al Quran Cloud",
@@ -2406,7 +2571,7 @@ const QURAN_LIBRARY = {
       "sha256": "8223e2768561a30878b8a36c77eb140f92a7dede03d59d9e84de0f3573135de5",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْقَارِعَةُ": {
+    "101:1": {
       "clip": "assets/audio/husary-101-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6158.mp3",
       "provider": "Al Quran Cloud",
@@ -2417,7 +2582,7 @@ const QURAN_LIBRARY = {
       "sha256": "4deef23700363fc6422217c471e760b11726d8fb26baabfa97cf096cf7af934e",
       "prefixedBasmala": true
     },
-    "مَا ٱلْقَارِعَةُ": {
+    "101:2": {
       "clip": "assets/audio/husary-101-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6159.mp3",
       "provider": "Al Quran Cloud",
@@ -2428,7 +2593,7 @@ const QURAN_LIBRARY = {
       "sha256": "73ce3caa18890a20863f8922b679d9ed971d0e397eec6feea0436cff5df79cfc",
       "prefixedBasmala": false
     },
-    "وَمَآ أَدْرَىٰكَ مَا ٱلْقَارِعَةُ": {
+    "101:3": {
       "clip": "assets/audio/husary-101-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6160.mp3",
       "provider": "Al Quran Cloud",
@@ -2439,7 +2604,7 @@ const QURAN_LIBRARY = {
       "sha256": "15f6d9680f538a413026cf816872a0fbd57b38bb62508f58d0826ac645d3f288",
       "prefixedBasmala": false
     },
-    "يَوْمَ يَكُونُ ٱلنَّاسُ كَٱلْفَرَاشِ ٱلْمَبْثُوثِ": {
+    "101:4": {
       "clip": "assets/audio/husary-101-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6161.mp3",
       "provider": "Al Quran Cloud",
@@ -2450,7 +2615,7 @@ const QURAN_LIBRARY = {
       "sha256": "4d7943acd0ef48a5a2c1f86978d6ae705b26f1646a1bd2559b8298f7f2d6e041",
       "prefixedBasmala": false
     },
-    "وَتَكُونُ ٱلْجِبَالُ كَٱلْعِهْنِ ٱلْمَنفُوشِ": {
+    "101:5": {
       "clip": "assets/audio/husary-101-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6162.mp3",
       "provider": "Al Quran Cloud",
@@ -2461,7 +2626,7 @@ const QURAN_LIBRARY = {
       "sha256": "dcaac3647b675efb33c81765fd4abc6366617a4c9249665c75691694c9326e1d",
       "prefixedBasmala": false
     },
-    "فَأَمَّا مَن ثَقُلَتْ مَوَٰزِينُهُۥ": {
+    "101:6": {
       "clip": "assets/audio/husary-101-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6163.mp3",
       "provider": "Al Quran Cloud",
@@ -2472,7 +2637,7 @@ const QURAN_LIBRARY = {
       "sha256": "772f27492342ce84ae04c9636015d68da37f1e383524a88dcb93bde3cff4c98e",
       "prefixedBasmala": false
     },
-    "فَهُوَ فِى عِيشَةٍۢ رَّاضِيَةٍۢ": {
+    "101:7": {
       "clip": "assets/audio/husary-101-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6164.mp3",
       "provider": "Al Quran Cloud",
@@ -2483,7 +2648,7 @@ const QURAN_LIBRARY = {
       "sha256": "6970a4e923b9f9f535489b1665ecae407a51f57e70fc68ffabdb27b04a7b5660",
       "prefixedBasmala": false
     },
-    "وَأَمَّا مَنْ خَفَّتْ مَوَٰزِينُهُۥ": {
+    "101:8": {
       "clip": "assets/audio/husary-101-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6165.mp3",
       "provider": "Al Quran Cloud",
@@ -2494,7 +2659,7 @@ const QURAN_LIBRARY = {
       "sha256": "7b348dbe42b4b2bbb8c0d12caa4ff7717c6b4363834a5b0389e4a22eb2c87ce3",
       "prefixedBasmala": false
     },
-    "فَأُمُّهُۥ هَاوِيَةٌۭ": {
+    "101:9": {
       "clip": "assets/audio/husary-101-9.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6166.mp3",
       "provider": "Al Quran Cloud",
@@ -2505,7 +2670,7 @@ const QURAN_LIBRARY = {
       "sha256": "5f8f1cd9d8898fef1c4c10c4f72487601868c8d40e1098b0bfd66964bb490e97",
       "prefixedBasmala": false
     },
-    "وَمَآ أَدْرَىٰكَ مَا هِيَهْ": {
+    "101:10": {
       "clip": "assets/audio/husary-101-10.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6167.mp3",
       "provider": "Al Quran Cloud",
@@ -2516,7 +2681,7 @@ const QURAN_LIBRARY = {
       "sha256": "ff6fa98b4f7228fa22538b5633ccfe87556277ec947fc3459fd38f04683737a5",
       "prefixedBasmala": false
     },
-    "نَارٌ حَامِيَةٌۢ": {
+    "101:11": {
       "clip": "assets/audio/husary-101-11.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6168.mp3",
       "provider": "Al Quran Cloud",
@@ -2527,7 +2692,7 @@ const QURAN_LIBRARY = {
       "sha256": "1b4cabd6ee271e549c43c2618290439427778837e35fa21a9a83d07fd7a7667b",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلْهَىٰكُمُ ٱلتَّكَاثُرُ": {
+    "102:1": {
       "clip": "assets/audio/husary-102-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6169.mp3",
       "provider": "Al Quran Cloud",
@@ -2538,7 +2703,7 @@ const QURAN_LIBRARY = {
       "sha256": "10c74fdf4656c73125e92a0f61107ab80e6be237269dc4d108f113815fef77da",
       "prefixedBasmala": true
     },
-    "حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ": {
+    "102:2": {
       "clip": "assets/audio/husary-102-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6170.mp3",
       "provider": "Al Quran Cloud",
@@ -2549,7 +2714,7 @@ const QURAN_LIBRARY = {
       "sha256": "8d06ba974b1502916dcddeb1846fd527c5c20ba4707f7bb41cd2a3e403e6a9ac",
       "prefixedBasmala": false
     },
-    "كَلَّا سَوْفَ تَعْلَمُونَ": {
+    "102:3": {
       "clip": "assets/audio/husary-102-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6171.mp3",
       "provider": "Al Quran Cloud",
@@ -2560,7 +2725,7 @@ const QURAN_LIBRARY = {
       "sha256": "38153711230888dd35a1aeb1270042494d3f4fcb933cfc61f274045a027422f4",
       "prefixedBasmala": false
     },
-    "ثُمَّ كَلَّا سَوْفَ تَعْلَمُونَ": {
+    "102:4": {
       "clip": "assets/audio/husary-102-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6172.mp3",
       "provider": "Al Quran Cloud",
@@ -2571,7 +2736,7 @@ const QURAN_LIBRARY = {
       "sha256": "83faa6578c44d0fc7691220fb0f79bcf24a70a270a68bf4dd57e6debfb42af5d",
       "prefixedBasmala": false
     },
-    "كَلَّا لَوْ تَعْلَمُونَ عِلْمَ ٱلْيَقِينِ": {
+    "102:5": {
       "clip": "assets/audio/husary-102-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6173.mp3",
       "provider": "Al Quran Cloud",
@@ -2582,7 +2747,7 @@ const QURAN_LIBRARY = {
       "sha256": "4b7232ea855a66e09764615e4560a1425525f1566727155407ca19f6d7596824",
       "prefixedBasmala": false
     },
-    "لَتَرَوُنَّ ٱلْجَحِيمَ": {
+    "102:6": {
       "clip": "assets/audio/husary-102-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6174.mp3",
       "provider": "Al Quran Cloud",
@@ -2593,7 +2758,7 @@ const QURAN_LIBRARY = {
       "sha256": "786700d46bb64d04d644676116022e39d3a76bfd201404da9cde0068e03092fc",
       "prefixedBasmala": false
     },
-    "ثُمَّ لَتَرَوُنَّهَا عَيْنَ ٱلْيَقِينِ": {
+    "102:7": {
       "clip": "assets/audio/husary-102-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6175.mp3",
       "provider": "Al Quran Cloud",
@@ -2604,7 +2769,7 @@ const QURAN_LIBRARY = {
       "sha256": "ffad79b8bbb96a9a30c007af97d48367615f896cd8314840ca5b920212ae4d09",
       "prefixedBasmala": false
     },
-    "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ ٱلنَّعِيمِ": {
+    "102:8": {
       "clip": "assets/audio/husary-102-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6176.mp3",
       "provider": "Al Quran Cloud",
@@ -2615,7 +2780,7 @@ const QURAN_LIBRARY = {
       "sha256": "c6109e715df457342b92045431b5326b92a02ffd8566f48ecfe0874c51683ceb",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ وَيْلٌۭ لِّكُلِّ هُمَزَةٍۢ لُّمَزَةٍ": {
+    "104:1": {
       "clip": "assets/audio/husary-104-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6180.mp3",
       "provider": "Al Quran Cloud",
@@ -2626,7 +2791,7 @@ const QURAN_LIBRARY = {
       "sha256": "c26b7999c45a0a21762fff8e18ed32525a97cda8d8c486844cbcc7da105638cc",
       "prefixedBasmala": true
     },
-    "ٱلَّذِى جَمَعَ مَالًۭا وَعَدَّدَهُۥ": {
+    "104:2": {
       "clip": "assets/audio/husary-104-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6181.mp3",
       "provider": "Al Quran Cloud",
@@ -2637,7 +2802,7 @@ const QURAN_LIBRARY = {
       "sha256": "e91c66062c6a395973f692a2febdbe3e4274ea9bc19775c10442d862b4e01334",
       "prefixedBasmala": false
     },
-    "يَحْسَبُ أَنَّ مَالَهُۥٓ أَخْلَدَهُۥ": {
+    "104:3": {
       "clip": "assets/audio/husary-104-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6182.mp3",
       "provider": "Al Quran Cloud",
@@ -2648,7 +2813,7 @@ const QURAN_LIBRARY = {
       "sha256": "4a743547203adc05294d9c585632370f7733e5a0b4febadbf47711366e627ecd",
       "prefixedBasmala": false
     },
-    "كَلَّا ۖ لَيُنۢبَذَنَّ فِى ٱلْحُطَمَةِ": {
+    "104:4": {
       "clip": "assets/audio/husary-104-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6183.mp3",
       "provider": "Al Quran Cloud",
@@ -2659,7 +2824,7 @@ const QURAN_LIBRARY = {
       "sha256": "84db6f11bbec4d1371253552b9f6919c482c7c93602d4f3ce6852c1d66384241",
       "prefixedBasmala": false
     },
-    "وَمَآ أَدْرَىٰكَ مَا ٱلْحُطَمَةُ": {
+    "104:5": {
       "clip": "assets/audio/husary-104-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6184.mp3",
       "provider": "Al Quran Cloud",
@@ -2670,7 +2835,7 @@ const QURAN_LIBRARY = {
       "sha256": "69973c6b6e7e3723ec73f7fccc312a674bad9cec78bf6a357257d3ddc81fe3c3",
       "prefixedBasmala": false
     },
-    "نَارُ ٱللَّهِ ٱلْمُوقَدَةُ": {
+    "104:6": {
       "clip": "assets/audio/husary-104-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6185.mp3",
       "provider": "Al Quran Cloud",
@@ -2681,7 +2846,7 @@ const QURAN_LIBRARY = {
       "sha256": "e4119c03f3abd696e7d03e93c630b4bee4f5382eb46b53fd83eb0584aa6e2569",
       "prefixedBasmala": false
     },
-    "ٱلَّتِى تَطَّلِعُ عَلَى ٱلْأَفْـِٔدَةِ": {
+    "104:7": {
       "clip": "assets/audio/husary-104-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6186.mp3",
       "provider": "Al Quran Cloud",
@@ -2692,7 +2857,7 @@ const QURAN_LIBRARY = {
       "sha256": "7a297dfcb8f476d0597b135890785663861c3f003827a28101475144506b830d",
       "prefixedBasmala": false
     },
-    "إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌۭ": {
+    "104:8": {
       "clip": "assets/audio/husary-104-8.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6187.mp3",
       "provider": "Al Quran Cloud",
@@ -2703,7 +2868,7 @@ const QURAN_LIBRARY = {
       "sha256": "b14f2f7e7c1c4171ac8c4c4282bbb025593cd9346c93855a1134ec472ad8e8de",
       "prefixedBasmala": false
     },
-    "فِى عَمَدٍۢ مُّمَدَّدَةٍۭ": {
+    "104:9": {
       "clip": "assets/audio/husary-104-9.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6188.mp3",
       "provider": "Al Quran Cloud",
@@ -2714,7 +2879,7 @@ const QURAN_LIBRARY = {
       "sha256": "914c8225ff6d94b4591e73649558b96d076539bce3ecbc1daa8cb9b623f8ded3",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَٰبِ ٱلْفِيلِ": {
+    "105:1": {
       "clip": "assets/audio/husary-105-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6189.mp3",
       "provider": "Al Quran Cloud",
@@ -2725,7 +2890,7 @@ const QURAN_LIBRARY = {
       "sha256": "6ff72d9aebac68ef47989c958dad811a1b0418bd82a80aa8ea904732d80ea1b4",
       "prefixedBasmala": true
     },
-    "أَلَمْ يَجْعَلْ كَيْدَهُمْ فِى تَضْلِيلٍۢ": {
+    "105:2": {
       "clip": "assets/audio/husary-105-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6190.mp3",
       "provider": "Al Quran Cloud",
@@ -2736,7 +2901,7 @@ const QURAN_LIBRARY = {
       "sha256": "1503b7d90371a2f0260a7264b62400550505f3c51ee4999aaf2fdf27bb123dd0",
       "prefixedBasmala": false
     },
-    "وَأَرْسَلَ عَلَيْهِمْ طَيْرًا أَبَابِيلَ": {
+    "105:3": {
       "clip": "assets/audio/husary-105-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6191.mp3",
       "provider": "Al Quran Cloud",
@@ -2747,7 +2912,7 @@ const QURAN_LIBRARY = {
       "sha256": "c5385b02e50196e6d0dd4ee366d2f80e1a88c1ce87431e71276360279a5c1925",
       "prefixedBasmala": false
     },
-    "تَرْمِيهِم بِحِجَارَةٍۢ مِّن سِجِّيلٍۢ": {
+    "105:4": {
       "clip": "assets/audio/husary-105-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6192.mp3",
       "provider": "Al Quran Cloud",
@@ -2758,7 +2923,7 @@ const QURAN_LIBRARY = {
       "sha256": "8d8f017aeb298a86e9ef1aadbe9206ae1dfb6f610654f3654845f288eba6454e",
       "prefixedBasmala": false
     },
-    "فَجَعَلَهُمْ كَعَصْفٍۢ مَّأْكُولٍۭ": {
+    "105:5": {
       "clip": "assets/audio/husary-105-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6193.mp3",
       "provider": "Al Quran Cloud",
@@ -2769,7 +2934,7 @@ const QURAN_LIBRARY = {
       "sha256": "e4e1586ea5e32d5e5f42fa1f251dea644db74d8ca6fc995286267a1423bc46e3",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ لِإِيلَٰفِ قُرَيْشٍ": {
+    "106:1": {
       "clip": "assets/audio/husary-106-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6194.mp3",
       "provider": "Al Quran Cloud",
@@ -2780,7 +2945,7 @@ const QURAN_LIBRARY = {
       "sha256": "635a18adf2b2a97b5da75930efa26a17cc862a373d98a93cbce4b5783263915f",
       "prefixedBasmala": true
     },
-    "إِۦلَٰفِهِمْ رِحْلَةَ ٱلشِّتَآءِ وَٱلصَّيْفِ": {
+    "106:2": {
       "clip": "assets/audio/husary-106-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6195.mp3",
       "provider": "Al Quran Cloud",
@@ -2791,7 +2956,7 @@ const QURAN_LIBRARY = {
       "sha256": "fc82555bbce1202b4ab011b58771fd01abf6ea37dd9e4bcf766018a276f1702d",
       "prefixedBasmala": false
     },
-    "فَلْيَعْبُدُوا۟ رَبَّ هَٰذَا ٱلْبَيْتِ": {
+    "106:3": {
       "clip": "assets/audio/husary-106-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6196.mp3",
       "provider": "Al Quran Cloud",
@@ -2802,7 +2967,7 @@ const QURAN_LIBRARY = {
       "sha256": "cf5190156684ac23407aa851c1071cb584ecdc15aa721b5593badf312c29e8ce",
       "prefixedBasmala": false
     },
-    "ٱلَّذِىٓ أَطْعَمَهُم مِّن جُوعٍۢ وَءَامَنَهُم مِّنْ خَوْفٍۭ": {
+    "106:4": {
       "clip": "assets/audio/husary-106-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6197.mp3",
       "provider": "Al Quran Cloud",
@@ -2813,7 +2978,7 @@ const QURAN_LIBRARY = {
       "sha256": "a252e919301a8a8f586c7f53b69bce97107841f69e8f1ab6594b2481bba68bae",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ": {
+    "107:1": {
       "clip": "assets/audio/husary-107-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6198.mp3",
       "provider": "Al Quran Cloud",
@@ -2824,7 +2989,7 @@ const QURAN_LIBRARY = {
       "sha256": "7808a228031ffe9879da2d83ca3ddf5e4a040a84a0618614b7f1eb5c78e21ac1",
       "prefixedBasmala": true
     },
-    "فَذَٰلِكَ ٱلَّذِى يَدُعُّ ٱلْيَتِيمَ": {
+    "107:2": {
       "clip": "assets/audio/husary-107-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6199.mp3",
       "provider": "Al Quran Cloud",
@@ -2835,7 +3000,7 @@ const QURAN_LIBRARY = {
       "sha256": "4a0a0ee3ed5fba14190177f4e842482e1efd2822b1c83a1bf9a20253478bb839",
       "prefixedBasmala": false
     },
-    "وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلْمِسْكِينِ": {
+    "107:3": {
       "clip": "assets/audio/husary-107-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6200.mp3",
       "provider": "Al Quran Cloud",
@@ -2846,7 +3011,7 @@ const QURAN_LIBRARY = {
       "sha256": "57e7a3d3b787a6ba6137b873e299bdea97751ecf4a14d576461cb29932f758e9",
       "prefixedBasmala": false
     },
-    "فَوَيْلٌۭ لِّلْمُصَلِّينَ": {
+    "107:4": {
       "clip": "assets/audio/husary-107-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6201.mp3",
       "provider": "Al Quran Cloud",
@@ -2857,7 +3022,7 @@ const QURAN_LIBRARY = {
       "sha256": "c6f0a96462a4a1a2dbee6ccd7a6f8285535948c2843cbc0b9bf8889c337c4d0a",
       "prefixedBasmala": false
     },
-    "ٱلَّذِينَ هُمْ عَن صَلَاتِهِمْ سَاهُونَ": {
+    "107:5": {
       "clip": "assets/audio/husary-107-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6202.mp3",
       "provider": "Al Quran Cloud",
@@ -2868,7 +3033,7 @@ const QURAN_LIBRARY = {
       "sha256": "0fbd86228999408c42aba1df7d745d2671d8becd52ae73eb5e5355515d1ee68b",
       "prefixedBasmala": false
     },
-    "ٱلَّذِينَ هُمْ يُرَآءُونَ": {
+    "107:6": {
       "clip": "assets/audio/husary-107-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6203.mp3",
       "provider": "Al Quran Cloud",
@@ -2879,7 +3044,7 @@ const QURAN_LIBRARY = {
       "sha256": "581897837fb0818eff31dc6d6cd74270c49aaacd79a2b18d69b920027b576493",
       "prefixedBasmala": false
     },
-    "وَيَمْنَعُونَ ٱلْمَاعُونَ": {
+    "107:7": {
       "clip": "assets/audio/husary-107-7.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6204.mp3",
       "provider": "Al Quran Cloud",
@@ -2890,7 +3055,7 @@ const QURAN_LIBRARY = {
       "sha256": "85b8e7e764c4a954739edcbcfa96045495e3f92b2e1781c702a0590aeec9b5e3",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ يَٰٓأَيُّهَا ٱلْكَٰفِرُونَ": {
+    "109:1": {
       "clip": "assets/audio/husary-109-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6208.mp3",
       "provider": "Al Quran Cloud",
@@ -2901,7 +3066,7 @@ const QURAN_LIBRARY = {
       "sha256": "072609859bc7012ff27a7c2bcc4df3fa63bb079d82310074e3325cf38d11066b",
       "prefixedBasmala": true
     },
-    "لَآ أَعْبُدُ مَا تَعْبُدُونَ": {
+    "109:2": {
       "clip": "assets/audio/husary-109-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6209.mp3",
       "provider": "Al Quran Cloud",
@@ -2912,18 +3077,18 @@ const QURAN_LIBRARY = {
       "sha256": "4adf869ea0620617bc1ac36b185bcdc53351565fb72c0c8baa7c3d0e0792c97f",
       "prefixedBasmala": false
     },
-    "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ": {
-      "clip": "assets/audio/husary-109-5.mp3",
-      "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6212.mp3",
+    "109:3": {
+      "clip": "assets/audio/husary-109-3.mp3",
+      "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6210.mp3",
       "provider": "Al Quran Cloud",
       "reciter": "Mahmoud Khalil Al-Husary",
-      "reference": "109:5",
+      "reference": "109:3",
       "sourceText": "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
       "sourceApi": "https://api.alquran.cloud/v1/surah/109/editions/quran-uthmani,id.indonesian,ar.husary",
-      "sha256": "987f896b8c0795038122adb46d9756afdea0d197d4f89ddb83c8d65a22b21dc8",
+      "sha256": "8b7198316281ee823b282896edb000aacf617aced9fc47f541b15ddeaf0d37f4",
       "prefixedBasmala": false
     },
-    "وَلَآ أَنَا۠ عَابِدٌۭ مَّا عَبَدتُّمْ": {
+    "109:4": {
       "clip": "assets/audio/husary-109-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6211.mp3",
       "provider": "Al Quran Cloud",
@@ -2934,7 +3099,18 @@ const QURAN_LIBRARY = {
       "sha256": "6ae6113ca192321f343b24519ac541e1d35c52aac33b81a362ea3d872b69ebb7",
       "prefixedBasmala": false
     },
-    "لَكُمْ دِينُكُمْ وَلِىَ دِينِ": {
+    "109:5": {
+      "clip": "assets/audio/husary-109-5.mp3",
+      "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6212.mp3",
+      "provider": "Al Quran Cloud",
+      "reciter": "Mahmoud Khalil Al-Husary",
+      "reference": "109:5",
+      "sourceText": "وَلَآ أَنتُمْ عَٰبِدُونَ مَآ أَعْبُدُ",
+      "sourceApi": "https://api.alquran.cloud/v1/surah/109/editions/quran-uthmani,id.indonesian,ar.husary",
+      "sha256": "987f896b8c0795038122adb46d9756afdea0d197d4f89ddb83c8d65a22b21dc8",
+      "prefixedBasmala": false
+    },
+    "109:6": {
       "clip": "assets/audio/husary-109-6.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6213.mp3",
       "provider": "Al Quran Cloud",
@@ -2945,7 +3121,7 @@ const QURAN_LIBRARY = {
       "sha256": "71cc3f8725f7b92647a1ead98ec3e27da4ac45cb79b815bafb829426d41cff19",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ": {
+    "110:1": {
       "clip": "assets/audio/husary-110-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6214.mp3",
       "provider": "Al Quran Cloud",
@@ -2956,7 +3132,7 @@ const QURAN_LIBRARY = {
       "sha256": "4cba24a50214fdbc904f108ce4a093ddac43a8ffda6fb60c5b9840e2015b7ed1",
       "prefixedBasmala": true
     },
-    "وَرَأَيْتَ ٱلنَّاسَ يَدْخُلُونَ فِى دِينِ ٱللَّهِ أَفْوَاجًۭا": {
+    "110:2": {
       "clip": "assets/audio/husary-110-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6215.mp3",
       "provider": "Al Quran Cloud",
@@ -2967,7 +3143,7 @@ const QURAN_LIBRARY = {
       "sha256": "822c6fce119500c86089f26f974b23d87bc0751291b3af83e4890ce7e6e40f06",
       "prefixedBasmala": false
     },
-    "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَٱسْتَغْفِرْهُ ۚ إِنَّهُۥ كَانَ تَوَّابًۢا": {
+    "110:3": {
       "clip": "assets/audio/husary-110-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6216.mp3",
       "provider": "Al Quran Cloud",
@@ -2978,7 +3154,7 @@ const QURAN_LIBRARY = {
       "sha256": "a674aa8125bf930d137e13444725c79ca781cdb116fc6612562fa0998c8b4a55",
       "prefixedBasmala": false
     },
-    "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ تَبَّتْ يَدَآ أَبِى لَهَبٍۢ وَتَبَّ": {
+    "111:1": {
       "clip": "assets/audio/husary-111-1.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6217.mp3",
       "provider": "Al Quran Cloud",
@@ -2989,7 +3165,7 @@ const QURAN_LIBRARY = {
       "sha256": "9dc109a38374438c20ac9696349f7017a124a846615a9ea50ed8e5115bea5941",
       "prefixedBasmala": true
     },
-    "مَآ أَغْنَىٰ عَنْهُ مَالُهُۥ وَمَا كَسَبَ": {
+    "111:2": {
       "clip": "assets/audio/husary-111-2.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6218.mp3",
       "provider": "Al Quran Cloud",
@@ -3000,7 +3176,7 @@ const QURAN_LIBRARY = {
       "sha256": "069dfa6064a764898b468c6422c0628c02f7ebc7ecc4afe6eae93c3c5641bbeb",
       "prefixedBasmala": false
     },
-    "سَيَصْلَىٰ نَارًۭا ذَاتَ لَهَبٍۢ": {
+    "111:3": {
       "clip": "assets/audio/husary-111-3.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6219.mp3",
       "provider": "Al Quran Cloud",
@@ -3011,7 +3187,7 @@ const QURAN_LIBRARY = {
       "sha256": "6e5346493fa0c5e56af2e56336d8e02f3cecc958af505b5fd36bb1c1436fef72",
       "prefixedBasmala": false
     },
-    "وَٱمْرَأَتُهُۥ حَمَّالَةَ ٱلْحَطَبِ": {
+    "111:4": {
       "clip": "assets/audio/husary-111-4.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6220.mp3",
       "provider": "Al Quran Cloud",
@@ -3022,7 +3198,7 @@ const QURAN_LIBRARY = {
       "sha256": "7eca5109ef7e54f5e829b6318092f1406c7467c40da4782e3192a336a150de52",
       "prefixedBasmala": false
     },
-    "فِى جِيدِهَا حَبْلٌۭ مِّن مَّسَدٍۭ": {
+    "111:5": {
       "clip": "assets/audio/husary-111-5.mp3",
       "remote": "https://cdn.islamic.network/quran/audio/128/ar.husary/6221.mp3",
       "provider": "Al Quran Cloud",
