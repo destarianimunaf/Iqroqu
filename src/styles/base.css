@@ -3,10 +3,19 @@
    Palet:  krem kertas #FFF8EA | tinta ungu #2B2140
            teal utama #1B7A72 | kuning ceria #FFC93C
            koral #FF6F59 | ungu lembut #7C83FD
-   Font:   Baloo 2 (judul), Nunito (isi), Amiri (huruf Arab)
+   Font:   Fredoka (judul & isi), Amiri (huruf Arab)
    ========================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+/* Local open-license rounded type; Arabic retains its separate Amiri face. */
+@font-face {
+  font-family: 'Fredoka';
+  src: url('../../assets/fonts/Fredoka-Latin.woff') format('woff');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   --paper: #FFF8EA;
@@ -39,7 +48,7 @@ html, body {
   padding: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: 'IqroQu Symbols', 'Nunito', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   min-height: 100vh;
 }
 
@@ -55,7 +64,7 @@ body {
 }
 
 h1, h2, h3, .display {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   margin: 0;
 }
@@ -106,7 +115,7 @@ a:focus-visible,
 .topbar .brand { flex-shrink: 0; }
 .stat-pills { display: flex; gap: 6px; flex-shrink: 0; }
 .stat-pill {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 13px;
   border-radius: 999px;
@@ -133,7 +142,7 @@ a:focus-visible,
   color: var(--coral);
 }
 .iqroqu-logo {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 24px;
   letter-spacing: 0.5px;
@@ -148,7 +157,7 @@ a:focus-visible,
   border-radius: 999px;
   padding: 8px 16px;
   font-weight: 700;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   box-shadow: var(--card-shadow);
   transition: transform 0.15s ease;
   white-space: nowrap;
@@ -184,7 +193,7 @@ a:focus-visible,
 }
 .corner-mascot-block .mascot-illust.big { width: 108px; height: 134px; }
 .corner-mascot-note {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 14px;
   color: var(--teal-dark);
@@ -228,7 +237,7 @@ a:focus-visible,
   z-index: 2;
   background: var(--violet);
   color: #fff;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 12px;
   padding: 5px 16px;
@@ -339,7 +348,7 @@ a:focus-visible,
 }
 .bn-item:active { transform: scale(0.94); }
 .bn-icon { font-size: 20px; opacity: 0.5; filter: grayscale(1); transition: all 0.15s ease; }
-.bn-label { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 700; font-size: 9.5px; color: #ab9fc4; white-space: nowrap; }
+.bn-label { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 700; font-size: 9.5px; color: #ab9fc4; white-space: nowrap; }
 .bn-item.active { background: var(--paper); }
 .bn-item.active .bn-icon { opacity: 1; filter: none; transform: translateY(-1px); }
 .bn-item.active .bn-label { color: var(--teal-dark); }
@@ -358,7 +367,7 @@ a:focus-visible,
   text-align: center;
   box-shadow: var(--card-shadow);
 }
-.ps-num { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 19px; color: var(--teal-dark); }
+.ps-num { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 19px; color: var(--teal-dark); }
 .ps-label { font-size: 10.5px; font-weight: 700; color: #8A7F9C; margin-top: 2px; }
 
 .progres-list { display: flex; flex-direction: column; gap: 12px; }
@@ -381,7 +390,7 @@ a:focus-visible,
 }
 .progres-row-body { flex: 1; min-width: 0; }
 .progres-row-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
-.progres-row-title { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 14.5px; color: var(--ink); }
+.progres-row-title { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 14.5px; color: var(--ink); }
 .progres-row-count { font-size: 11px; font-weight: 700; color: #8A7F9C; white-space: nowrap; }
 .progres-row-badge {
   font-size: 10.5px; font-weight: 800; color: var(--green);
@@ -403,12 +412,12 @@ a:focus-visible,
 }
 .main-play-icon { font-size: 30px; flex-shrink: 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15)); }
 .main-play-body { flex: 1; min-width: 0; }
-.main-play-title { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 15px; }
+.main-play-title { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 15px; }
 .main-play-sub { font-size: 11.5px; font-weight: 700; opacity: 0.9; margin-top: 1px; }
 .main-play-btn {
   background: #fff;
   color: var(--ink);
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 13px;
   padding: 9px 16px;
@@ -432,13 +441,13 @@ a:focus-visible,
 }
 .favorit-icon { font-size: 28px; flex-shrink: 0; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15)); }
 .favorit-body { flex: 1; min-width: 0; }
-.favorit-title { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 14.5px; }
+.favorit-title { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 14.5px; }
 .favorit-sub { font-size: 11px; font-weight: 700; opacity: 0.9; margin-top: 1px; }
 .favorit-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .favorit-open {
   background: #fff;
   color: var(--ink);
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 12px;
   padding: 8px 12px;
@@ -480,10 +489,10 @@ a:focus-visible,
   padding: 14px;
   box-shadow: var(--card-shadow);
 }
-.setting-title { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px; color: var(--ink); }
+.setting-title { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 14px; color: var(--ink); }
 .setting-sub { font-size: 11px; font-weight: 700; color: #8A7F9C; margin-top: 2px; }
 .setting-toggle {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 12px;
   padding: 8px 16px;
@@ -497,7 +506,7 @@ a:focus-visible,
 .setting-toggle:active { transform: translateY(3px); box-shadow: none; }
 .setting-toggle.on { background: var(--green); }
 .setting-btn {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 12.5px;
   padding: 8px 16px;
@@ -534,7 +543,7 @@ a:focus-visible,
 .dash-hero p { margin: 0; font-weight: 600; opacity: 0.95; position: relative; z-index: 1; }
 
 .menu-section-title {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 19px;
   color: var(--teal-dark);
@@ -590,7 +599,7 @@ a:focus-visible,
   padding: 9px 12px 10px;
   text-align: left;
 }
-.dpl-title { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 14px; color: #fff; line-height: 1.15; }
+.dpl-title { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 14px; color: #fff; line-height: 1.15; }
 .dpl-sub { font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.85); margin-top: 1px; }
 
 /* ---------- Dunia Belajar (ikon bundar geser horizontal) ---------- */
@@ -624,7 +633,7 @@ a:focus-visible,
 .world-circle:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(43,33,64,0.25); }
 .world-icon { font-size: 36px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.15)); }
 .world-label {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 11.5px;
   color: var(--ink);
@@ -685,7 +694,7 @@ a:focus-visible,
   justify-content: space-between;
   gap: 6px;
 }
-.iq-card-title { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; color: var(--ink); line-height: 1.15; }
+.iq-card-title { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 13px; color: var(--ink); line-height: 1.15; }
 .iq-card-sub { font-size: 10px; font-weight: 700; color: #8A7F9C; margin-top: 2px; }
 .iq-card-star {
   width: 26px; height: 26px;
@@ -746,7 +755,7 @@ a:focus-visible,
 .shell-title-badge {
   background: linear-gradient(160deg, #1f8a4c, #146138);
   color: #fff;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: clamp(13px, 3.4vw, 17px);
   padding: 9px 18px;
@@ -836,7 +845,7 @@ a:focus-visible,
   top: 7px;
   background: rgba(255,255,255,0.92);
   color: var(--ink);
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 11px;
   padding: 3px 9px;
@@ -1003,7 +1012,7 @@ a:focus-visible,
 }
 
 .shelf-label {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 18px;
   color: var(--teal-dark);
@@ -1073,7 +1082,7 @@ a:focus-visible,
 }
 @keyframes ringspin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
 .duo-node-label {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 13px;
   color: var(--ink);
@@ -1140,7 +1149,7 @@ a:focus-visible,
   min-height: 140px;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
-.book-jilid { font-family: 'Baloo 2'; font-size: 20px; }
+.book-jilid { font-family: 'Fredoka'; font-size: 20px; }
 .book-deskripsi { font-size: 13px; font-weight: 700; opacity: 0.95; }
 .book-progress {
   display: flex;
@@ -1162,7 +1171,7 @@ a:focus-visible,
   flex: 1;
   border-radius: 999px;
   padding: 7px 6px;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 12.5px;
   background: rgba(255,255,255,0.9);
@@ -1222,7 +1231,7 @@ a:focus-visible,
 .flashcard .arabic.small { font-size: 27px; line-height: 1.7; }
 
 .flashcard .latin {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-size: 20px;
   color: var(--teal-dark);
   margin-top: 10px;
@@ -1264,7 +1273,7 @@ a:focus-visible,
   border: 2px solid var(--ink);
   border-radius: 999px;
   padding: 7px 14px;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 12.5px;
   color: var(--ink);
@@ -1285,7 +1294,7 @@ a:focus-visible,
 }
 
 .btn {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 16px;
   border-radius: 999px;
@@ -1365,7 +1374,7 @@ a:focus-visible,
   display: block;
 }
 .ws-title {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 17px;
   color: var(--teal-dark);
@@ -1385,7 +1394,7 @@ a:focus-visible,
   background: var(--teal);
   color: #fff;
   font-weight: 800;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   display: flex; align-items: center; justify-content: center;
   font-size: 13px;
   flex-shrink: 0;
@@ -1405,7 +1414,7 @@ a:focus-visible,
   border: 2px solid var(--ink);
   border-radius: 12px;
   padding: 8px 10px;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 12.5px;
   background: #fff;
@@ -1426,7 +1435,7 @@ a:focus-visible,
   border-radius: 16px;
   transform: rotate(-2deg);
   color: var(--coral);
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 20px;
   background: rgba(255,111,89,0.06);
@@ -1457,13 +1466,13 @@ a:focus-visible,
 }
 .order-chip:active { transform: translateY(3px); }
 .order-chip .oc-arab { font-family: 'Amiri', serif; direction: rtl; font-size: 22px; }
-.order-chip .oc-latin { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-size: 12.5px; color: var(--teal-dark); margin-top: 2px; }
+.order-chip .oc-latin { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-size: 12.5px; color: var(--teal-dark); margin-top: 2px; }
 .order-chip .oc-badge {
   position: absolute; top: 50%; right: 10px; transform: translateY(-50%);
   width: 26px; height: 26px; border-radius: 50%;
   background: var(--paper-line);
   display: flex; align-items: center; justify-content: center;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 13px; color: var(--ink);
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 13px; color: var(--ink);
 }
 .order-chip.placed { background: var(--paper); }
 .order-chip.placed .oc-badge { background: var(--yellow); }
@@ -1483,13 +1492,13 @@ a:focus-visible,
   margin: 14px 0 8px;
 }
 .tf-card .tf-arab { font-family: 'Amiri', serif; direction: rtl; font-size: 46px; color: var(--ink); }
-.tf-card .tf-latin { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-size: 18px; color: var(--teal-dark); margin-top: 8px; }
+.tf-card .tf-latin { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-size: 18px; color: var(--teal-dark); margin-top: 8px; }
 .tf-card .tf-hint { font-size: 12.5px; font-weight: 700; color: #8A7F9C; margin-top: 6px; }
 .tf-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
 .tf-btn {
   border-radius: var(--radius-md);
   padding: 18px 10px;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 800;
   font-size: 17px;
   box-shadow: var(--card-shadow);
@@ -1523,7 +1532,7 @@ a:focus-visible,
   border: 2px solid var(--ink);
   border-radius: var(--radius-md);
   padding: 16px 8px;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-size: 16px;
   font-weight: 700;
   transition: transform 0.12s ease;
@@ -1535,7 +1544,7 @@ a:focus-visible,
 .quiz-feedback {
   min-height: 26px;
   font-weight: 800;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   margin-top: 14px;
   color: var(--teal-dark);
 }
@@ -1548,7 +1557,7 @@ a:focus-visible,
   border-radius: 999px;
   padding: 6px 14px;
   font-weight: 800;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
 }
 
 .clue-box {
@@ -1576,7 +1585,7 @@ a:focus-visible,
   border: 2px solid var(--ink);
   border-radius: 999px;
   padding: 6px 14px;
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 14px;
 }
@@ -1603,7 +1612,7 @@ a:focus-visible,
   text-align: center;
   word-break: break-word;
 }
-.match-card.face-latin { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-size: 13px; }
+.match-card.face-latin { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-size: 13px; }
 .match-card.face-arab { font-family: 'Amiri', serif; font-size: 26px; }
 .match-card.flipped { background: #fff; color: var(--ink); border: 2px solid var(--violet); }
 .match-card.matched { background: var(--green); color: #fff; opacity: 0.85; cursor: default; }
@@ -1666,7 +1675,7 @@ a:focus-visible,
   justify-content: center;
   font-size: 56px;
 }
-.cat-popup-title { font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif; font-weight: 800; font-size: 21px; color: var(--teal-dark); margin-bottom: 4px; }
+.cat-popup-title { font-family: 'IqroQu Symbols', 'Fredoka', sans-serif; font-weight: 800; font-size: 21px; color: var(--teal-dark); margin-bottom: 4px; }
 .cat-popup-desc { font-size: 13px; font-weight: 700; color: #8A7F9C; margin-bottom: 12px; }
 .cat-popup-progress { font-size: 11.5px; font-weight: 700; color: #8A7F9C; margin: 6px 0 16px; }
 .cat-popup-start { width: 100%; }
@@ -1694,7 +1703,7 @@ a:focus-visible,
 .celebrate-card h3 { font-size: 22px; color: var(--teal-dark); margin: 8px 0; }
 .celebrate-card p { font-weight: 700; color: #6b6280; margin-bottom: 6px; }
 .xp-earned {
-  font-family: 'IqroQu Symbols', 'Baloo 2', sans-serif;
+  font-family: 'IqroQu Symbols', 'Fredoka', sans-serif;
   font-weight: 700;
   font-size: 13px;
   color: var(--teal-dark);

@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   font:
-    800 21px/1.2 "Baloo 2",
+    800 21px/1.2 "Fredoka",
     cursive;
 }
 .world-race-link .world-icon {
@@ -80,7 +80,7 @@
 .race-heading h1,
 .race-result h1 {
   font:
-    800 clamp(26px, 4vw, 48px) / 1.1 "Baloo 2",
+    800 clamp(26px, 4vw, 48px) / 1.1 "Fredoka",
     cursive;
   color: #365d42;
   margin: 7px 0;
@@ -133,7 +133,7 @@
 }
 .runner-choice strong {
   font:
-    800 27px/1.2 "Baloo 2",
+    800 27px/1.2 "Fredoka",
     cursive;
 }
 .runner-choice small {
@@ -420,7 +420,7 @@
 }
 .race-pause-overlay h2 {
   font:
-    800 32px/1.1 "Baloo 2",
+    800 32px/1.1 "Fredoka",
     cursive;
   margin: 0;
 }

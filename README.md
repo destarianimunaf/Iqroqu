@@ -49,7 +49,10 @@ src/
     playful.css            Atlas ikon, bentuk tombol, dan perayaan Raqi
     world.css              Dunia ilustrasi satu layar dan layout tanpa scroll
     race.css               Lintasan dan sprite anak untuk Lari Bintang
+    controls.css           Bentuk tombol pil dan pilihan membulat yang konsisten
+    motion.css             Intro bergerak, perayaan, dan mode kurangi gerakan
 assets/
+  fonts/                   Fredoka lokal (~35 KB) dan lisensi OFL
   images/                  Ilustrasi yang sebelumnya tertanam di HTML
   audio/                   MP3, manifest.js, dan catatan sumber rekaman
 scripts/
@@ -74,7 +77,9 @@ tests/
 | Intro saat pertama buka | `src/screens/welcome.js` |
 | Tombol “Aku bisa!” dan perpindahan kartu | `src/screens/lessons.js` |
 | Dunia baru, ukuran layar, dan tampilan HP | `src/styles/world.css` |
-| Ikon ilustrasi dan gerak/perayaan Raqi | `src/data/icons.js` dan `src/styles/playful.css` |
+| Ikon ilustrasi | `src/data/icons.js` dan `src/styles/playful.css` |
+| Intro dan gerak/perayaan Raqi | `src/styles/motion.css` |
+| Bentuk tombol dan pilihan | `src/styles/controls.css` |
 | Kredit footer seluruh layar | `setScreen()` di `src/ui.js` |
 | Suara dan penanganan gagal memutar | `src/audio.js` |
 
@@ -143,8 +148,11 @@ juga menghapus progres misi harian.
 
 ## Motion
 
-Intro promosi tanpa suara muncul sekali per tab, bisa dilewati atau diputar
-ulang saat sesi tab baru. Pengaturan perangkat “kurangi
+Intro promosi tanpa suara muncul sekali per versi/tab, bisa dilewati atau diputar
+ulang lewat tombol **Intro** di beranda. Ilustrasi mengambang dan Raqi memakai
+aset lokal serta CSS, bukan unduhan video. Huruf antarmuka memakai **Fredoka**
+berlisensi OFL yang disimpan lokal; tulisan Arab tetap memakai **Amiri**.
+Pengaturan perangkat “kurangi
 gerakan” menonaktifkan animasi tanpa menyembunyikan isinya.
 
 **Aku bisa!** menyimpan kartu lalu otomatis berpindah dengan sapuan seperti air
@@ -157,7 +165,7 @@ izin suara; bila perangkat masih memblokirnya, tombol dengarkan tetap tersedia.
 
 Raqi bergerak memakai gambar yang sudah dimuat dan CSS `transform`, tanpa
 video, library animasi, atau loop JavaScript per frame. Popup **Hebat! Kamu
-bisa!** tampil singkat sebelum kartu mengalir ke langkah berikutnya. Hasil
+bisa!** tampil sekitar satu detik sebelum kartu mengalir ke langkah berikutnya. Hasil
 game juga menampilkan perayaan Raqi dan tombol **Lanjut petualangan** untuk
 membuka materi yang belum selesai, tanpa melewati kunci modul.
 

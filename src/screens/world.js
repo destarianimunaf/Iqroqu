@@ -3,7 +3,7 @@ function renderDashboard() {
   const next = recommendedAdventure();
   pendingActivity = null;
   setScreen(`${adventureHeader()}
-    <section class="world-welcome"><span class="eyebrow">DUNIA KECIL, PETUALANGAN BESAR</span><h1>Hari ini,<br>mau ke mana?</h1><p>Ada banyak cara untuk jadi hebat.<br>Yuk, temukan caramu bersama Raqi!</p><button class="age-chip" data-route="exams">${worldIcon("leaf")} Teman usia ${ageGroup().label}</button></section>
+    <section class="world-welcome"><span class="eyebrow">DUNIA KECIL, PETUALANGAN BESAR</span><h1>Hari ini,<br>mau ke mana?</h1><p>Ada banyak cara untuk jadi hebat.<br>Yuk, temukan caramu bersama Raqi!</p><div class="world-welcome-actions"><button class="age-chip" data-route="exams">${worldIcon("leaf")} Teman usia ${ageGroup().label}</button><button class="intro-replay" id="welcomeReplay" aria-label="Putar ulang motion pembuka">${worldIcon("play")} Intro</button></div></section>
     <div class="world-map" aria-label="Peta dunia belajar IqroQu">
       <div class="map-ambient ambient-one" aria-hidden="true"></div><div class="map-ambient ambient-two" aria-hidden="true"></div>
       ${WORLD_DESTINATIONS.map((d) => `<button class="map-destination destination-${d.id}" data-destination="${d.id}" style="--map-x:${d.x}%;--map-y:${d.y}%;--destination-color:${d.color}" aria-label="${d.title}: ${d.subtitle}"><span class="destination-marker">${worldIcon(d.icon)}</span><span class="destination-label"><small>${d.tag}</small><strong>${d.title}</strong><span>${worldIcon("arrow")}</span></span></button>`).join("")}
@@ -14,6 +14,7 @@ function renderDashboard() {
   document
     .getElementById("continueAdventure")
     .addEventListener("click", () => openModule(next.category, next.module.id));
+  document.getElementById("welcomeReplay").addEventListener("click", showWelcome);
   root.querySelectorAll("[data-destination]").forEach((button) =>
     button.addEventListener("click", () => {
       const destination = WORLD_DESTINATIONS.find(

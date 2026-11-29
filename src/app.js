@@ -150,7 +150,7 @@ window.addEventListener?.("resize", () => {
 
 render();
 try {
-  if (!sessionStorage.getItem("iqroqu-intro-seen")) showWelcome();
+  if (!sessionStorage.getItem(WELCOME_SEEN_KEY)) showWelcome();
 } catch (_) {
   showWelcome();
 }

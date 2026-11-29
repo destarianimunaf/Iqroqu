@@ -1,4 +1,5 @@
 // Intro promosi dapat dilewati atau diputar ulang; tidak mengubah progres.
+const WELCOME_SEEN_KEY = "iqroqu-intro-seen-v2";
 function showWelcome() {
   const dialog = document.getElementById("welcomeDialog");
   if (!dialog || typeof dialog.showModal !== "function" || dialog.open) return;
@@ -6,9 +7,9 @@ function showWelcome() {
     <button class="intro-skip" id="skipIntro">Lewati ${gameIcon("arrow")}</button>
     <div class="intro-scene" aria-hidden="true">
       <div class="intro-sun"></div><span class="intro-spark spark-one">✦</span><span class="intro-spark spark-two">✦</span>
-      <div class="intro-orbit orbit-book"><img src="${IMG_CARD_IQRO}" alt=""></div>
-      <div class="intro-orbit orbit-arab"><img src="${IMG_CARD_ARAB}" alt=""></div>
-      <div class="intro-orbit orbit-pray"><img src="${IMG_CARD_DOA}" alt=""></div>
+      <div class="intro-orbit orbit-book">${worldIcon("book")}</div>
+      <div class="intro-orbit orbit-arab">${worldIcon("trail")}</div>
+      <div class="intro-orbit orbit-pray">${worldIcon("star")}</div>
       <img class="intro-raqi" src="${IMG_MASCOT}" alt="">
       <span class="intro-raqi-name">Hai, aku Raqi!</span>
     </div>
@@ -26,7 +27,7 @@ function showWelcome() {
   document.getElementById("startIntro").addEventListener("click", close);
   dialog.onclose = () => {
     document.body.classList.remove("intro-open");
-    try { sessionStorage.setItem("iqroqu-intro-seen", "1"); } catch (_) { /* Private mode. */ }
+    try { sessionStorage.setItem(WELCOME_SEEN_KEY, "1"); } catch (_) { /* Private mode. */ }
   };
   document.body.classList.add("intro-open");
   dialog.showModal();

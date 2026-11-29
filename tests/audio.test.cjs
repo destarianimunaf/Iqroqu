@@ -298,6 +298,34 @@ test('Aku bisa advances exactly once, cancels on navigation, and opens games aft
   assert.equal(h.run('getProgress("arab","a9").selesai'), false, 'never complete skipped cards');
 });
 
+test('the welcome motion opens, skips, and replays without missing artwork or changing progress', () => {
+  const h = harness();
+  const dialog = h.node('welcomeDialog');
+  const session = new Map();
+  h.context.document.body = h.node('body');
+  h.context.sessionStorage = {
+    getItem: key => session.get(key),
+    setItem: (key, value) => session.set(key, value),
+  };
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; dialog.onclose(); };
+  const before = h.run('JSON.stringify(loadProgress())');
+  h.run('showWelcome()');
+  assert.equal(dialog.open, true);
+  assert.ok(dialog.innerHTML.includes(h.run('IMG_MASCOT')));
+  assert.ok(!dialog.innerHTML.includes('undefined'));
+  assert.match(dialog.innerHTML, /intro-orbit orbit-book/);
+  h.node('skipIntro').handlers.click();
+  assert.equal(dialog.open, false);
+  assert.equal(session.get(h.run('WELCOME_SEEN_KEY')), '1');
+  h.run('state.view="dashboard";render()');
+  h.node('welcomeReplay').handlers.click();
+  assert.equal(dialog.open, true, 'the home button replays even after the intro was seen');
+  h.node('startIntro').handlers.click();
+  assert.equal(dialog.open, false);
+  assert.equal(h.run('JSON.stringify(loadProgress())'), before);
+});
+
 test('illustrated icons preserve Arabic content and accessible labels', () => {
   const h = harness();
   const markup = '<button aria-label="Suara ⭐ بَ" title="Putar ▶">بَ ▶ ☆</button>';

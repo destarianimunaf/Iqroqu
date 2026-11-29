@@ -79,7 +79,7 @@ function renderLesson() {
       }
       const nextFocus = document.getElementById(isLast ? "tileQuiz" : "btnBisa");
       if (nextFocus) nextFocus.focus({ preventScroll: true });
-    }, reducedMotion ? 0 : 760);
+    }, reducedMotion ? 0 : 1100);
   });
   document.getElementById("btnPrev").addEventListener("click", () => {
     if (!lessonAdvancing && state.cardIndex > 0) { state.cardIndex -= 1; render(); }
