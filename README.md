@@ -24,6 +24,7 @@ src/
   state.js                 Progres, favorit, XP, streak, dan state permainan
   learning.js              Usia, halaman pilihan, navigasi, dan skor tantangan
   audio.js                 Pemutaran contoh suara, fallback, dan musik latar
+  effects.js               Bunyi tombol ringan dan pengaturan mute terpisah
   ui.js                    Ikon, komponen bersama, dan helper tampilan
   data/
     categories.js          Label, warna, dan pilihan game setiap kategori
@@ -51,15 +52,18 @@ src/
     race.css               Lintasan dan sprite anak untuk Lari Bintang
     controls.css           Bentuk tombol pil dan pilihan membulat yang konsisten
     motion.css             Intro bergerak, perayaan, dan mode kurangi gerakan
+    mobile.css             Layout HP tanpa tabrakan, tipografi, dan rotasi layar
 assets/
   fonts/                   Fredoka lokal (~35 KB) dan lisensi OFL
   images/                  Ilustrasi yang sebelumnya tertanam di HTML
   audio/                   MP3, manifest.js, dan catatan sumber rekaman
 scripts/
+  check_mobile_layout.py   Regresi geometri HP, dock, dan pilihan tanpa tabrakan
   generate_arabic_audio.py  Membuat ulang contoh audio
   import_quran_lessons.py   Impor enam surah lengkap dan ayat Al-Husary
 tests/
   audio.test.cjs           Audio, lanjut kartu, dan resume pelajaran
+  effects.test.cjs         Bunyi tombol, mute, dan pembersihan node audio
   progress.test.cjs        Progres, XP, streak, timer, dan reset
   race.test.cjs            Lompatan, peringkat, jeda, dan hadiah tanpa duplikasi
   static.test.cjs          Jalur berkas tampilan dan aset
@@ -76,16 +80,26 @@ tests/
 | Gambar Raqi atau ilustrasi kartu | `assets/images/` dan `src/data/images.js` |
 | Intro saat pertama buka | `src/screens/welcome.js` |
 | Tombol “Aku bisa!” dan perpindahan kartu | `src/screens/lessons.js` |
-| Dunia baru, ukuran layar, dan tampilan HP | `src/styles/world.css` |
+| Dunia desktop dan komponen layar | `src/styles/world.css` |
+| Layout HP, ukuran tulisan, dan rotasi | `src/styles/mobile.css` |
 | Ikon ilustrasi | `src/data/icons.js` dan `src/styles/playful.css` |
 | Intro dan gerak/perayaan Raqi | `src/styles/motion.css` |
 | Bentuk tombol dan pilihan | `src/styles/controls.css` |
 | Kredit footer seluruh layar | `setScreen()` di `src/ui.js` |
 | Suara dan penanganan gagal memutar | `src/audio.js` |
+| Bunyi ketika tombol ditekan | `src/effects.js` |
 
 Skrip memakai JavaScript biasa dan dimuat berurutan dengan `defer` di
 `index.html`; `src/app.js` dijalankan paling akhir setelah data dan fungsi siap.
 Tidak ada bundler atau dependensi runtime baru.
+
+Bunyi tombol adalah nada lembut 75 ms dari Web Audio, bukan berkas yang diunduh.
+Efek baru dibuat setelah ketukan atau aktivasi keyboard, memakai AudioContext
+musik yang sama, dan node-nya dilepas setelah selesai. Di ruang orang tua,
+**Musik** dan **Tombol** bisa dimatikan terpisah; rekaman pelajaran tidak ikut mati.
+Pada HP, Raqi mendapat area sendiri di samping sapaan dan pilihan memakai grid
+yang tidak bertumpuk. Daftar di HP pendek menampilkan satu pilihan per halaman
+agar tulisan tetap besar, tanpa membuat dokumen bisa digulir ke bawah.
 
 **Jangan mengganti ID modul atau menyisipkan kartu di tengah modul lama.**
 Progres menyimpan ID modul dan indeks kartu. Tambahkan modul baru untuk materi
@@ -253,7 +267,20 @@ node --test tests/*.test.cjs
 
 Mencakup ketersediaan aset, audio tanpa suara Arab perangkat, urutan suku kata,
 pemutaran pelan, retry/fallback, interupsi navigasi, lanjut kartu, resume,
-localStorage, XP, streak, unlock modul, dan reset.
+localStorage, XP, streak, unlock modul, reset, bunyi tombol, dan mute terpisah.
+
+Untuk pemeriksaan geometri sembilan ukuran layar (server lokal tetap berjalan):
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 scripts/check_mobile_layout.py
+```
+
+Playwright hanya alat pemeriksaan, tidak dikirim ke aplikasi. Opsi `--url`
+mengarahkan pemeriksaan ke hasil deploy dan `--cdp` memakai browser yang sudah
+berjalan. Pemeriksaan mendeteksi kontrol terpotong, dock keluar layar, tabrakan
+tujuan/Raqi, dan tulisan utama terlalu kecil; bukan penilaian kualitas ilustrasi.
 
 ## Ilustrasi dan font
 

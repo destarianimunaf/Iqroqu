@@ -3,14 +3,14 @@ function renderDashboard() {
   const next = recommendedAdventure();
   pendingActivity = null;
   setScreen(`${adventureHeader()}
-    <section class="world-welcome"><span class="eyebrow">DUNIA KECIL, PETUALANGAN BESAR</span><h1>Hari ini,<br>mau ke mana?</h1><p>Ada banyak cara untuk jadi hebat.<br>Yuk, temukan caramu bersama Raqi!</p><div class="world-welcome-actions"><button class="age-chip" data-route="exams">${worldIcon("leaf")} Teman usia ${ageGroup().label}</button><button class="intro-replay" id="welcomeReplay" aria-label="Putar ulang motion pembuka">${worldIcon("play")} Intro</button></div></section>
-    <div class="world-map" aria-label="Peta dunia belajar IqroQu">
+    <div class="world-hello"><section class="world-welcome"><span class="eyebrow">DUNIA KECIL, PETUALANGAN BESAR</span><h1>Hari ini,<br>mau ke mana?</h1><p>Ada banyak cara untuk jadi hebat.<br>Yuk, temukan caramu bersama Raqi!</p><div class="world-welcome-actions"><button class="age-chip" data-route="exams">${worldIcon("leaf")} Teman usia ${ageGroup().label}</button><button class="intro-replay" id="welcomeReplay" aria-label="Putar ulang motion pembuka">${worldIcon("play")} Intro</button></div></section>
+    <aside class="raqi-companion"><img src="${IMG_MASCOT}" alt="Raqi melambaikan tangan"><div><span>HAI, SAHABAT!</span><p>Satu langkah kecil.<br>Petualangan yang besar.</p></div></aside></div>
+    <div class="world-playgrounds"><div class="world-map" aria-label="Peta dunia belajar IqroQu">
       <div class="map-ambient ambient-one" aria-hidden="true"></div><div class="map-ambient ambient-two" aria-hidden="true"></div>
       ${WORLD_DESTINATIONS.map((d) => `<button class="map-destination destination-${d.id}" data-destination="${d.id}" style="--map-x:${d.x}%;--map-y:${d.y}%;--destination-color:${d.color}" aria-label="${d.title}: ${d.subtitle}"><span class="destination-marker">${worldIcon(d.icon)}</span><span class="destination-label"><small>${d.tag}</small><strong>${d.title}</strong><span>${worldIcon("arrow")}</span></span></button>`).join("")}
     </div>
-    <aside class="raqi-companion"><img src="${IMG_MASCOT}" alt="Raqi melambaikan tangan"><div><span>HAI, SAHABAT!</span><p>Satu langkah kecil.<br>Petualangan yang besar.</p></div></aside>
-    <button class="continue-ticket" id="continueAdventure"><span class="ticket-icon">${worldIcon("trail")}</span><span><small>LANJUTKAN LANGKAHMU</small><strong>${next.module.judul}</strong><span>${TOPIC_META[next.category].title} · ${getProgress(next.category, next.module.id).seen.length}/${next.module.kartu.length} kartu</span></span><span class="ticket-play">${worldIcon("play")}</span></button>
-    <button class="world-race-link" data-activity="race"><span class="world-race-friends">${RACE_FRIENDS.map((_, index) => runnerSprite(index)).join("")}</span><span><small>AYO MAIN BARENG!</small><strong>Lari Bintang ${worldIcon("arrow")}</strong></span></button>`);
+    <button class="world-race-link" data-activity="race"><span class="world-race-friends" aria-hidden="true">${RACE_FRIENDS.map((_, index) => runnerSprite(index)).join("")}</span><span><small>AYO MAIN BARENG!</small><strong>Lari Bintang ${worldIcon("arrow")}</strong></span></button></div>
+    <button class="continue-ticket" id="continueAdventure"><span class="ticket-icon">${worldIcon("trail")}</span><span><small>LANJUTKAN LANGKAHMU</small><strong>${next.module.judul}</strong><span>${TOPIC_META[next.category].title} · ${getProgress(next.category, next.module.id).seen.length}/${next.module.kartu.length} kartu</span></span><span class="ticket-play">${worldIcon("play")}</span></button>`);
   document
     .getElementById("continueAdventure")
     .addEventListener("click", () => openModule(next.category, next.module.id));
@@ -45,8 +45,7 @@ function renderCategoryHome() {
   const cat = APP_DATA[category];
   const isPath = meta.mode === "path" && !pendingActivity;
   const pageKey = "modules:" + category;
-  const compactPortrait = window.innerWidth < 480 && window.innerHeight < 700;
-  const size = isPath ? (compactPortrait ? 2 : 3) : pageSize();
+  const size = isPath ? Math.min(3, pageSize()) : pageSize();
   const visible = pageItems(pageKey, cat.modules, size);
   const completed = cat.modules.filter(
     (m) => getProgress(category, m.id).selesai,
@@ -55,7 +54,7 @@ function renderCategoryHome() {
     <div class="section-intro"><span class="eyebrow">${pendingActivity ? "PILIH ISI PERMAINAN" : isPath ? "LANGKAH KECIL, KEMAJUAN NYATA" : meta.mode === "mixed" ? "PELAJARI TOPIKNYA, COBA PERMAINANNYA" : "TAK PERLU MENUNGGU GILIRAN"}</span><h1>${pendingActivity ? "Mau main tentang apa?" : isPath ? "Jejak hebatmu dimulai di sini" : "Buka satu cerita hari ini"}</h1><p>${isPath ? `${completed} dari ${cat.modules.length} tahap selesai. Selesaikan kartu untuk membuka langkah berikutnya.` : cat.heroDesc}</p></div>
     ${
       isPath
-        ? `<section class="stage-island scene-${meta.scene}" aria-label="Jalur belajar ${meta.title}"><div class="trail-line" aria-hidden="true"></div>${visible
+        ? `<section class="stage-island scene-${meta.scene}" data-stops="${visible.length}" aria-label="Jalur belajar ${meta.title}"><div class="trail-line" aria-hidden="true"></div>${visible
             .map((mod, localIndex) => {
               const index = cat.modules.indexOf(mod);
               const prog = getProgress(category, mod.id);
