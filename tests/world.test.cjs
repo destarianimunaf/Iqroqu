@@ -139,6 +139,15 @@ test("a game favorite cannot bypass a trail prerequisite", () => {
   assert.equal(run('state.view'), 'lesson');
 });
 
+test("continuing after a Quran game returns to the verse reader", () => {
+  const { run, storage } = app();
+  run('state.category="quran";state.view="quiz";readerHidden=true;continueLearning()');
+  assert.equal(run('state.view'), 'reader');
+  assert.equal(run('state.jilidId'), 'q1');
+  assert.equal(run('readerHidden'), false);
+  assert.equal(storage.has('iqro-ceria-progress-v2'), false);
+});
+
 test("all age exams contain valid, mixed questions and cannot score a double answer", () => {
   const { run } = app();
   for (const [age, count] of [

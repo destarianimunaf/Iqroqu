@@ -490,12 +490,9 @@ function continueLearning() {
   const modules = APP_DATA[state.category].modules;
   const next = modules.find((mod, index) => !isModuleLocked(state.category, modules, index) && !getProgress(state.category, mod.id).selesai);
   if (next) {
-    state.jilidId = next.id;
-    state.cardIndex = getResumeCardIndex(state.category, next.id);
-    state.view = "lesson";
+    openModule(state.category, next.id);
   } else {
-    state.view = "category-home";
+    goTo(state.category === "quran" ? "quran" : "category-home");
   }
-  render();
   window.scrollTo({ top: 0 });
 }
