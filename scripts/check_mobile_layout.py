@@ -100,6 +100,7 @@ async def main(args):
             'quran-library': 'pages.surahs=999;state.view="quran";render()',
             'quran-long': 'openModule("quran","q98");state.cardIndex=7;render()',
             'quran-meaning': 'openModule("quran","q98");state.cardIndex=7;readerTranslation=true;render()',
+            'quran-short-meaning': 'openModule("quran","q103");state.cardIndex=2;readerTranslation=true;render()',
             'lab-vowels': 'state.view="main";startPlayLab("harakat")',
             'lab-different': 'startPlayLab("different")',
             'lab-memory': 'startPlayLab("recall")',
@@ -109,6 +110,8 @@ async def main(args):
         }
         for width, height in SIZES:
             await page.set_viewport_size({'width': width, 'height': height})
+            # Let the app's debounced resize redraw finish before measuring.
+            await page.wait_for_timeout(250)
             for view, code in views.items():
                 await page.evaluate(code + ';stopMusic();stopSpeech()')
                 errors = await page.evaluate(MEASURE)

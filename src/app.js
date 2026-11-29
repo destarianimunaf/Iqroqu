@@ -135,6 +135,11 @@ window.addEventListener?.("resize", () => {
   clearTimeout(layoutTimer);
   layoutTimer = setTimeout(() => {
     if (
+      state.view === "reader" &&
+      (readerTranslation || window.innerHeight < 600 !== readerCompact)
+    )
+      redrawReader();
+    else if (
       ![
         "lesson",
         "quiz",

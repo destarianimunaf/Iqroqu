@@ -10,17 +10,40 @@ function renderQuranHome() {
       .join("")}</div>
     ${pager("surahs", modules.length)}<p class="quiet-note">Teks: Al Quran Cloud · Arti: Kemenag RI · Qari: Mahmoud Khalil Al-Husary</p>`);
 }
-function meaningPages(text) {
+function meaningPages(text, limit = 120) {
   const parts = [""];
   for (const word of text.split(" ")) {
     const index = parts.length - 1;
-    if (parts[index] && (parts[index] + " " + word).length > 120)
+    if (parts[index] && (parts[index] + " " + word).length > limit)
       parts.push(word);
     else parts[index] += (parts[index] ? " " : "") + word;
   }
   return parts;
 }
+// Paging, toggles, and rotation redraw the same ayah; its recitation keeps playing.
+let readerRedraw = false;
+let readerCompact = false;
+let readerMeaningLimit = 120;
+function redrawReader() {
+  readerRedraw = true;
+  render({ preserveSpeech: true });
+}
 function renderQuranReader() {
+  const autoplay = !readerRedraw;
+  readerRedraw = false;
+  readerMeaningLimit = 120;
+  const card = drawQuranReader();
+  if (autoplay) playLessonAudio(card.arab);
+}
+function panelOverflows(panel) {
+  if (!panel?.getBoundingClientRect) return false;
+  const box = panel.getBoundingClientRect();
+  return [...panel.children].some((child) => {
+    const r = child.getBoundingClientRect();
+    return r.height > 0 && (r.top < box.top - 1 || r.bottom > box.bottom + 1);
+  });
+}
+function drawQuranReader() {
   const mod = APP_DATA.quran.modules.find((m) => m.id === state.jilidId);
   const card = mod.kartu[state.cardIndex];
   const seen = getProgress("quran", mod.id).seen.includes(state.cardIndex);
@@ -28,7 +51,8 @@ function renderQuranReader() {
   // Long translations get their own readable pages on short screens, not
   // microscopic text or hidden vertical overflow. The Arabic ayah stays whole.
   const compact = window.innerHeight < 600;
-  const meanings = meaningPages(card.ket);
+  readerCompact = compact;
+  const meanings = meaningPages(card.ket, readerMeaningLimit);
   readerMeaningIndex = Math.min(readerMeaningIndex, meanings.length - 1);
   const meaning = compact && readerTranslation;
   setScreen(`${topbar(mod.judul, true)}
@@ -48,11 +72,11 @@ function renderQuranReader() {
   document.getElementById("toggleMemorize").addEventListener("click", () => {
     readerHidden = !readerHidden;
     readerTranslation = false;
-    render();
+    redrawReader();
   });
   document.getElementById("toggleMeaning")?.addEventListener("click", () => {
     readerTranslation = !readerTranslation;
-    render();
+    redrawReader();
   });
   for (const [id, step] of [
     ["meaningPrev", -1],
@@ -63,7 +87,7 @@ function renderQuranReader() {
         0,
         Math.min(meanings.length - 1, readerMeaningIndex + step),
       );
-      render();
+      redrawReader();
     });
   }
   document.getElementById("readerPrev").addEventListener("click", () => {
@@ -91,5 +115,14 @@ function renderQuranReader() {
       showAnswerFeedback(true, [], "Masyaallah! Satu surah sudah kamu tandai.");
     }
   });
-  playLessonAudio(card.arab);
+  // The tallest translation pages are split again until they fit this screen.
+  if (
+    meaning &&
+    readerMeaningLimit > 20 &&
+    panelOverflows(root.querySelector(".quran-page"))
+  ) {
+    readerMeaningLimit -= 20;
+    return drawQuranReader();
+  }
+  return card;
 }

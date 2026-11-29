@@ -87,6 +87,28 @@
   width: 20px;
   height: 20px;
 }
+/* Translation pages share one row for paging and listening on short screens. */
+.reader-compact:has(.meaning-pager) {
+  flex-flow: row wrap;
+  align-content: center;
+  justify-content: center;
+  column-gap: 10px;
+}
+.reader-compact:has(.meaning-pager) {
+  padding-inline: 14px;
+}
+.reader-compact:has(.meaning-pager) .meaning-pager {
+  gap: 6px;
+}
+.reader-compact:has(.meaning-pager) .reader-listen {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+.reader-compact:has(.meaning-pager) .reader-meaning {
+  flex-basis: 100%;
+  margin: 0;
+}
 .reader-compact .reader-meaning {
   font-size: 15px;
   line-height: 1.4;
