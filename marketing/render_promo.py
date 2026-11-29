@@ -146,7 +146,7 @@ def render(out):
     audio = out / "iqroqu-original-music.wav"
     soundtrack(audio)
     output = out / "iqroqu-promo-portrait-1080x1920.mp4"
-    command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-i", str(audio), "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(output)]
+    command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "pipe:0", "-i", str(audio), "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-af", "volume=8dB", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", str(output)]
     with subprocess.Popen(command, stdin=subprocess.PIPE) as encoder:
         for number in range(DURATION * FPS):
             t = number / FPS
