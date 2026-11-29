@@ -21,6 +21,6 @@ const GAME_ICON_GLYPHS = {
   "❌": "close", "✕": "close", "✖": "close", "✗": "close", "❤️": "heart", "💛": "heart", "🤍": "heartEmpty",
   "🧩": "puzzle", "🧠": "puzzle", "🕵️": "puzzle", "🔢": "list", "📊": "list",
   "📝": "sheet", "✏️": "sheet", "❓": "gift", "ℹ️": "book", "⚡": "rocket",
-  "🎉": "gift", "🤗": "heart", "🤲": "heart", "👋": "heart"
+  "🎉": "gift", "🎁": "gift", "🤗": "heart", "🤲": "heart", "👋": "heart"
 };
 const GAME_ICON_PATTERN = new RegExp(Object.keys(GAME_ICON_GLYPHS).join("|"), "gu");

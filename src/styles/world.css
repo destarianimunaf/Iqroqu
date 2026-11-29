@@ -415,6 +415,9 @@ select:focus-visible {
 .bottom-nav,
 .bottom-nav.focus-mode {
   display: flex !important;
+  flex-direction: row;
+  gap: 4px;
+  overflow: visible;
   align-items: center;
   justify-content: center;
   position: fixed;
@@ -441,6 +444,7 @@ select:focus-visible {
   display: none;
 }
 .bottom-nav .bn-item {
+  order: 0;
   position: relative;
   display: flex;
   flex-direction: row;

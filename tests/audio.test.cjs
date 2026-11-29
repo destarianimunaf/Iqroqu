@@ -238,18 +238,20 @@ test('map and Favorites reopen the first unread vocabulary card without changing
   h.run('saveProgress({"arab:a8":{seen:[],selesai:true},"arab:a9":{seen:[0],selesai:false}}); saveFavorites(["arab:a9"])');
   const saved = h.run('JSON.stringify(loadProgress())');
   const mapButton = h.node('map-a9');
-  mapButton.dataset.node = 'a9';
+  mapButton.dataset.openModule = 'a9';
+  mapButton.dataset.category = 'arab';
   const favoriteButton = h.node('favorite-a9');
-  favoriteButton.dataset.openCat = 'arab';
-  favoriteButton.dataset.openMod = 'a9';
+  favoriteButton.dataset.category = 'arab';
+  favoriteButton.dataset.openModule = 'a9';
+  let activeButton = mapButton;
   h.node('app').querySelectorAll = selector => {
-    if (selector === '[data-node]:not([disabled])') return [mapButton];
-    if (selector === '[data-open-cat]') return [favoriteButton];
+    if (selector === '[data-open-module]') return [activeButton];
     return [];
   };
   h.run('state.category="arab"; state.view="category-home"; render()');
   mapButton.handlers.click();
   assert.equal(h.run('state.cardIndex'), 1);
+  activeButton = favoriteButton;
   h.run('state.view="favorit"; render()');
   favoriteButton.handlers.click();
   assert.equal(h.run('state.cardIndex'), 1);
@@ -316,7 +318,7 @@ test('success continues to unread, unlocked learning without marking skipped car
 test('icon-only favorites and face-down matching controls keep accessible names', () => {
   const h = harness();
   h.run('saveFavorites(["iqro:" + APP_DATA.iqro.modules[0].id]); renderFavorit()');
-  assert.match(h.node('app').innerHTML, /class="favorit-remove" aria-label="Hapus .+ dari favorit"/);
+  assert.match(h.node('app').innerHTML, /data-remove-favorite="i1" data-category="iqro" aria-label="Hapus .+ dari favorit"/);
   h.run('state.category="iqro"; startMatch(APP_DATA.iqro.modules[0].id)');
   assert.match(h.node('app').innerHTML, /aria-label="Buka kartu 1" aria-pressed="false"/);
 });
@@ -333,6 +335,8 @@ test('worksheet corrections describe each result without relying on icon or colo
     render();
   `);
   assert.match(h.node('app').innerHTML, /Soal 1: Belum tepat\. Jawaban:/);
+  assert.doesNotMatch(h.node('app').innerHTML, /Soal 2: Benar\. Jawaban:/, 'only one question fits the viewport');
+  h.node('sheetNext').handlers.click();
   assert.match(h.node('app').innerHTML, /Soal 2: Benar\. Jawaban:/);
 });
 
