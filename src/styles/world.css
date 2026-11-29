@@ -1820,6 +1820,8 @@ progress::-webkit-progress-value {
   font-size: 17px;
   line-height: 1.5;
   font-weight: 800;
+  direction: ltr;
+  overflow-wrap: anywhere;
 }
 .tf-card .tf-hint {
   font-size: 11px;

@@ -68,7 +68,9 @@ function gameIcon(name) {
 // Long prayers use their topic label in games, never a clipped transcription.
 // The complete text and pronunciation remain on the lesson/verse reader.
 function learningLabel(card) {
-  return card.latin.length > 30 ? card.ket.split(/[:.]/)[0] : card.latin;
+  return card.arab.length > 35 || card.latin.length > 30
+    ? card.ket.split(/[:.]/)[0]
+    : card.latin;
 }
 function withGameIcons(markup) {
   // Replace only text between HTML tags, never titles, alt text, or ARIA labels.

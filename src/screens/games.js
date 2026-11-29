@@ -24,7 +24,7 @@ function startOrder(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
   const longCards = mod.kartu.some(
-    (card) => card.arab.length > 60 || card.latin.length > 85,
+    (card) => card.arab.length > 35 || card.latin.length > 30,
   );
   const n = Math.min(longCards ? 3 : 5, mod.kartu.length);
   const startAt =

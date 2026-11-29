@@ -206,6 +206,16 @@ test("challenge rewards only improvements and never unlock learning modules", ()
   );
 });
 
+test("ordering long Arabic cards uses readable labels even when their Latin text is short", () => {
+  const { run } = app();
+  const basmala = JSON.parse(run('JSON.stringify(APP_DATA.iqro.modules.find(m=>m.id==="i6").kartu[4])'));
+  assert.equal(run('learningLabel(APP_DATA.iqro.modules.find(m=>m.id==="i6").kartu[4])'), basmala.ket);
+  run('state.category="iqro";startOrder("i6");state.order.display=[4,5,6];render()');
+  assert.equal(run('state.order.total'), 3, 'long-label rounds leave room to read each card');
+  assert.ok(run('root.innerHTML').includes(basmala.ket));
+  assert.ok(!run('root.innerHTML').includes(basmala.latin), 'do not replace Arabic with an unbroken transcription');
+});
+
 test("six Quran surahs are complete, ordered, translated and backed by intact human audio", () => {
   const { run, storage } = app();
   const modules = JSON.parse(run("JSON.stringify(QURAN_LIBRARY.modules)"));
