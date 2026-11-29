@@ -501,6 +501,7 @@ test("repeated Quran text keeps both ayah recordings and short-screen meaning st
     run(`meaningPages(${JSON.stringify(meaning)}).join(" ")`),
     meaning,
   );
+  run("var readerPlays=0;playLessonAudio=()=>readerPlays++");
   node("toggleMeaning").handlers.click();
   let seen = [];
   const count = run(
@@ -515,6 +516,17 @@ test("repeated Quran text keeps both ayah recordings and short-screen meaning st
     if (i + 1 < count) node("meaningNext").handlers.click();
   }
   assert.equal(seen.join(" "), meaning);
+  assert.equal(run("readerPlays"), 0, "paging keeps the current recitation");
+  node("readerPrev").handlers.click();
+  assert.equal(run("readerPlays"), 1, "a new ayah is read aloud");
+  assert.equal(
+    run('ayahReference("quran",APP_DATA.quran.modules.find(m=>m.id==="q109"),{ayah:5})'),
+    "109:5",
+  );
+  assert.equal(
+    run(`audioRecording(${JSON.stringify(arab)},"109:5").reference`),
+    "109:5",
+  );
   node("toggleMemorize").handlers.click();
   assert.equal(run("readerTranslation"), false);
   assert.equal(run("readerHidden"), true);

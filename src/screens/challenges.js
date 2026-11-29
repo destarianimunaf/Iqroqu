@@ -29,6 +29,7 @@ function choiceQuestion(category, moduleId, index, mode = "meaning") {
       prompt: "Bunyi mana yang kamu dengar?",
       display: "",
       speech: card.arab,
+      speechReference: ayahReference(category, mod, card),
       options: shuffle(answers),
       correct: card.arab,
       explanation: card.latin,
@@ -50,6 +51,10 @@ function choiceQuestion(category, moduleId, index, mode = "meaning") {
     correct: card.latin,
     explanation: card.ket,
   };
+}
+// Identical ayahs (Al-Kafirun 3 and 5) share text, so audio needs the verse.
+function ayahReference(category, mod, card) {
+  return category === "quran" ? `${mod.number}:${card.ayah}` : null;
 }
 function missingWordQuestion(category, card, mod) {
   const words = card.arab.trim().split(/\s+/);
@@ -75,6 +80,7 @@ function missingWordQuestion(category, card, mod) {
     prompt: "Kata apa yang melengkapi bacaan ini?",
     display,
     speech: card.arab,
+    speechReference: ayahReference(category, mod, card),
     options: shuffle([correct, ...alternatives]),
     correct,
     explanation: card.arab,
@@ -188,8 +194,8 @@ function renderChallenge() {
   if (q.speech) {
     document.getElementById("btnSpeak").addEventListener("click", () => {
       primeSpeech();
-      playLessonAudio(q.speech);
+      playLessonAudio(q.speech, undefined, q.speechReference);
     });
-    if (!answered) playLessonAudio(q.speech);
+    if (!answered) playLessonAudio(q.speech, undefined, q.speechReference);
   }
 }

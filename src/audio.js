@@ -71,8 +71,8 @@ function primeSpeech() {
     })
     .catch(() => {}); // A blocked device still has the visible speaker retry.
 }
-function audioExamples(text) {
-  const recording = audioRecording(text);
+function audioExamples(text, reference) {
+  const recording = audioRecording(text, reference);
   if (recording) return [recording.clip];
   return window.IQRO_AUDIO
     ? window.IQRO_AUDIO.entries[text.normalize("NFC")]
@@ -108,12 +108,12 @@ function audioSourceDescription(text) {
     return `${audioSourceLabel(text)}. Sumber: ${recording.reference}.${recording.provider === "OpenDua" ? " Hisn al-Muslim; lisensi CC BY 4.0 (opendua.org)." : " Rekaman asli pada kecepatan normal."}`;
   return `${audioSourceLabel(text)}. Untuk panjang-pendek, makhraj, dan tajwid, tetap ikuti bimbingan guru. Rekaman manusia yang cocok belum tersedia untuk semua materi.`;
 }
-function playLessonAudio(text, rate) {
+function playLessonAudio(text, rate, reference) {
   const speaker = document.getElementById("btnSpeak");
   if (!speaker) return;
   stopSpeech();
   speaker.classList.add("speaking");
-  speak(text, () => speaker.classList.remove("speaking"), rate);
+  speak(text, () => speaker.classList.remove("speaking"), rate, reference);
 }
 function stopSpeech() {
   speechPlayerVersion += 1;
@@ -121,10 +121,10 @@ function stopSpeech() {
   if (speechPlayer) speechPlayer.pause();
   if (window.speechSynthesis) window.speechSynthesis.cancel();
 }
-function speak(text, onEnd, rateOverride) {
+function speak(text, onEnd, rateOverride, reference) {
   stopSpeech();
   const requestVersion = speechPlayerVersion;
-  const recording = audioRecording(text);
+  const recording = audioRecording(text, reference);
   let done = false;
   let audio = null;
   let timeout = null;
@@ -177,7 +177,7 @@ function speak(text, onEnd, rateOverride) {
     timeout = setTimeout(finish, Math.max(15000, text.length * 350));
     window.speechSynthesis.speak(utter);
   };
-  const clips = audioExamples(text);
+  const clips = audioExamples(text, reference);
   if (!clips || typeof Audio === "undefined") {
     fallback();
     return;
@@ -225,7 +225,7 @@ function speak(text, onEnd, rateOverride) {
           "Rekaman belum termuat. Periksa koneksi, lalu coba lagi.",
           () => {
             if (requestVersion === speechPlayerVersion)
-              speak(text, onEnd, rateOverride);
+              speak(text, onEnd, rateOverride, reference);
           },
         );
         return;
@@ -263,7 +263,7 @@ function speak(text, onEnd, rateOverride) {
           "Browser meminta satu ketukan untuk mengaktifkan suara.",
           () => {
             if (requestVersion === speechPlayerVersion)
-              speak(text, onEnd, rateOverride);
+              speak(text, onEnd, rateOverride, reference);
           },
         );
       } else failed();
