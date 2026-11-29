@@ -165,7 +165,7 @@ function renderChallenge() {
   const answered = c.chosen !== null;
   setScreen(`${topbar(c.title, true)}<div class="challenge-meter"><span>${TOPIC_META[q.category].title}</span><progress value="${c.index + (answered ? 1 : 0)}" max="${c.questions.length}"></progress><span>${c.index + 1}/${c.questions.length}</span></div>
     <section class="challenge-play ${c.type === "balloon" ? "balloon-play" : ""}"><span class="eyebrow">${q.mode === "sound" ? "PASANG TELINGAMU" : q.mode === "missing" ? "LENGKAPI CERITANYA" : "JADI DETEKTIF KECIL"}</span><h1>${q.prompt}</h1>${q.display ? `<div class="challenge-arab ${arabSizeClass(q.display)}" lang="ar" dir="rtl">${q.display}</div>` : `<div class="listen-illustration" aria-hidden="true">${worldIcon("sound")}</div>`}
-      ${q.speech ? `<button class="listen-again mini-action" id="challengeListen">${worldIcon("sound")} ${q.mode === "sound" ? "Dengarkan lagi" : "Dengarkan petunjuk"}</button>` : ""}
+      ${q.speech ? `<button class="listen-again mini-action" id="btnSpeak">${worldIcon("sound")} ${q.mode === "sound" ? "Dengarkan lagi" : "Dengarkan petunjuk"}</button>` : ""}
       <div class="challenge-options ${q.mode === "sound" || q.arabicOptions ? "arabic-options" : ""}">${q.options.map((option, i) => `<button class="challenge-option ${answered && option === q.correct ? "correct" : ""} ${answered && c.chosen === i && option !== q.correct ? "wrong" : ""}" data-answer="${i}" ${answered ? "disabled" : ""} ${q.mode === "sound" || q.arabicOptions ? 'lang="ar" dir="rtl"' : ""}>${option}</button>`).join("")}</div></section>
     <div class="challenge-bottom"><p class="challenge-explanation" ${answered && q.mode === "missing" ? 'lang="ar" dir="rtl"' : ""}>${answered ? q.explanation : "Tak perlu buru-buru. Dengarkan dan perhatikan."}</p><button class="btn btn-primary" id="challengeNext" ${answered ? "" : "disabled"}>${c.index + 1 === c.questions.length ? "Lihat hasilku" : "Lanjutkan"} ${worldIcon("arrow")}</button></div>`);
   root
@@ -182,7 +182,7 @@ function renderChallenge() {
     render();
   });
   if (q.speech) {
-    document.getElementById("challengeListen").addEventListener("click", () => {
+    document.getElementById("btnSpeak").addEventListener("click", () => {
       primeSpeech();
       playLessonAudio(q.speech);
     });

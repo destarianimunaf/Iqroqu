@@ -233,6 +233,18 @@ test('failed qari audio retries local then the provider, never substituting devi
   assert.match(h.node('audioNote').innerHTML, /audioRetry/);
 });
 
+test('age listening rounds and missing-word hints share the real speaker control', () => {
+  const h = harness();
+  h.run('startAgeExam("3-5")');
+  assert.match(h.node('app').innerHTML, /id="btnSpeak"/);
+  assert.equal(h.audios[0].src, h.run('audioExamples(state.challenge.questions[0].speech)[0]'));
+  h.node('btnSpeak').handlers.click();
+  assert.equal(h.audios[0].src, h.run('audioExamples(state.challenge.questions[0].speech)[0]'));
+  h.run('startExtraActivity("missing", "quran", "q112")');
+  assert.match(h.node('app').innerHTML, /id="btnSpeak"/);
+  assert.equal(h.audios[0].src, h.run('audioExamples(state.challenge.questions[0].speech)[0]'));
+});
+
 test('map and Favorites reopen the first unread vocabulary card without changing saved progress', () => {
   const h = harness();
   h.run('saveProgress({"arab:a8":{seen:[],selesai:true},"arab:a9":{seen:[0],selesai:false}}); saveFavorites(["arab:a9"])');
