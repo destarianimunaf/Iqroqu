@@ -49,27 +49,35 @@ function renderFavorit() {
 }
 function renderPengaturan() {
   const voice = currentArabicVoice();
+  const size = window.innerWidth < 700 || window.innerHeight < 600 ? 2 : 4;
+  const sections = [
+    `<div class="setting-row"><div><h2>Teman belajar usia</h2><p>Tantangan menyesuaikan pilihan ini. Semua topik tetap bisa dijelajahi.</p></div><select id="ageSelect" aria-label="Usia teman belajar">${AGE_GROUPS.map((a) => `<option value="${a.id}" ${ageGroup().id === a.id ? "selected" : ""}>${a.label}</option>`).join("")}</select></div>`,
+    `<div class="setting-row"><div><h2>Suara permainan</h2><p>Atur musik dan bunyi tombol secara terpisah.</p></div><div class="sound-toggles"><button class="setting-toggle ${musicOn ? "on" : ""}" id="setMusicToggle" aria-pressed="${musicOn}">Musik ${musicOn ? "on" : "off"}</button><button class="setting-toggle ${effectsOn ? "on" : ""}" id="setEffectsToggle" aria-pressed="${effectsOn}">Tombol ${effectsOn ? "on" : "off"}</button></div></div>`,
+    `<div class="setting-row"><div><h2>Suara Arab cadangan</h2><p>${voice ? voice.name : "Ikuti ketersediaan perangkat"}. Bacaan Qur’an selalu memakai rekaman Al-Husary.</p></div><button class="setting-btn" id="setVoiceCycle">Ganti</button></div>`,
+    `<div class="setting-row"><div><h2>Mulai dari awal</h2><p>Hapus progres, XP, favorit, dan hasil tantangan di perangkat ini.</p></div><button class="setting-btn danger" id="setReset">Reset</button></div>`,
+  ];
   setScreen(`${topbar("Ruang orang tua", true)}<div class="section-intro"><span class="eyebrow">MAIN DENGAN NYAMAN</span><h1>Setiap anak, caranya sendiri</h1><p>Usia adalah panduan, bukan batas kemampuan.</p></div>
-    <div class="parent-panel"><div class="setting-row"><div><h2>Teman belajar usia</h2><p>Tantangan menyesuaikan pilihan ini. Semua topik tetap bisa dijelajahi.</p></div><select id="ageSelect" aria-label="Usia teman belajar">${AGE_GROUPS.map((a) => `<option value="${a.id}" ${ageGroup().id === a.id ? "selected" : ""}>${a.label}</option>`).join("")}</select></div>
-    <div class="setting-row"><div><h2>Musik dunia</h2><p>${musicOn ? "Sedang menyala" : "Sedang mati"}</p></div><button class="setting-toggle ${musicOn ? "on" : ""}" id="setMusicToggle">${musicOn ? "ON" : "OFF"}</button></div>
-    <div class="setting-row"><div><h2>Suara Arab cadangan</h2><p>${voice ? voice.name : "Ikuti ketersediaan perangkat"}. Bacaan Qur’an selalu memakai rekaman Al-Husary.</p></div><button class="setting-btn" id="setVoiceCycle">Ganti</button></div>
-    <div class="setting-row"><div><h2>Mulai dari awal</h2><p>Hapus progres, XP, favorit, dan hasil tantangan di perangkat ini.</p></div><button class="setting-btn danger" id="setReset">Reset</button></div></div>
+    <div class="parent-panel">${pageItems("settings", sections, size).join("")}</div>${pager("settings", sections.length, size)}
     <p class="quiet-note">Tanpa akun · Data di perangkatmu · Dibuat oleh destalabs</p>`);
-  document.getElementById("ageSelect").addEventListener("change", (e) => {
+  document.getElementById("ageSelect")?.addEventListener("change", (e) => {
     saveAge(e.target.value);
     render();
   });
-  document.getElementById("setMusicToggle").addEventListener("click", () => {
+  document.getElementById("setMusicToggle")?.addEventListener("click", () => {
     musicOn = !musicOn;
     localStorage.setItem(MUSIC_KEY, musicOn ? "on" : "off");
     updateMusicBtn();
     render();
   });
-  document.getElementById("setVoiceCycle").addEventListener("click", () => {
+  document.getElementById("setEffectsToggle")?.addEventListener("click", () => {
+    toggleEffects();
+    render();
+  });
+  document.getElementById("setVoiceCycle")?.addEventListener("click", () => {
     cycleArabicVoice();
     render();
   });
-  document.getElementById("setReset").addEventListener("click", () => {
+  document.getElementById("setReset")?.addEventListener("click", () => {
     if (
       !confirm(
         "Yakin mau reset semua progres belajar, XP, favorit, dan hasil tantangan? Tindakan ini tidak bisa dibatalkan.",

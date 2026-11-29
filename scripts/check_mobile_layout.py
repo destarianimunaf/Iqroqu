@@ -1,0 +1,115 @@
+"""Check phone layout geometry with Playwright; no runtime dependency for the app.
+
+Start the static server first. Optionally use --cdp for an existing browser.
+This is a layout regression check, not an assessment of artwork or audio quality.
+"""
+import argparse
+import asyncio
+import json
+
+from playwright.async_api import async_playwright
+
+
+SIZES = [(1440, 900), (1280, 720), (768, 1024), (390, 844), (360, 640),
+         (320, 568), (667, 375), (844, 390), (480, 320),
+         (375, 510), (375, 480), (320, 460), (375, 599), (375, 600)]
+
+MEASURE = """() => {
+  const visible = e => e.getBoundingClientRect().width > 0 &&
+    e.getBoundingClientRect().height > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const name = e => e.id || e.className || e.tagName;
+  const errors = [];
+  // Include the dock: checking only stage children misses an offscreen dock.
+  for (const e of [...document.querySelectorAll('button,select')].filter(visible)) {
+    const r = e.getBoundingClientRect();
+    if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)
+      errors.push({type: 'offscreen', element: name(e)});
+    if (e.scrollHeight > e.clientHeight + 5 || e.scrollWidth > e.clientWidth + 5)
+      errors.push({type: 'clipped control', element: name(e)});
+    if (e.tagName === 'BUTTON' && !e.disabled &&
+        !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)))
+      errors.push({type: 'covered hit target', element: name(e)});
+  }
+  for (const e of document.querySelectorAll('.stage-island,.exam-island'))
+    if (e.scrollHeight > e.clientHeight + 5 || e.scrollWidth > e.clientWidth + 5)
+      errors.push({type: 'clipped panel', element: name(e)});
+  if (document.documentElement.scrollHeight > innerHeight + 1 ||
+      document.documentElement.scrollWidth > innerWidth + 1)
+    errors.push({type: 'document overflow'});
+  const elements = [...document.querySelectorAll(
+    '.map-destination,.world-race-link,.continue-ticket,.raqi-companion>img,' +
+    '#welcomeReplay,.world-welcome h1,.bottom-nav,.adventure-header')].filter(visible);
+  for (let i = 0; i < elements.length; i++) {
+    const a = elements[i].getBoundingClientRect();
+    for (const other of elements.slice(i + 1)) {
+      const b = other.getBoundingClientRect();
+      if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
+          Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2)
+        errors.push({type: 'overlap', elements: [name(elements[i]), name(other)]});
+    }
+  }
+  if (innerWidth < 700 && innerHeight > innerWidth) {
+    for (const e of document.querySelectorAll('.destination-label strong,.world-race-link strong'))
+      if (parseFloat(getComputedStyle(e).fontSize) < 17)
+        errors.push({type: 'small destination title', element: name(e)});
+    for (const e of document.querySelectorAll('.bn-label'))
+      if (parseFloat(getComputedStyle(e).fontSize) < 12)
+        errors.push({type: 'small dock label', element: name(e)});
+  }
+  return errors;
+}"""
+
+
+async def main(args):
+    failures = []
+    async with async_playwright() as p:
+        browser = (await p.chromium.connect_over_cdp(args.cdp) if args.cdp
+                   else await p.chromium.launch())
+        context = await browser.new_context()
+        await context.add_init_script("""
+          localStorage.setItem('iqro-ceria-music', 'off');
+          sessionStorage.setItem('iqroqu-intro-seen-v2', '1');
+        """)
+        page = await context.new_page()
+        page.on('pageerror', lambda error: failures.append({'runtime': str(error)}))
+        await page.goto(args.url)
+        await page.evaluate('document.fonts.ready')
+        await page.add_style_tag(content='*,*::before,*::after {animation:none!important;transition:none!important}')
+        views = {
+            'world': 'state.view="dashboard";render()',
+            'trail': 'state.category="iqro";state.view="category-home";render()',
+            'exams-3-5': 'saveAge("3-5");state.view="exams";render()',
+            'exams-6-8': 'saveAge("6-8");state.view="exams";render()',
+            'exams-9-12': 'saveAge("9-12");state.view="exams";render()',
+            'settings-sound': 'pages.settings=0;state.view="pengaturan";render()',
+            'settings-reset': 'pages.settings=1;state.view="pengaturan";render()',
+        }
+        for width, height in SIZES:
+            await page.set_viewport_size({'width': width, 'height': height})
+            for view, code in views.items():
+                await page.evaluate(code + ';stopMusic();stopSpeech()')
+                errors = await page.evaluate(MEASURE)
+                if errors:
+                    failures.append({'size': [width, height], 'view': view, 'errors': errors})
+                compact = (width < 950 and height > width) or (width >= 480 and height < 480)
+                if view == 'world' and compact:
+                    tile = page.locator('.map-destination').first
+                    before = await tile.bounding_box()
+                    await tile.hover()
+                    after = await tile.bounding_box()
+                    if any(abs(before[axis] - after[axis]) > 1 for axis in ('x', 'y')):
+                        failures.append({'size': [width, height], 'view': view,
+                                         'errors': [{'type': 'tile moves away on hover'}]})
+                    await page.mouse.move(0, 0)
+        await context.close()
+        if not args.cdp:
+            await browser.close()
+    print(json.dumps({'failures': failures}, indent=2))
+    return bool(failures)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--url', default='http://localhost:4173')
+    parser.add_argument('--cdp', help='Optional existing Chromium CDP endpoint')
+    raise SystemExit(asyncio.run(main(parser.parse_args())))

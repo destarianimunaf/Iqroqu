@@ -16,7 +16,8 @@ function saveAge(id) {
 }
 function pageSize() {
   if (window.innerHeight < 360) return 1;
-  if (window.innerWidth < 360 && window.innerHeight < 700) return 1;
+  // Short phones show one generous choice, rather than shrinking every label.
+  if (window.innerWidth < 700 && window.innerHeight < 760) return 1;
   return window.innerWidth < 700 || window.innerHeight < 600 ? 2 : 6;
 }
 function pageItems(key, items, size = pageSize()) {

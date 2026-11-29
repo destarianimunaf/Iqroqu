@@ -127,6 +127,32 @@ test("pagination clamps shrinking collections and exposes every module and activ
   context.window.innerWidth = 480;
   context.window.innerHeight = 320;
   assert.equal(run("pageSize()"), 1);
+  context.window.innerWidth = 360;
+  context.window.innerHeight = 640;
+  assert.equal(run("pageSize()"), 1, 'short phones keep readable cards, not more tiny labels');
+});
+
+test('phone settings paginate all controls while music and button sounds remain independent', () => {
+  const { run, node, storage, context } = app();
+  run('state.view="pengaturan";render()');
+  assert.match(node('app').innerHTML, /id="ageSelect"/);
+  assert.match(node('app').innerHTML, /id="setEffectsToggle"/);
+  assert.doesNotMatch(node('app').innerHTML, /id="setReset"/);
+  node('setEffectsToggle').handlers.click();
+  assert.equal(storage.get('iqroqu-effects-v1'), 'off');
+  assert.equal(storage.get('iqro-ceria-music'), 'off');
+  node('setMusicToggle').handlers.click();
+  assert.equal(storage.get('iqro-ceria-music'), 'on');
+  assert.equal(storage.get('iqroqu-effects-v1'), 'off');
+  run('stopMusic();pages.settings=1;render()');
+  assert.match(node('app').innerHTML, /id="setVoiceCycle"/);
+  assert.match(node('app').innerHTML, /id="setReset"/);
+  assert.doesNotMatch(node('app').innerHTML, /id="ageSelect"/);
+  context.window.innerWidth = 1440;
+  context.window.innerHeight = 900;
+  run('render()');
+  assert.match(node('app').innerHTML, /id="ageSelect"/);
+  assert.match(node('app').innerHTML, /id="setReset"/);
 });
 
 test("a game favorite cannot bypass a trail prerequisite", () => {
