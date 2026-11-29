@@ -24,6 +24,7 @@ function meaningPages(text, limit = 120) {
 let readerRedraw = false;
 let readerCompact = false;
 let readerMeaningLimit = 120;
+let readerMeaningKey = "";
 function redrawReader() {
   readerRedraw = true;
   render({ preserveSpeech: true });
@@ -31,19 +32,26 @@ function redrawReader() {
 function renderQuranReader() {
   const autoplay = !readerRedraw;
   readerRedraw = false;
-  readerMeaningLimit = 120;
+  // Keep the fitted page size while paging; refit only for a new ayah or screen.
+  const key = `${state.jilidId}:${state.cardIndex}:${window.innerWidth}x${window.innerHeight}`;
+  if (key !== readerMeaningKey) {
+    readerMeaningKey = key;
+    readerMeaningLimit = 120;
+  }
   const card = drawQuranReader();
   if (autoplay) playLessonAudio(card.arab);
 }
 function panelOverflows(panel) {
-  if (!panel?.getBoundingClientRect) return false;
-  const box = panel.getBoundingClientRect();
-  return [...panel.children].some((child) => {
-    const r = child.getBoundingClientRect();
-    return r.height > 0 && (r.top < box.top - 1 || r.bottom > box.bottom + 1);
-  });
+  if (!panel?.clientHeight) return false;
+  // Layout offsets ignore hover/press transforms, so paging cannot refit pages.
+  return [...panel.children].some(
+    (child) =>
+      child.offsetHeight > 0 &&
+      (child.offsetTop < -1 ||
+        child.offsetTop + child.offsetHeight > panel.clientHeight + 1),
+  );
 }
-function drawQuranReader() {
+function drawQuranReader(fitting = true) {
   const mod = APP_DATA.quran.modules.find((m) => m.id === state.jilidId);
   const card = mod.kartu[state.cardIndex];
   const seen = getProgress("quran", mod.id).seen.includes(state.cardIndex);
@@ -53,13 +61,15 @@ function drawQuranReader() {
   const compact = window.innerHeight < 600;
   readerCompact = compact;
   const meanings = meaningPages(card.ket, readerMeaningLimit);
-  readerMeaningIndex = Math.min(readerMeaningIndex, meanings.length - 1);
+  const page = Math.min(readerMeaningIndex, meanings.length - 1);
+  // Fit the page size to the longest page so every page of this split fits.
+  const longest = meanings.reduce((a, b) => (b.length > a.length ? b : a));
   const meaning = compact && readerTranslation;
   setScreen(`${topbar(mod.judul, true)}
     <div class="reader-heading"><span class="eyebrow">SATU AYAT, SATU LANGKAH</span><span>Ayat <b>${state.cardIndex + 1}</b> / ${mod.kartu.length}</span>${compact ? `<button class="mini-action" id="toggleMeaning" aria-pressed="${readerTranslation}">${worldIcon("book")}${meaning ? "Ayat" : "Arti"}</button>` : ""}<button class="mini-action" id="toggleMemorize">${worldIcon(readerHidden ? "book" : "leaf")}${readerHidden ? "Lihat ayat" : "Coba hafalan"}</button></div>
     <section class="quran-page ${compact ? "reader-compact" : ""} ${readerHidden ? "memorizing" : ""}" aria-label="Ayat ${card.ayah}">
       <span class="ayah-ornament">${card.ayah}</span>
-      ${meaning ? `<p class="reader-meaning">${meanings[readerMeaningIndex]}</p><div class="meaning-pager"><button class="mini-action" id="meaningPrev" ${readerMeaningIndex === 0 ? "disabled" : ""} aria-label="Arti sebelumnya">${worldIcon("left")}</button><span>Arti ${readerMeaningIndex + 1}/${meanings.length}</span><button class="mini-action" id="meaningNext" ${readerMeaningIndex + 1 === meanings.length ? "disabled" : ""} aria-label="Arti berikutnya">${worldIcon("arrow")}</button></div>` : readerHidden ? `<div class="memory-prompt">${worldIcon("sound")}<h2>Dengarkan, lalu ulangi</h2><p>Sentuh “Lihat ayat” kapan pun kamu perlu.</p></div>` : `<div class="reader-arab ${arabSizeClass(card.arab)}" lang="ar" dir="rtl">${card.arab}</div>${compact ? "" : `<p class="reader-meaning">${card.ket}</p>`}`}
+      ${meaning ? `<p class="reader-meaning">${fitting ? longest : meanings[page]}</p><div class="meaning-pager"><button class="mini-action" id="meaningPrev" ${page === 0 ? "disabled" : ""} aria-label="Arti sebelumnya">${worldIcon("left")}</button><span>Arti ${page + 1}/${meanings.length}</span><button class="mini-action" id="meaningNext" ${page + 1 === meanings.length ? "disabled" : ""} aria-label="Arti berikutnya">${worldIcon("arrow")}</button></div>` : readerHidden ? `<div class="memory-prompt">${worldIcon("sound")}<h2>Dengarkan, lalu ulangi</h2><p>Sentuh “Lihat ayat” kapan pun kamu perlu.</p></div>` : `<div class="reader-arab ${arabSizeClass(card.arab)}" lang="ar" dir="rtl">${card.arab}</div>${compact ? "" : `<p class="reader-meaning">${card.ket}</p>`}`}
       <button class="reader-listen" id="btnSpeak">${worldIcon("sound")} Dengarkan ayat</button>
       <p class="reader-source">Al-Husary · Rekaman manusia${recording?.prefixedBasmala ? " · Diawali basmalah" : ""}</p>
     </section>
@@ -115,14 +125,19 @@ function drawQuranReader() {
       showAnswerFeedback(true, [], "Masyaallah! Satu surah sudah kamu tandai.");
     }
   });
+  if (!meaning || !fitting) {
+    readerMeaningIndex = page;
+    return card;
+  }
+  // Measure with the focused-play layout (no dock) that render() applies next.
+  updateBottomNav();
   // The tallest translation pages are split again until they fit this screen.
   if (
-    meaning &&
     readerMeaningLimit > 20 &&
     panelOverflows(root.querySelector(".quran-page"))
   ) {
     readerMeaningLimit -= 20;
     return drawQuranReader();
   }
-  return card;
+  return drawQuranReader(false);
 }
