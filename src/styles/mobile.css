@@ -90,6 +90,8 @@
     box-shadow: 0 4px #7b965966;
     text-align: left;
   }
+  /* Static grid tiles must not inherit the desktop map's centering transform. */
+  .map-destination:is(:hover, :active) { transform: none; }
   .destination-marker { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 38px; margin: 0; padding: 5px; border-radius: 50%; transform: none; box-shadow: none; }
   .destination-marker .world-icon { width: 26px; height: 26px; transform: none; }
   .destination-label { min-width: 0; padding: 0; border: 0; background: none; box-shadow: none; border-radius: 0; }

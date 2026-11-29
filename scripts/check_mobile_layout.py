@@ -80,6 +80,16 @@ async def main(args):
                 errors = await page.evaluate(MEASURE)
                 if errors:
                     failures.append({'size': [width, height], 'view': view, 'errors': errors})
+                compact = (width < 950 and height > width) or (width >= 480 and height < 480)
+                if view == 'world' and compact:
+                    tile = page.locator('.map-destination').first
+                    before = await tile.bounding_box()
+                    await tile.hover()
+                    after = await tile.bounding_box()
+                    if any(abs(before[axis] - after[axis]) > 1 for axis in ('x', 'y')):
+                        failures.append({'size': [width, height], 'view': view,
+                                         'errors': [{'type': 'tile moves away on hover'}]})
+                    await page.mouse.move(0, 0)
         await context.close()
         if not args.cdp:
             await browser.close()
