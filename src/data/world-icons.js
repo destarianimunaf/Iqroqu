@@ -33,6 +33,8 @@ function worldIcon(name) {
     lock: '<path d="M11 17V12a9 9 0 0 1 18 0v5"/><rect fill="#dbb573" x="7" y="17" width="26" height="20" rx="5"/><path d="M20 24v6"/>',
     close: '<path d="m10 10 20 20m0-20L10 30"/>',
     play: '<path fill="#6e9a7a" d="m12 6 22 14-22 14z"/>',
+    pause: '<rect fill="#e9c17c" x="9" y="7" width="8" height="26" rx="3"/><rect fill="#e9c17c" x="23" y="7" width="8" height="26" rx="3"/>',
+    up: '<path fill="#e9c17c" d="m20 4 14 15H25v16H15V19H6z"/>',
   };
   return `<svg class="world-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawings[name] || drawings.star}</svg>`;
 }

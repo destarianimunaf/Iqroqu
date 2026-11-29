@@ -33,6 +33,7 @@ function updateBottomNav() {
     "sheet",
     "reader",
     "challenge",
+    "race",
   ];
   if (document.documentElement)
     document.documentElement.classList.toggle(
@@ -109,6 +110,7 @@ function gameGesturesLocked() {
     "sheet",
     "reader",
     "challenge",
+    "race",
   ].includes(state.view);
 }
 // Keep one-finger scrolling, but avoid accidental game zoom on touch screens,

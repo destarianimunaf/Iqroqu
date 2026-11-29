@@ -10,7 +10,7 @@ function renderDashboard() {
     </div>
     <aside class="raqi-companion"><img src="${IMG_MASCOT}" alt="Raqi melambaikan tangan"><div><span>HAI, SAHABAT!</span><p>Satu langkah kecil.<br>Petualangan yang besar.</p></div></aside>
     <button class="continue-ticket" id="continueAdventure"><span class="ticket-icon">${worldIcon("trail")}</span><span><small>LANJUTKAN LANGKAHMU</small><strong>${next.module.judul}</strong><span>${TOPIC_META[next.category].title} · ${getProgress(next.category, next.module.id).seen.length}/${next.module.kartu.length} kartu</span></span><span class="ticket-play">${worldIcon("play")}</span></button>
-    <div class="world-corner-note">Belajar, bermain, bertumbuh.</div>`);
+    <button class="world-race-link" data-activity="race"><span class="world-race-friends">${RACE_FRIENDS.map((_, index) => runnerSprite(index)).join("")}</span><span><small>AYO MAIN BARENG!</small><strong>Lari Bintang ${worldIcon("arrow")}</strong></span></button>`);
   document
     .getElementById("continueAdventure")
     .addEventListener("click", () => openModule(next.category, next.module.id));
@@ -73,7 +73,7 @@ function renderMainPage() {
     <div class="activity-grid">${pageItems("activities", ACTIVITY_TYPES)
       .map(
         (a, index) =>
-          `<button class="activity-card activity-${a.id}" data-activity="${a.id}" style="--activity-color:${a.color}"><span class="activity-art">${worldIcon(a.icon)}<span class="art-dot dot-a"></span><span class="art-dot dot-b"></span></span><span class="activity-copy"><small>PERMAINAN ${String(ACTIVITY_TYPES.indexOf(a) + 1).padStart(2, "0")}</small><h2>${a.title}</h2><p>${a.description}</p></span><span class="activity-arrow">${worldIcon("arrow")}</span></button>`,
+          `<button class="activity-card activity-${a.id}" data-activity="${a.id}" style="--activity-color:${a.color}"><span class="activity-art">${a.id === "race" ? runnerSprite(0) : worldIcon(a.icon)}<span class="art-dot dot-a"></span><span class="art-dot dot-b"></span></span><span class="activity-copy"><small>PERMAINAN ${String(ACTIVITY_TYPES.indexOf(a) + 1).padStart(2, "0")}</small><h2>${a.title}</h2><p>${a.description}</p></span><span class="activity-arrow">${worldIcon("arrow")}</span></button>`,
       )
       .join("")}</div>${pager("activities", ACTIVITY_TYPES.length)}`);
 }

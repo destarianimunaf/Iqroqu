@@ -1,5 +1,6 @@
 // Titik masuk aplikasi: pilih layar, pasang tombol kembali, lalu mulai.
 function render({ preserveSpeech = false } = {}) {
+  stopRaceLoop();
   lessonAdvancing = false;
   lessonAdvanceId += 1;
   // In-place game redraws may keep reading; navigation uses the default stop.
@@ -27,6 +28,7 @@ function render({ preserveSpeech = false } = {}) {
   else if (state.view === "reader") renderQuranReader();
   else if (state.view === "exams") renderExams();
   else if (state.view === "challenge") renderChallenge();
+  else if (state.view === "race") renderRace();
   attachGlobalHandlers();
   updateMusicPlayback();
   updateBottomNav();
@@ -88,7 +90,8 @@ function attachGlobalHandlers() {
   );
   root.querySelectorAll("[data-activity]").forEach((button) =>
     button.addEventListener("click", () => {
-      if (state.view === "gamehub")
+      if (button.dataset.activity === "race") openRace();
+      else if (state.view === "gamehub")
         launchActivity(button.dataset.activity, state.jilidId);
       else {
         pendingActivity = button.dataset.activity;
@@ -109,6 +112,7 @@ function attachGlobalHandlers() {
         state.view = "gamehub";
       else if (state.view === "challenge")
         state.view = state.challenge.returnTo;
+      else if (state.view === "race") state.view = state.race.returnTo;
       else if (state.view === "reader") state.view = "quran";
       else if (state.view === "gamehub" || state.view === "lesson")
         state.view = state.category === "quran" ? "quran" : "category-home";
@@ -137,6 +141,7 @@ window.addEventListener?.("resize", () => {
         "sheet",
         "reader",
         "challenge",
+        "race",
       ].includes(state.view)
     )
       render();

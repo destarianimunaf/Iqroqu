@@ -1,5 +1,6 @@
 // Ilustrasi lokal. Ubah jalurnya di sini jika mengganti gambar.
-const IMG_MASCOT = "assets/images/raqi-story.webp";
+const IMG_MASCOT = "assets/images/mascot.webp";
+const IMG_RUNNERS = "assets/images/running-friends.webp";
 const IMG_LOGO = "assets/images/logo.webp";
 const IMG_BG = "assets/images/play-world.webp";
 const IMG_CARD_IQRO = "assets/images/card-iqro.webp";

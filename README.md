@@ -1,7 +1,7 @@
 # IqroQu
 
 Game belajar Islam untuk anak: Iqro, Qur'an, tajwid, sholat, kisah nabi, bahasa
-Arab, dan doa harian. Semua pelajaran dan tujuh mini-game berjalan di browser,
+Arab, dan doa harian. Semua pelajaran dan delapan mini-game berjalan di browser,
 tanpa akun, server aplikasi, framework, atau proses build.
 
 ## Menjalankan aplikasi
@@ -33,11 +33,13 @@ src/
     world-icons.js         Ikon SVG ringan untuk dunia bergambar
     adventures.js          Tempat tujuan, jalur/topik, usia, dan variasi permainan
     quran.js               Enam surah utuh, arti Kemenag, dan sumber audio
+    race.js                Teman lari dan pengaturan lintasan
   screens/
     menu.js                Pencapaian, favorit, dan ruang orang tua
     world.js               Peta dunia, jalur bertahap, topik, dan rumah main
     quran.js               Rak surah dan pembaca satu ayat per layar
     challenges.js          Ujian mini usia, balon bunyi, dan kata yang hilang
+    race.js                Lari Bintang, lompatan, jeda, dan hasil lomba
     lessons.js             Kartu belajar dan motion lanjut kartu
     games.js               Menu game, lima mini-game, dan hasil permainan
     welcome.js             Intro promosi IqroQu
@@ -46,6 +48,7 @@ src/
     game.css               Tema taman bermain, responsif, dan animasi
     playful.css            Atlas ikon, bentuk tombol, dan perayaan Raqi
     world.css              Dunia ilustrasi satu layar dan layout tanpa scroll
+    race.css               Lintasan dan sprite anak untuk Lari Bintang
 assets/
   images/                  Ilustrasi yang sebelumnya tertanam di HTML
   audio/                   MP3, manifest.js, dan catatan sumber rekaman
@@ -55,6 +58,7 @@ scripts/
 tests/
   audio.test.cjs           Audio, lanjut kartu, dan resume pelajaran
   progress.test.cjs        Progres, XP, streak, timer, dan reset
+  race.test.cjs            Lompatan, peringkat, jeda, dan hadiah tanpa duplikasi
   static.test.cjs          Jalur berkas tampilan dan aset
   helpers/load-app.cjs     Memuat skrip dengan urutan yang sama seperti browser
 ```
@@ -92,6 +96,26 @@ Iqro/tajwid memakai jalur bertahap; kisah nabi dan kosakata boleh dibuka bebas;
 sholat/doa menggabungkan topik dengan latihan. Tidak semuanya diubah menjadi stage.
 Daftar panjang memakai tombol halaman. Lembar latihan juga hanya menampilkan
 satu soal setiap layar. Dokumen tidak membutuhkan scroll vertikal.
+Layar pendek memakai susunan mendatar yang lebih ringkas. Dock disembunyikan
+saat bermain di layar pendek; tombol **Kembali** tetap tersedia. Pilihan doa
+panjang memakai nama topik, dan kartu memori memberi potongan bacaan bertanda
+elipsis, bukan teks lengkap yang terpotong oleh kotak. Bacaan serta audio lengkap
+tetap tersedia di pelajaran dan pembaca ayat.
+
+### Lari Bintang
+
+Pilih Adam, Zahra, atau Alya, lalu berlomba dengan dua teman virtual. Tap lintasan,
+tombol **Lompat**, atau Spasi untuk melewati empat pagar dan mengumpulkan huruf.
+Huruf yang terkumpul dibacakan memakai audio Iqro yang sudah ada dan bisa didengar
+lagi di hasil lomba. Pagar yang terlewat hanya memperlambat, tidak mengakhiri game.
+Ada jeda manual, dan pindah tab menjeda otomatis. Tombol Kembali menghentikan timer.
+
+Raqi tetap memakai berkas maskot asli, `assets/images/mascot.webp`. Tiga anak adalah
+ilustrasi orisinal dalam satu sprite WebP sekitar 135 KB, bukan pengganti Raqi atau
+karakter dari game lain. Gerak memakai dua frame CSS dan satu timer 100 ms; tidak
+ada video, canvas, pustaka game, atau permintaan API baru. Mode kurangi gerakan
+mematikan animasi sprite. XP hanya diberikan untuk peningkatan huruf yang berhasil
+dikumpulkan; permainan tidak membuka tahap atau mengubah progres kartu belajar.
 
 Ujian mini usia **3–5**, **6–8**, dan **9–12** mencampur kategori dan bentuk soal.
 Usia hanya rekomendasi, dapat diganti di **Ruang orang tua**. Hasil disimpan lokal;

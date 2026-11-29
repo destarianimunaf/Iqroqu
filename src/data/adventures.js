@@ -162,6 +162,13 @@ const AGE_GROUPS = [
 ];
 const ACTIVITY_TYPES = [
   {
+    id: "race",
+    title: "Lari Bintang",
+    description: "Pilih teman, lompat, kumpulkan huruf!",
+    icon: "flag",
+    color: "#e9b965",
+  },
+  {
     id: "quiz",
     title: "Tebak Suara",
     description: "Pasang telinga, temukan bacaannya.",
