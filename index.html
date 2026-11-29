@@ -8,31 +8,33 @@
 <link rel="stylesheet" href="src/styles/base.css" />
 <link rel="stylesheet" href="src/styles/game.css" />
 <link rel="stylesheet" href="src/styles/playful.css" />
+<link rel="stylesheet" href="src/styles/world.css" />
+<link rel="preload" as="image" href="assets/images/play-world.webp" />
 </head>
 <body>
   <button class="music-btn" id="musicBtn" aria-label="Nyalakan/matikan musik"></button>
   <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama">
     <a class="nav-brand" href="./" aria-label="IqroQu beranda"><span class="brand-book">ق</span><span>iqro<span>qu</span><small>BELAJAR JADI PETUALANGAN</small></span></a>
     <div class="nav-caption">RUANG PETUALANG</div>
-    <button class="bn-item" data-nav="main">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Arena Main</span>
-    </button>
     <button class="bn-item" data-nav="dashboard">
       <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Petualangan</span>
+      <span class="bn-label">Dunia</span>
+    </button>
+    <button class="bn-item" data-nav="category-home">
+      <span class="bn-icon" aria-hidden="true"></span>
+      <span class="bn-label">Jejak</span>
+    </button>
+    <button class="bn-item" data-nav="main">
+      <span class="bn-icon" aria-hidden="true"></span>
+      <span class="bn-label">Main</span>
+    </button>
+    <button class="bn-item" data-nav="quran">
+      <span class="bn-icon" aria-hidden="true"></span>
+      <span class="bn-label">Qur’an</span>
     </button>
     <button class="bn-item" data-nav="progres">
       <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Pencapaian</span>
-    </button>
-    <button class="bn-item" data-nav="favorit">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Favorit</span>
-    </button>
-    <button class="bn-item" data-nav="pengaturan">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Pengaturan</span>
+      <span class="bn-label">Bintang</span>
     </button>
     <div class="nav-bottom"><span class="nav-bottom-star">✦</span><strong>Sedikit setiap hari,<br>hebat di kemudian hari.</strong><small>Progres tersimpan di perangkatmu</small></div>
   </nav>
@@ -44,14 +46,21 @@
 <script defer src="src/data/icons.js"></script>
 <script defer src="src/data/categories.js"></script>
 <script defer src="src/data/lessons.js"></script>
+<script defer src="src/data/adventures.js"></script>
+<script defer src="src/data/quran.js"></script>
+<script defer src="src/data/world-icons.js"></script>
 <script defer src="assets/audio/manifest.js"></script>
 <script defer src="assets/audio/recordings.js"></script>
 <script defer src="src/state.js"></script>
+<script defer src="src/learning.js"></script>
 <script defer src="src/ui.js"></script>
 <script defer src="src/audio.js"></script>
 <script defer src="src/screens/menu.js"></script>
 <script defer src="src/screens/lessons.js"></script>
 <script defer src="src/screens/games.js"></script>
+<script defer src="src/screens/world.js"></script>
+<script defer src="src/screens/challenges.js"></script>
+<script defer src="src/screens/quran.js"></script>
 <script defer src="src/screens/welcome.js"></script>
 <script defer src="src/app.js"></script>
 </body>

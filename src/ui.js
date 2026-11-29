@@ -2,10 +2,12 @@
 // ---------------- Navigasi bawah (Beranda / Progres) ----------------
 document.querySelectorAll(".nav-bottom-star").forEach((star) => { star.innerHTML = gameIcon("star"); });
 document.querySelectorAll(".bn-item").forEach((btn) => {
-  const icons = { dashboard: "map", main: "game", progres: "trophy", favorit: "star", pengaturan: "settings" };
-  btn.querySelector(".bn-icon").innerHTML = gameIcon(icons[btn.dataset.nav]);
+  const icons = { dashboard: "compass", "category-home": "trail", main: "game", quran: "book", progres: "star" };
+  btn.querySelector(".bn-icon").innerHTML = worldIcon(icons[btn.dataset.nav]);
   btn.addEventListener("click", () => {
+    pendingActivity = null;
     state.view = btn.dataset.nav;
+    if (state.view === "category-home") state.category = "iqro";
     render();
     window.scrollTo({ top: 0 });
   });
@@ -13,11 +15,11 @@ document.querySelectorAll(".bn-item").forEach((btn) => {
 function updateBottomNav() {
   // Small screens use the visible Kembali control during focused play.
   // The global dock must not intercept lesson or game buttons underneath it.
-  const focusedViews = ["lesson", "gamehub", "quiz", "match", "order", "tf", "sheet"];
+  const focusedViews = ["lesson", "gamehub", "quiz", "match", "order", "tf", "sheet", "reader", "challenge"];
   if (document.documentElement) document.documentElement.classList.toggle("game-session", focusedViews.includes(state.view));
   document.getElementById("bottomNav").classList.toggle("focus-mode", focusedViews.includes(state.view));
-  const navViews = ["dashboard", "progres", "main", "favorit", "pengaturan"];
-  const activeTab = navViews.includes(state.view) ? state.view : "dashboard";
+  const navViews = ["dashboard", "progres", "main", "quran", "category-home"];
+  const activeTab = state.view === "reader" ? "quran" : navViews.includes(state.view) ? state.view : "dashboard";
   document.querySelectorAll(".bn-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.nav === activeTab);
     if (btn.dataset.nav === activeTab) btn.setAttribute("aria-current", "page");
@@ -39,13 +41,15 @@ function withGameIcons(markup) {
     part.replace(GAME_ICON_PATTERN, (glyph) => gameIcon(GAME_ICON_GLYPHS[glyph]))).join("");
 }
 function setScreen(markup) {
-  root.innerHTML = withGameIcons(markup) +
+  const header = markup.match(/<header class="adventure-header">[\s\S]*?<\/header>/);
+  const content = header ? markup.replace(header[0], "") : markup;
+  root.innerHTML = (header ? header[0] : adventureHeader()) + '<main class="screen-stage" id="screenStage">' + withGameIcons(content) + '</main>' +
     (markup.includes('id="audioNote"') ? '' : '<div class="audio-note hidden" id="audioNote"></div>') +
     '<div class="answer-feedback" id="answerFeedback" role="status" aria-live="polite" hidden></div>' +
-    '<footer class="footer-note">Dibuat oleh destalabs · IqroQu © 2026</footer>';
+    '<footer class="footer-note">Dibuat oleh <strong>destalabs</strong></footer>';
 }
 function gameGesturesLocked() {
-  return ["lesson", "gamehub", "quiz", "match", "order", "tf", "sheet"].includes(state.view);
+  return ["lesson", "gamehub", "quiz", "match", "order", "tf", "sheet", "reader", "challenge"].includes(state.view);
 }
 // Keep one-finger scrolling, but avoid accidental game zoom on touch screens,
 // trackpads, and Safari's gesture events. Menus retain normal browser zoom.
@@ -111,8 +115,8 @@ function topbar(title, showBack) {
 function adventureHeader() {
   const xp = getXP();
   const streak = getStreak();
-  return `<header class="adventure-header"><div class="game-logo" aria-label="IqroQu, belajar sambil bermain"><span class="logo-book">ق</span><div>iqro<span>qu</span><small>BELAJAR SAMBIL BERMAIN</small></div></div>
-    <div class="player-stats"><div class="player-stat flame" aria-label="${streak} hari belajar berturut-turut">${gameIcon("flame")} <strong>${streak}</strong><small>hari</small></div><div class="player-stat" aria-label="${xp} XP">${gameIcon("star")} <strong>${xp}</strong><small>XP</small></div></div>
+  return `<header class="adventure-header"><button class="game-logo" data-route="dashboard" aria-label="IqroQu, kembali ke dunia bermain"><span class="logo-book">${worldIcon("book")}</span><span>iqro<span>qu</span><small>DUNIA KECIL, ILMU BESAR</small></span></button>
+    <div class="player-stats"><span class="player-level">Level ${Math.floor(xp / 100) + 1}</span><div class="player-stat flame" aria-label="${streak} hari belajar berturut-turut">${worldIcon("sun")} <strong>${streak}</strong><small>hari</small></div><div class="player-stat" aria-label="${xp} XP">${worldIcon("star")} <strong>${xp}</strong><small>XP</small></div><button class="parent-control" data-route="pengaturan" aria-label="Ruang orang tua">${worldIcon("settings")}</button></div>
   </header>`;
 }
 function screenHeading(label, title) {
@@ -139,7 +143,7 @@ function pickDistractors(kartuArr, correctIdx, count) {
 }
 function arabSizeClass(text) {
   const len = (text || "").length;
-  if (len > 40) return "small";
-  if (len > 16) return "medium";
+  if (len > 40) return "small extra-long";
+  if (len > 16) return "medium long";
   return "";
 }

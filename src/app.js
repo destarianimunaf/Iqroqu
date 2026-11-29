@@ -22,6 +22,11 @@ function render({ preserveSpeech = false } = {}) {
   else if (state.view === "main") renderMainPage();
   else if (state.view === "favorit") renderFavorit();
   else if (state.view === "pengaturan") renderPengaturan();
+  else if (state.view === "topics") renderTopics();
+  else if (state.view === "quran") renderQuranHome();
+  else if (state.view === "reader") renderQuranReader();
+  else if (state.view === "exams") renderExams();
+  else if (state.view === "challenge") renderChallenge();
   attachGlobalHandlers();
   updateMusicPlayback();
   updateBottomNav();
@@ -29,12 +34,30 @@ function render({ preserveSpeech = false } = {}) {
 
 // ---------------- Global handlers ----------------
 function attachGlobalHandlers() {
+  root.querySelectorAll("[data-route]").forEach((button) => button.addEventListener("click", () => { pendingActivity = null; goTo(button.dataset.route); }));
+  root.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => { pages[button.dataset.page] = Math.max(0, (pages[button.dataset.page] || 0) + Number(button.dataset.step)); render(); }));
+  root.querySelectorAll("[data-open-topic]").forEach((button) => button.addEventListener("click", () => {
+    const key = button.dataset.openTopic;
+    goTo(key === "quran" && !pendingActivity ? "quran" : "category-home", key);
+  }));
+  root.querySelectorAll("[data-open-module]").forEach((button) => button.addEventListener("click", () => { openModule(button.dataset.category, button.dataset.openModule); }));
+  root.querySelectorAll("[data-game-module]").forEach((button) => button.addEventListener("click", () => openModule(button.dataset.category, button.dataset.gameModule, "gamehub")));
+  root.querySelectorAll("[data-favorite]").forEach((button) => button.addEventListener("click", () => { toggleFavorite(button.dataset.category, button.dataset.favorite); render(); }));
+  root.querySelectorAll("[data-remove-favorite]").forEach((button) => button.addEventListener("click", () => { toggleFavorite(button.dataset.category, button.dataset.removeFavorite); render(); }));
+  root.querySelectorAll("[data-activity]").forEach((button) => button.addEventListener("click", () => {
+    if (state.view === "gamehub") launchActivity(button.dataset.activity, state.jilidId);
+    else { pendingActivity = button.dataset.activity; goTo("topics"); }
+  }));
+  root.querySelectorAll("[data-age]").forEach((button) => button.addEventListener("click", () => { saveAge(button.dataset.age); render(); }));
   const back = document.getElementById("btnBack");
   if (back) {
     back.addEventListener("click", () => {
-      if (state.view === "quiz" || state.view === "match" || state.view === "order" || state.view === "tf" || state.view === "sheet") state.view = "gamehub";
-      else if (state.view === "gamehub" || state.view === "lesson") state.view = "category-home";
-      else state.view = "dashboard";
+      if (["quiz", "match", "order", "tf", "sheet"].includes(state.view)) state.view = "gamehub";
+      else if (state.view === "challenge") state.view = state.challenge.returnTo;
+      else if (state.view === "reader") state.view = "quran";
+      else if (state.view === "gamehub" || state.view === "lesson") state.view = state.category === "quran" ? "quran" : "category-home";
+      else if (state.view === "category-home") state.view = "topics";
+      else { state.view = "dashboard"; pendingActivity = null; }
       render();
     });
   }

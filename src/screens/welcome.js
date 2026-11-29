@@ -17,7 +17,7 @@ function showWelcome() {
       <span class="intro-eyebrow">PETUALANGAN KECIL, ILMU BESAR</span>
       <h1 id="welcomeTitle">Mengaji jadi<br><em>petualangan!</em></h1>
       <p id="welcomeDescription">Jelajahi dunia penuh warna bersama Raqi.<br>Belajar, main, lalu kumpulkan bintangmu!</p>
-      <div class="intro-features"><span>${gameIcon("book")} 6 dunia belajar</span><span>${gameIcon("game")} 5 game seru</span><span>${gameIcon("star")} Bintang & XP</span></div>
+      <div class="intro-features"><span>${worldIcon("trail")} Jejak & topik</span><span>${worldIcon("game")} 7 cara main</span><span>${worldIcon("book")} Taman Qur’an</span></div>
       <button class="hero-cta intro-start" id="startIntro">${gameIcon("play")} Ayo, main bareng!</button>
       <small class="intro-footnote">Tanpa akun · Progresmu tetap tersimpan</small>
     </div>`);

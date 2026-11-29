@@ -52,6 +52,8 @@ function markCardSeen(cat, modId, cardIdx) {
 // dalam kategori selalu terbuka, modul berikutnya terbuka setelah modul
 // sebelumnya "selesai" (semua kartunya sudah dipelajari).
 function isModuleLocked(cat, modules, index) {
+  // Topics and Quran are freely explorable. Only authored learning paths gate stages.
+  if (typeof TOPIC_META !== "undefined" && TOPIC_META[cat]?.mode !== "path") return false;
   if (index === 0) return false;
   const prevMod = modules[index - 1];
   return !getProgress(cat, prevMod.id).selesai;

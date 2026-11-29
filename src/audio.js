@@ -59,7 +59,9 @@ function audioExamples(text) {
   return window.IQRO_AUDIO ? window.IQRO_AUDIO.entries[text.normalize("NFC")] : null;
 }
 function audioRecording(text) {
-  return window.IQRO_RECORDINGS ? window.IQRO_RECORDINGS.entries[text.normalize("NFC")] : null;
+  const key = text.normalize("NFC");
+  if (typeof QURAN_LIBRARY !== "undefined" && QURAN_LIBRARY.recordings[key]) return QURAN_LIBRARY.recordings[key];
+  return window.IQRO_RECORDINGS ? window.IQRO_RECORDINGS.entries[key] : null;
 }
 function audioSourceLabel(text) {
   const recording = audioRecording(text);
