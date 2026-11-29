@@ -1507,6 +1507,18 @@ progress::-webkit-progress-value {
   background: #d3bfdc;
   animation-delay: -3s;
 }
+.balloon-play .challenge-option.correct {
+  background: #dceaca;
+  border: 3px solid #497b42;
+  box-shadow: 0 4px #7c9d68;
+  animation: none;
+}
+.balloon-play .challenge-option.wrong {
+  background: #efd9ca;
+  border: 3px dashed #a24d37;
+  box-shadow: 0 4px #c79681;
+  animation: none;
+}
 .challenge-bottom {
   display: flex;
   align-items: center;
