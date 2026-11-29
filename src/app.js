@@ -34,36 +34,118 @@ function render({ preserveSpeech = false } = {}) {
 
 // ---------------- Global handlers ----------------
 function attachGlobalHandlers() {
-  root.querySelectorAll("[data-route]").forEach((button) => button.addEventListener("click", () => { pendingActivity = null; goTo(button.dataset.route); }));
-  root.querySelectorAll("[data-page]").forEach((button) => button.addEventListener("click", () => { pages[button.dataset.page] = Math.max(0, (pages[button.dataset.page] || 0) + Number(button.dataset.step)); render(); }));
-  root.querySelectorAll("[data-open-topic]").forEach((button) => button.addEventListener("click", () => {
-    const key = button.dataset.openTopic;
-    goTo(key === "quran" && !pendingActivity ? "quran" : "category-home", key);
-  }));
-  root.querySelectorAll("[data-open-module]").forEach((button) => button.addEventListener("click", () => { openModule(button.dataset.category, button.dataset.openModule); }));
-  root.querySelectorAll("[data-game-module]").forEach((button) => button.addEventListener("click", () => openModule(button.dataset.category, button.dataset.gameModule, "gamehub")));
-  root.querySelectorAll("[data-favorite]").forEach((button) => button.addEventListener("click", () => { toggleFavorite(button.dataset.category, button.dataset.favorite); render(); }));
-  root.querySelectorAll("[data-remove-favorite]").forEach((button) => button.addEventListener("click", () => { toggleFavorite(button.dataset.category, button.dataset.removeFavorite); render(); }));
-  root.querySelectorAll("[data-activity]").forEach((button) => button.addEventListener("click", () => {
-    if (state.view === "gamehub") launchActivity(button.dataset.activity, state.jilidId);
-    else { pendingActivity = button.dataset.activity; goTo("topics"); }
-  }));
-  root.querySelectorAll("[data-age]").forEach((button) => button.addEventListener("click", () => { saveAge(button.dataset.age); render(); }));
+  root.querySelectorAll("[data-route]").forEach((button) =>
+    button.addEventListener("click", () => {
+      pendingActivity = null;
+      goTo(button.dataset.route);
+    }),
+  );
+  root.querySelectorAll("[data-page]").forEach((button) =>
+    button.addEventListener("click", () => {
+      pages[button.dataset.page] = Math.max(
+        0,
+        (pages[button.dataset.page] || 0) + Number(button.dataset.step),
+      );
+      render();
+    }),
+  );
+  root.querySelectorAll("[data-open-topic]").forEach((button) =>
+    button.addEventListener("click", () => {
+      const key = button.dataset.openTopic;
+      goTo(
+        key === "quran" && !pendingActivity ? "quran" : "category-home",
+        key,
+      );
+    }),
+  );
+  root.querySelectorAll("[data-open-module]").forEach((button) =>
+    button.addEventListener("click", () => {
+      openModule(button.dataset.category, button.dataset.openModule);
+    }),
+  );
+  root
+    .querySelectorAll("[data-game-module]")
+    .forEach((button) =>
+      button.addEventListener("click", () =>
+        openModule(
+          button.dataset.category,
+          button.dataset.gameModule,
+          "gamehub",
+        ),
+      ),
+    );
+  root.querySelectorAll("[data-favorite]").forEach((button) =>
+    button.addEventListener("click", () => {
+      toggleFavorite(button.dataset.category, button.dataset.favorite);
+      render();
+    }),
+  );
+  root.querySelectorAll("[data-remove-favorite]").forEach((button) =>
+    button.addEventListener("click", () => {
+      toggleFavorite(button.dataset.category, button.dataset.removeFavorite);
+      render();
+    }),
+  );
+  root.querySelectorAll("[data-activity]").forEach((button) =>
+    button.addEventListener("click", () => {
+      if (state.view === "gamehub")
+        launchActivity(button.dataset.activity, state.jilidId);
+      else {
+        pendingActivity = button.dataset.activity;
+        goTo("topics");
+      }
+    }),
+  );
+  root.querySelectorAll("[data-age]").forEach((button) =>
+    button.addEventListener("click", () => {
+      saveAge(button.dataset.age);
+      render();
+    }),
+  );
   const back = document.getElementById("btnBack");
   if (back) {
     back.addEventListener("click", () => {
-      if (["quiz", "match", "order", "tf", "sheet"].includes(state.view)) state.view = "gamehub";
-      else if (state.view === "challenge") state.view = state.challenge.returnTo;
+      if (["quiz", "match", "order", "tf", "sheet"].includes(state.view))
+        state.view = "gamehub";
+      else if (state.view === "challenge")
+        state.view = state.challenge.returnTo;
       else if (state.view === "reader") state.view = "quran";
-      else if (state.view === "gamehub" || state.view === "lesson") state.view = state.category === "quran" ? "quran" : "category-home";
+      else if (state.view === "gamehub" || state.view === "lesson")
+        state.view = state.category === "quran" ? "quran" : "category-home";
       else if (state.view === "category-home") state.view = "topics";
-      else { state.view = "dashboard"; pendingActivity = null; }
+      else {
+        state.view = "dashboard";
+        pendingActivity = null;
+      }
       render();
     });
   }
 }
 
+// Re-page menus after rotation without interrupting an active game's audio/timer.
+let layoutTimer;
+window.addEventListener?.("resize", () => {
+  clearTimeout(layoutTimer);
+  layoutTimer = setTimeout(() => {
+    if (
+      ![
+        "lesson",
+        "quiz",
+        "match",
+        "order",
+        "tf",
+        "sheet",
+        "reader",
+        "challenge",
+      ].includes(state.view)
+    )
+      render();
+  }, 150);
+});
+
 render();
 try {
   if (!sessionStorage.getItem("iqroqu-intro-seen")) showWelcome();
-} catch (_) { showWelcome(); }
+} catch (_) {
+  showWelcome();
+}

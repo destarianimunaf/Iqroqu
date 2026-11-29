@@ -1,8 +1,16 @@
 // Komponen tampilan bersama, ikon, navigasi, dan helper permainan.
 // ---------------- Navigasi bawah (Beranda / Progres) ----------------
-document.querySelectorAll(".nav-bottom-star").forEach((star) => { star.innerHTML = gameIcon("star"); });
+document.querySelectorAll(".nav-bottom-star").forEach((star) => {
+  star.innerHTML = gameIcon("star");
+});
 document.querySelectorAll(".bn-item").forEach((btn) => {
-  const icons = { dashboard: "compass", "category-home": "trail", main: "game", quran: "book", progres: "star" };
+  const icons = {
+    dashboard: "compass",
+    "category-home": "trail",
+    main: "game",
+    quran: "book",
+    progres: "star",
+  };
   btn.querySelector(".bn-icon").innerHTML = worldIcon(icons[btn.dataset.nav]);
   btn.addEventListener("click", () => {
     pendingActivity = null;
@@ -15,11 +23,32 @@ document.querySelectorAll(".bn-item").forEach((btn) => {
 function updateBottomNav() {
   // Small screens use the visible Kembali control during focused play.
   // The global dock must not intercept lesson or game buttons underneath it.
-  const focusedViews = ["lesson", "gamehub", "quiz", "match", "order", "tf", "sheet", "reader", "challenge"];
-  if (document.documentElement) document.documentElement.classList.toggle("game-session", focusedViews.includes(state.view));
-  document.getElementById("bottomNav").classList.toggle("focus-mode", focusedViews.includes(state.view));
+  const focusedViews = [
+    "lesson",
+    "gamehub",
+    "quiz",
+    "match",
+    "order",
+    "tf",
+    "sheet",
+    "reader",
+    "challenge",
+  ];
+  if (document.documentElement)
+    document.documentElement.classList.toggle(
+      "game-session",
+      focusedViews.includes(state.view),
+    );
+  document
+    .getElementById("bottomNav")
+    .classList.toggle("focus-mode", focusedViews.includes(state.view));
   const navViews = ["dashboard", "progres", "main", "quran", "category-home"];
-  const activeTab = state.view === "reader" ? "quran" : navViews.includes(state.view) ? state.view : "dashboard";
+  const activeTab =
+    state.view === "reader"
+      ? "quran"
+      : navViews.includes(state.view)
+        ? state.view
+        : "dashboard";
   document.querySelectorAll(".bn-item").forEach((btn) => {
     btn.classList.toggle("active", btn.dataset.nav === activeTab);
     if (btn.dataset.nav === activeTab) btn.setAttribute("aria-current", "page");
@@ -35,28 +64,67 @@ function gameIcon(name) {
   const y = Math.floor(index / 5) * 25;
   return `<span class="game-icon icon-${name}" style="--icon-x:${x}%;--icon-y:${y}%" aria-hidden="true"></span>`;
 }
+// Long prayers use their topic label in games, never a clipped transcription.
+// The complete text and pronunciation remain on the lesson/verse reader.
+function learningLabel(card) {
+  return card.latin.length > 30 ? card.ket.split(/[:.]/)[0] : card.latin;
+}
 function withGameIcons(markup) {
   // Replace only text between HTML tags, never titles, alt text, or ARIA labels.
-  return markup.split(/(<[^>]+>)/g).map((part, index) => index % 2 ? part :
-    part.replace(GAME_ICON_PATTERN, (glyph) => gameIcon(GAME_ICON_GLYPHS[glyph]))).join("");
+  return markup
+    .split(/(<[^>]+>)/g)
+    .map((part, index) =>
+      index % 2
+        ? part
+        : part.replace(GAME_ICON_PATTERN, (glyph) =>
+            gameIcon(GAME_ICON_GLYPHS[glyph]),
+          ),
+    )
+    .join("");
 }
 function setScreen(markup) {
-  const header = markup.match(/<header class="adventure-header">[\s\S]*?<\/header>/);
+  const header = markup.match(
+    /<header class="adventure-header">[\s\S]*?<\/header>/,
+  );
   const content = header ? markup.replace(header[0], "") : markup;
-  root.innerHTML = (header ? header[0] : adventureHeader()) + '<main class="screen-stage" id="screenStage">' + withGameIcons(content) + '</main>' +
-    (markup.includes('id="audioNote"') ? '' : '<div class="audio-note hidden" id="audioNote"></div>') +
+  root.innerHTML =
+    (header ? header[0] : adventureHeader()) +
+    '<main class="screen-stage" id="screenStage">' +
+    withGameIcons(content) +
+    "</main>" +
+    (markup.includes('id="audioNote"')
+      ? ""
+      : '<div class="audio-note hidden" id="audioNote"></div>') +
     '<div class="answer-feedback" id="answerFeedback" role="status" aria-live="polite" hidden></div>' +
     '<footer class="footer-note">Dibuat oleh <strong>destalabs</strong></footer>';
 }
 function gameGesturesLocked() {
-  return ["lesson", "gamehub", "quiz", "match", "order", "tf", "sheet", "reader", "challenge"].includes(state.view);
+  return [
+    "lesson",
+    "gamehub",
+    "quiz",
+    "match",
+    "order",
+    "tf",
+    "sheet",
+    "reader",
+    "challenge",
+  ].includes(state.view);
 }
 // Keep one-finger scrolling, but avoid accidental game zoom on touch screens,
 // trackpads, and Safari's gesture events. Menus retain normal browser zoom.
 function preventGameZoom(event) {
   if (!gameGesturesLocked()) return;
-  const zoomKey = event.type === "keydown" && (event.ctrlKey || event.metaKey) && ["+", "=", "-", "0"].includes(event.key);
-  if (event.type.startsWith("gesture") || (event.type === "wheel" && event.ctrlKey) || zoomKey) event.preventDefault();
+  const zoomKey =
+    event.type === "keydown" &&
+    (event.ctrlKey || event.metaKey) &&
+    ["+", "=", "-", "0"].includes(event.key);
+  if (
+    event.type.startsWith("gesture") ||
+    (event.type === "wheel" && event.ctrlKey) ||
+    zoomKey
+  )
+    event.preventDefault();
 }
 ["gesturestart", "gesturechange", "wheel", "keydown"].forEach((event) => {
   document.addEventListener(event, preventGameZoom, { passive: false });
@@ -70,8 +138,13 @@ function showAnswerFeedback(correct, targets = [], message) {
   // Restart the same small CSS scene even for consecutive answers in one view.
   void scene.offsetWidth;
   scene.hidden = false;
-  targets.forEach((target) => { if (target) target.classList.add(correct ? "answer-correct" : "answer-wrong"); });
-  scheduleGameStep(() => { scene.hidden = true; }, 1000);
+  targets.forEach((target) => {
+    if (target)
+      target.classList.add(correct ? "answer-correct" : "answer-wrong");
+  });
+  scheduleGameStep(() => {
+    scene.hidden = true;
+  }, 1000);
 }
 function successScene() {
   return `<div class="success-scene" aria-hidden="true">
@@ -85,8 +158,19 @@ function successScene() {
 // Logo "IqroQu" bergaya huruf warna-warni (terinspirasi gaya branding anak-anak)
 function logoHtml(compact) {
   const letters = ["I", "q", "r", "o", "Q", "u"];
-  const colors = ["#7C83FD", "#FFC93C", "#2FA84F", "#FF6F59", "#E85D9C", "#1B7A72"];
-  const spans = letters.map((l, i) => `<span style="color:${colors[i % colors.length]}">${l}</span>`).join("");
+  const colors = [
+    "#7C83FD",
+    "#FFC93C",
+    "#2FA84F",
+    "#FF6F59",
+    "#E85D9C",
+    "#1B7A72",
+  ];
+  const spans = letters
+    .map(
+      (l, i) => `<span style="color:${colors[i % colors.length]}">${l}</span>`,
+    )
+    .join("");
   return `<span class="iqroqu-logo${compact ? " compact" : ""}">${spans}</span>`;
 }
 function mascotSVG(pose, big) {
@@ -107,7 +191,7 @@ function topbar(title, showBack) {
     ${adventureHeader()}
     <div class="topbar">
       <div class="brand">
-        ${showBack ? `<button class="back-btn" id="btnBack">${gameIcon("arrowLeft")} Kembali</button>` : ""}
+        ${showBack ? `<button class="back-btn" id="btnBack">${worldIcon("left")} Kembali</button>` : ""}
       </div>
       ${showBack ? `<div class="brand-title" style="font-size:17px">${title}</div>` : ""}
     </div>`;
@@ -122,7 +206,9 @@ function adventureHeader() {
 function screenHeading(label, title) {
   return `<header class="play-heading screen-heading"><span class="garden-sign">${label}</span><h1>${title}</h1></header>`;
 }
-function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -137,8 +223,13 @@ function shuffle(arr) {
 function pickDistractors(kartuArr, correctIdx, count) {
   const target = kartuArr[correctIdx];
   const isDrill = target.latin.includes(" - ");
-  let pool = kartuArr.map((k, i) => i).filter((i) => i !== correctIdx && kartuArr[i].latin.includes(" - ") === isDrill);
-  if (pool.length < count) pool = kartuArr.map((k, i) => i).filter((i) => i !== correctIdx);
+  let pool = kartuArr
+    .map((k, i) => i)
+    .filter(
+      (i) => i !== correctIdx && kartuArr[i].latin.includes(" - ") === isDrill,
+    );
+  if (pool.length < count)
+    pool = kartuArr.map((k, i) => i).filter((i) => i !== correctIdx);
   return shuffle(pool).slice(0, count);
 }
 function arabSizeClass(text) {

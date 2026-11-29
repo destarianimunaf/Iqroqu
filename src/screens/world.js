@@ -44,7 +44,8 @@ function renderCategoryHome() {
   const cat = APP_DATA[category];
   const isPath = meta.mode === "path" && !pendingActivity;
   const pageKey = "modules:" + category;
-  const size = isPath ? 3 : pageSize();
+  const compactPortrait = window.innerWidth < 480 && window.innerHeight < 700;
+  const size = isPath ? (compactPortrait ? 2 : 3) : pageSize();
   const visible = pageItems(pageKey, cat.modules, size);
   const completed = cat.modules.filter(
     (m) => getProgress(category, m.id).selesai,

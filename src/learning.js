@@ -15,6 +15,7 @@ function saveAge(id) {
     localStorage.setItem(PROFILE_KEY, id);
 }
 function pageSize() {
+  if (window.innerWidth < 360 && window.innerHeight < 700) return 1;
   return window.innerWidth < 700 || window.innerHeight < 600 ? 2 : 6;
 }
 function pageItems(key, items, size = pageSize()) {
@@ -37,7 +38,11 @@ function openModule(category, id, target = "lesson") {
   const index = modules?.findIndex((mod) => mod.id === id) ?? -1;
   if (index < 0) return;
   // Free games do not unlock the learning trail, even from an old favorite.
-  if (!pendingActivity && target === "lesson" && isModuleLocked(category, modules, index)) {
+  if (
+    !pendingActivity &&
+    target === "lesson" &&
+    isModuleLocked(category, modules, index)
+  ) {
     goTo("category-home", category);
     return;
   }
