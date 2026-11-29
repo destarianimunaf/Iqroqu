@@ -825,7 +825,7 @@
   }
   .race-result {
     display: grid;
-    grid-template-columns: 0.7fr 1fr 1.1fr;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(max-content, 1.1fr);
     grid-template-rows: 1fr auto auto;
     column-gap: 18px;
     row-gap: 3px;
@@ -834,8 +834,15 @@
   .race-result-art {
     grid-column: 1;
     grid-row: 1 / 4;
-    height: 130px;
+    width: 100%;
+    max-width: 182px;
+    height: auto;
     justify-self: center;
+  }
+  .race-result-art > .world-icon {
+    width: 45px;
+    height: 45px;
+    right: 0;
   }
   .race-result > .eyebrow {
     grid-column: 2;
