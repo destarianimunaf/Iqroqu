@@ -70,7 +70,7 @@ function renderOrder() {
     ${topbar(mod.judul + " · Urutkan", true)}
     ${mascot("Ketuk kartu sesuai urutan yang benar, dari pertama sampai terakhir ya! 🔢", "point")}
     <div class="order-tip">${o.reveal ? "Ini urutan pilihanmu:" : `Langkah ke-${o.picks.length + 1} dari ${o.total}`}</div>
-    <div class="order-grid" id="orderGrid">
+    <div class="order-grid" id="orderGrid" style="--order-count:${o.total}">
       ${o.display
         .map((idx) => {
           const card = mod.kartu[idx];
@@ -83,7 +83,7 @@ function renderOrder() {
               placedAt === o.correctOrder.indexOf(idx) ? " right" : " wrong";
           return `<button class="order-chip ${cls}" data-idx="${idx}" disabled>
           <div class="oc-arab ${longCard ? "oc-topic" : ""}">${longCard ? learningLabel(card) : card.arab}</div>
-          <div class="oc-latin">${longCard ? "Urutkan topik yang kamu pelajari" : card.latin}</div>
+          ${!longCard ? `<div class="oc-latin">${card.latin}</div>` : ""}
           ${placed ? `<span class="oc-badge">${placedAt + 1}</span>` : `<span class="oc-badge">?</span>`}
         </button>`;
         })

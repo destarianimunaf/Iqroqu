@@ -124,6 +124,9 @@ test("pagination clamps shrinking collections and exposes every module and activ
   assert.equal(run("pageSize()"), 6);
   context.window.innerHeight = 390;
   assert.equal(run("pageSize()"), 2);
+  context.window.innerWidth = 480;
+  context.window.innerHeight = 320;
+  assert.equal(run("pageSize()"), 1);
 });
 
 test("a game favorite cannot bypass a trail prerequisite", () => {

@@ -15,6 +15,7 @@ function saveAge(id) {
     localStorage.setItem(PROFILE_KEY, id);
 }
 function pageSize() {
+  if (window.innerHeight < 360) return 1;
   if (window.innerWidth < 360 && window.innerHeight < 700) return 1;
   return window.innerWidth < 700 || window.innerHeight < 600 ? 2 : 6;
 }
