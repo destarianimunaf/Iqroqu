@@ -71,6 +71,7 @@ function answerLab(index) {
     return;
   if (lab.type === "recall") {
     const card = round.options[index];
+    if (lab.picked.includes(card)) return;
     const correct = card === round.sequence[lab.picked.length];
     if (!correct) {
       lab.mistake = true;
@@ -132,7 +133,7 @@ function renderPlayLab() {
       lab.rewarded = true;
     }
     setScreen(
-      `${topbar(meta.title, true)}<div class="celebrate"><div class="celebrate-card">${successScene()}<h3>Jejak baru, makin hebat!</h3><p>${lab.score} dari ${lab.rounds.length} putaran tepat tanpa bantuan.</p><small>${lab.xp ? `+${lab.xp} XP untuk peningkatanmu` : "Boleh ulangi lagi. XP hanya untuk skor terbaik baru."}</small><button class="btn btn-primary" id="labAgain">Main lagi ${worldIcon("repeat")}</button><button class="btn btn-secondary" id="labDone">Pilih permainan ${worldIcon("arrow")}</button></div></div>`,
+      `${topbar(meta.title, true)}<div class="celebrate lab-result"><div class="celebrate-card">${successScene()}<h3>Jejak baru, makin hebat!</h3><p>${lab.score} dari ${lab.rounds.length} putaran tepat tanpa bantuan.</p><small>${lab.xp ? `+${lab.xp} XP untuk peningkatanmu` : "Boleh ulangi lagi. XP hanya untuk skor terbaik baru."}</small><button class="btn btn-primary" id="labAgain">Main lagi ${worldIcon("repeat")}</button><button class="btn btn-secondary" id="labDone">Pilih permainan ${worldIcon("arrow")}</button></div></div>`,
     );
     document.getElementById("labAgain").addEventListener("click", () => {
       const returnTo = lab.returnTo;

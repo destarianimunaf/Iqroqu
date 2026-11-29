@@ -244,14 +244,13 @@ function pickDistractors(kartuArr, correctIdx, count) {
   const target = kartuArr[correctIdx];
   const isDrill = target.latin.includes(" - ");
   const available = gameCardIndices(kartuArr).filter(
-    (i) => i !== correctIdx && (!target.ayah || kartuArr[i].arab !== target.arab),
+    (i) =>
+      i !== correctIdx && (!target.ayah || kartuArr[i].arab !== target.arab),
   );
-  let pool = available
-    .filter(
-      (i) => kartuArr[i].latin.includes(" - ") === isDrill,
-    );
-  if (pool.length < count)
-    pool = available;
+  let pool = available.filter(
+    (i) => kartuArr[i].latin.includes(" - ") === isDrill,
+  );
+  if (pool.length < count) pool = available;
   return shuffle(pool).slice(0, count);
 }
 function arabSizeClass(text) {

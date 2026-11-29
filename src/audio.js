@@ -4,19 +4,26 @@ let arabicVoices = [];
 let arabicVoiceIdx = 0;
 const VOICE_IDX_KEY = "iqro-ceria-voice-idx";
 function pickArabicVoice() {
-  const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+  const voices = window.speechSynthesis
+    ? window.speechSynthesis.getVoices()
+    : [];
   const isArabic = (v) => v.lang && v.lang.toLowerCase().startsWith("ar");
   const list = voices.filter(isArabic);
   // Prioritaskan suara lokal (biasanya lebih natural) & nama-nama suara Arab yang umum bagus.
   const goodNames = /naayf|hoda|majed|tarik|laila|maged|zeina|salma|google/i;
   list.sort((a, b) => {
-    const score = (v) => (v.localService ? 2 : 0) + (goodNames.test(v.name) ? 1 : 0);
+    const score = (v) =>
+      (v.localService ? 2 : 0) + (goodNames.test(v.name) ? 1 : 0);
     return score(b) - score(a);
   });
   arabicVoices = list;
   let saved = 0;
-  try { saved = parseInt(localStorage.getItem(VOICE_IDX_KEY) || "0", 10) || 0; } catch (_) {}
-  arabicVoiceIdx = list.length ? Math.max(0, Math.min(saved, list.length - 1)) : 0;
+  try {
+    saved = parseInt(localStorage.getItem(VOICE_IDX_KEY) || "0", 10) || 0;
+  } catch (_) {}
+  arabicVoiceIdx = list.length
+    ? Math.max(0, Math.min(saved, list.length - 1))
+    : 0;
 }
 if (window.speechSynthesis) {
   pickArabicVoice();
@@ -27,13 +34,21 @@ function currentArabicVoice() {
 }
 function cycleArabicVoice() {
   if (arabicVoices.length < 2) {
-    showAudioNote(arabicVoices.length ? "Perangkat ini punya satu suara Arab cadangan." : "Suara Arab cadangan belum tersedia. Contoh audio IqroQu tetap bisa diputar.");
+    showAudioNote(
+      arabicVoices.length
+        ? "Perangkat ini punya satu suara Arab cadangan."
+        : "Suara Arab cadangan belum tersedia. Contoh audio IqroQu tetap bisa diputar.",
+    );
     return;
   }
   arabicVoiceIdx = (arabicVoiceIdx + 1) % arabicVoices.length;
   localStorage.setItem(VOICE_IDX_KEY, String(arabicVoiceIdx));
   const v = currentArabicVoice();
-  showAudioNote("Suara diganti ke: " + (v ? v.name : "default") + ". Coba dengarkan lagi ya!");
+  showAudioNote(
+    "Suara diganti ke: " +
+      (v ? v.name : "default") +
+      ". Coba dengarkan lagi ya!",
+  );
 }
 let activeSpeech = null;
 let speechPlayer = null;
@@ -49,14 +64,19 @@ function primeSpeech() {
   if (!player) return;
   const version = ++speechPlayerVersion;
   player.src = "assets/audio/unlock.wav";
-  player.play().then(() => {
-    if (version === speechPlayerVersion) player.pause();
-  }).catch(() => {}); // A blocked device still has the visible speaker retry.
+  player
+    .play()
+    .then(() => {
+      if (version === speechPlayerVersion) player.pause();
+    })
+    .catch(() => {}); // A blocked device still has the visible speaker retry.
 }
 function audioExamples(text) {
   const recording = audioRecording(text);
   if (recording) return [recording.clip];
-  return window.IQRO_AUDIO ? window.IQRO_AUDIO.entries[text.normalize("NFC")] : null;
+  return window.IQRO_AUDIO
+    ? window.IQRO_AUDIO.entries[text.normalize("NFC")]
+    : null;
 }
 function audioRecording(text, reference) {
   const key = text.normalize("NFC");
@@ -75,14 +95,17 @@ function audioRecording(text, reference) {
 }
 function audioSourceLabel(text) {
   const recording = audioRecording(text);
-  if (recording) return `Rekaman ${recording.reciter} · ${recording.provider}${recording.prefixedBasmala ? " · Diawali basmalah" : ""}`;
+  if (recording)
+    return `Rekaman ${recording.reciter} · ${recording.provider}${recording.prefixedBasmala ? " · Diawali basmalah" : ""}`;
   const clips = audioExamples(text);
-  if (clips && clips.every((clip) => clip.includes("/letter-"))) return "Rekaman manusia · Latihan huruf berharakat";
+  if (clips && clips.every((clip) => clip.includes("/letter-")))
+    return "Rekaman manusia · Latihan huruf berharakat";
   return `${clips ? "Suara sintetis Arab" : "Suara Arab perangkat"} · Bukan acuan tajwid`;
 }
 function audioSourceDescription(text) {
   const recording = audioRecording(text);
-  if (recording) return `${audioSourceLabel(text)}. Sumber: ${recording.reference}.${recording.provider === "OpenDua" ? " Hisn al-Muslim; lisensi CC BY 4.0 (opendua.org)." : " Rekaman asli pada kecepatan normal."}`;
+  if (recording)
+    return `${audioSourceLabel(text)}. Sumber: ${recording.reference}.${recording.provider === "OpenDua" ? " Hisn al-Muslim; lisensi CC BY 4.0 (opendua.org)." : " Rekaman asli pada kecepatan normal."}`;
   return `${audioSourceLabel(text)}. Untuk panjang-pendek, makhraj, dan tajwid, tetap ikuti bimbingan guru. Rekaman manusia yang cocok belum tersedia untuk semua materi.`;
 }
 function playLessonAudio(text, rate) {
@@ -128,34 +151,47 @@ function speak(text, onEnd, rateOverride) {
     cleanup();
     audio = null;
     if (!window.speechSynthesis) {
-      showAudioNote("Audio belum bisa diputar. Periksa koneksi lalu ketuk dengarkan lagi, ya.");
+      showAudioNote(
+        "Audio belum bisa diputar. Periksa koneksi lalu ketuk dengarkan lagi, ya.",
+      );
       finish();
       return;
     }
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = "ar-SA";
     const voice = currentArabicVoice();
-    if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+    if (voice) {
+      utter.voice = voice;
+      utter.lang = voice.lang;
+    }
     utter.rate = rateOverride || 0.72;
     utter.pitch = 1;
     utter.onend = finish;
     utter.onerror = () => {
       if (done) return;
-      showAudioNote("Suara Arab belum tersedia untuk bacaan ini. Coba contoh kosakata atau huruf IqroQu, ya.");
+      showAudioNote(
+        "Suara Arab belum tersedia untuk bacaan ini. Coba contoh kosakata atau huruf IqroQu, ya.",
+      );
       finish();
     };
     timeout = setTimeout(finish, Math.max(15000, text.length * 350));
     window.speechSynthesis.speak(utter);
   };
   const clips = audioExamples(text);
-  if (!clips || typeof Audio === "undefined") { fallback(); return; }
+  if (!clips || typeof Audio === "undefined") {
+    fallback();
+    return;
+  }
   let index = 0;
   let attempts = 0;
   let mediaAttempt = 0;
   const next = (retry = false) => {
     if (done) return;
     cleanup();
-    if (index >= clips.length) { finish(); return; }
+    if (index >= clips.length) {
+      finish();
+      return;
+    }
     // Safari grants playback to a media element, not to the entire page.
     // Keep the element unlocked by the tap when moving between syllables.
     if (!audio) audio = getSpeechPlayer();
@@ -163,7 +199,8 @@ function speak(text, onEnd, rateOverride) {
     const clip = clips[index];
     audio.preload = "auto";
     const source = recording && attempts === 2 ? recording.remote : clip;
-    audio.src = source + (retry ? (source.includes("?") ? "&" : "?") + "retry=1" : "");
+    audio.src =
+      source + (retry ? (source.includes("?") ? "&" : "?") + "retry=1" : "");
     audio.playbackRate = rateOverride ? 0.7 : 1;
     audio.preservesPitch = true;
     audio.onended = () => {
@@ -184,12 +221,18 @@ function speak(text, onEnd, rateOverride) {
       if (recording) {
         // Never silently replace a qari with device TTS after a network failure.
         finish();
-        showAudioRetry("Rekaman belum termuat. Periksa koneksi, lalu coba lagi.", () => {
-          if (requestVersion === speechPlayerVersion) speak(text, onEnd, rateOverride);
-        });
+        showAudioRetry(
+          "Rekaman belum termuat. Periksa koneksi, lalu coba lagi.",
+          () => {
+            if (requestVersion === speechPlayerVersion)
+              speak(text, onEnd, rateOverride);
+          },
+        );
         return;
       }
-      showAudioNote("Contoh audio belum termuat. Mencoba suara Arab perangkatmu.");
+      showAudioNote(
+        "Contoh audio belum termuat. Mencoba suara Arab perangkatmu.",
+      );
       fallback();
     };
     audio.onerror = failed;
@@ -198,8 +241,13 @@ function speak(text, onEnd, rateOverride) {
       // A prayer can run well past ten seconds. Guard loading separately from
       // playback so healthy long clips are not mistaken for stalled downloads.
       clearTimeout(timeout);
-      const duration = Number.isFinite(audio.duration) ? audio.duration : Math.max(10, text.length * 0.2);
-      timeout = setTimeout(failed, Math.max(10000, duration * 1000 / audio.playbackRate + 5000));
+      const duration = Number.isFinite(audio.duration)
+        ? audio.duration
+        : Math.max(10, text.length * 0.2);
+      timeout = setTimeout(
+        failed,
+        Math.max(10000, (duration * 1000) / audio.playbackRate + 5000),
+      );
     };
     audio.onwaiting = () => {
       if (done || attempt !== mediaAttempt) return;
@@ -211,11 +259,14 @@ function speak(text, onEnd, rateOverride) {
       if (done || attempt !== mediaAttempt) return;
       if (error.name === "NotAllowedError") {
         finish();
-        showAudioRetry("Browser meminta satu ketukan untuk mengaktifkan suara.", () => {
-          if (requestVersion === speechPlayerVersion) speak(text, onEnd, rateOverride);
-        });
-      }
-      else failed();
+        showAudioRetry(
+          "Browser meminta satu ketukan untuk mengaktifkan suara.",
+          () => {
+            if (requestVersion === speechPlayerVersion)
+              speak(text, onEnd, rateOverride);
+          },
+        );
+      } else failed();
     });
   };
   next();
@@ -225,7 +276,8 @@ function showAudioRetry(message, retry) {
   const el = document.getElementById("audioNote");
   if (!el) return;
   clearTimeout(audioNoteTimer);
-  el.innerHTML = '<p id="audioFailureText" role="status"></p><button class="btn btn-secondary" id="audioRetry">Aktifkan suara</button>';
+  el.innerHTML =
+    '<p id="audioFailureText" role="status"></p><button class="btn btn-secondary" id="audioRetry">Aktifkan suara</button>';
   document.getElementById("audioFailureText").textContent = message;
   el.classList.remove("hidden");
   document.getElementById("audioRetry").addEventListener("click", () => {
@@ -283,8 +335,16 @@ function startMusic() {
   }, 780);
 }
 function stopMusic() {
-  if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
-  if (musicMaster) { try { musicMaster.disconnect(); } catch (e) {} musicMaster = null; }
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+  if (musicMaster) {
+    try {
+      musicMaster.disconnect();
+    } catch (e) {}
+    musicMaster = null;
+  }
 }
 function updateMusicPlayback() {
   if (state.view === "dashboard") startMusic();
@@ -302,14 +362,19 @@ document.getElementById("musicBtn").addEventListener("click", () => {
   musicOn = !musicOn;
   localStorage.setItem(MUSIC_KEY, musicOn ? "on" : "off");
   updateMusicBtn();
-  if (musicOn) updateMusicPlayback(); else stopMusic();
+  if (musicOn) updateMusicPlayback();
+  else stopMusic();
 });
 updateMusicBtn();
 // beberapa browser memblokir autoplay audio sebelum ada interaksi pengguna;
 // begitu pengguna menyentuh layar pertama kali, coba lanjutkan musik dashboard.
-document.addEventListener("pointerdown", function resumeOnce() {
-  const ctx = ensureCtx();
-  if (ctx && ctx.state === "suspended") ctx.resume();
-  updateMusicPlayback();
-  document.removeEventListener("pointerdown", resumeOnce);
-}, { once: true });
+document.addEventListener(
+  "pointerdown",
+  function resumeOnce() {
+    const ctx = ensureCtx();
+    if (ctx && ctx.state === "suspended") ctx.resume();
+    updateMusicPlayback();
+    document.removeEventListener("pointerdown", resumeOnce);
+  },
+  { once: true },
+);

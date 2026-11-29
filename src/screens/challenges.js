@@ -14,7 +14,11 @@ function renderExams() {
 function choiceQuestion(category, moduleId, index, mode = "meaning") {
   const mod = APP_DATA[category].modules.find((m) => m.id === moduleId);
   const card = mod.kartu[index % mod.kartu.length];
-  const otherCards = shuffle(mod.kartu.filter((c) => c.latin !== card.latin && (!card.ayah || c.arab !== card.arab)));
+  const otherCards = shuffle(
+    mod.kartu.filter(
+      (c) => c.latin !== card.latin && (!card.ayah || c.arab !== card.arab),
+    ),
+  );
   if (mode === "sound") {
     const answers = [
       ...new Set([card.arab, ...otherCards.map((c) => c.arab)]),

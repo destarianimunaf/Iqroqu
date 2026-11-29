@@ -10,16 +10,32 @@ function renderQuranHome() {
       .join("")}</div>
     ${pager("surahs", modules.length)}<p class="quiet-note">Teks: Al Quran Cloud · Arti: Kemenag RI · Qari: Mahmoud Khalil Al-Husary</p>`);
 }
+function meaningPages(text) {
+  const parts = [""];
+  for (const word of text.split(" ")) {
+    const index = parts.length - 1;
+    if (parts[index] && (parts[index] + " " + word).length > 120)
+      parts.push(word);
+    else parts[index] += (parts[index] ? " " : "") + word;
+  }
+  return parts;
+}
 function renderQuranReader() {
   const mod = APP_DATA.quran.modules.find((m) => m.id === state.jilidId);
   const card = mod.kartu[state.cardIndex];
   const seen = getProgress("quran", mod.id).seen.includes(state.cardIndex);
   const recording = audioRecording(card.arab);
+  // Long translations get their own readable pages on short screens, not
+  // microscopic text or hidden vertical overflow. The Arabic ayah stays whole.
+  const compact = window.innerHeight < 600;
+  const meanings = meaningPages(card.ket);
+  readerMeaningIndex = Math.min(readerMeaningIndex, meanings.length - 1);
+  const meaning = compact && readerTranslation;
   setScreen(`${topbar(mod.judul, true)}
-    <div class="reader-heading"><span class="eyebrow">SATU AYAT, SATU LANGKAH</span><span>Ayat <b>${state.cardIndex + 1}</b> / ${mod.kartu.length}</span><button class="mini-action" id="toggleMemorize">${worldIcon(readerHidden ? "book" : "leaf")}${readerHidden ? "Lihat ayat" : "Coba hafalan"}</button></div>
-    <section class="quran-page ${readerHidden ? "memorizing" : ""}" aria-label="Ayat ${card.ayah}">
+    <div class="reader-heading"><span class="eyebrow">SATU AYAT, SATU LANGKAH</span><span>Ayat <b>${state.cardIndex + 1}</b> / ${mod.kartu.length}</span>${compact ? `<button class="mini-action" id="toggleMeaning" aria-pressed="${readerTranslation}">${worldIcon("book")}${meaning ? "Ayat" : "Arti"}</button>` : ""}<button class="mini-action" id="toggleMemorize">${worldIcon(readerHidden ? "book" : "leaf")}${readerHidden ? "Lihat ayat" : "Coba hafalan"}</button></div>
+    <section class="quran-page ${compact ? "reader-compact" : ""} ${readerHidden ? "memorizing" : ""}" aria-label="Ayat ${card.ayah}">
       <span class="ayah-ornament">${card.ayah}</span>
-      ${readerHidden ? `<div class="memory-prompt">${worldIcon("sound")}<h2>Dengarkan, lalu ulangi</h2><p>Sentuh “Lihat ayat” kapan pun kamu perlu.</p></div>` : `<div class="reader-arab ${arabSizeClass(card.arab)}" lang="ar" dir="rtl">${card.arab}</div><p class="reader-meaning">${card.ket}</p>`}
+      ${meaning ? `<p class="reader-meaning">${meanings[readerMeaningIndex]}</p><div class="meaning-pager"><button class="mini-action" id="meaningPrev" ${readerMeaningIndex === 0 ? "disabled" : ""} aria-label="Arti sebelumnya">${worldIcon("left")}</button><span>Arti ${readerMeaningIndex + 1}/${meanings.length}</span><button class="mini-action" id="meaningNext" ${readerMeaningIndex + 1 === meanings.length ? "disabled" : ""} aria-label="Arti berikutnya">${worldIcon("arrow")}</button></div>` : readerHidden ? `<div class="memory-prompt">${worldIcon("sound")}<h2>Dengarkan, lalu ulangi</h2><p>Sentuh “Lihat ayat” kapan pun kamu perlu.</p></div>` : `<div class="reader-arab ${arabSizeClass(card.arab)}" lang="ar" dir="rtl">${card.arab}</div>${compact ? "" : `<p class="reader-meaning">${card.ket}</p>`}`}
       <button class="reader-listen" id="btnSpeak">${worldIcon("sound")} Dengarkan ayat</button>
       <p class="reader-source">Al-Husary · Rekaman manusia${recording?.prefixedBasmala ? " · Diawali basmalah" : ""}</p>
     </section>
@@ -31,17 +47,36 @@ function renderQuranReader() {
   });
   document.getElementById("toggleMemorize").addEventListener("click", () => {
     readerHidden = !readerHidden;
+    readerTranslation = false;
     render();
   });
+  document.getElementById("toggleMeaning")?.addEventListener("click", () => {
+    readerTranslation = !readerTranslation;
+    render();
+  });
+  for (const [id, step] of [
+    ["meaningPrev", -1],
+    ["meaningNext", 1],
+  ]) {
+    document.getElementById(id)?.addEventListener("click", () => {
+      readerMeaningIndex = Math.max(
+        0,
+        Math.min(meanings.length - 1, readerMeaningIndex + step),
+      );
+      render();
+    });
+  }
   document.getElementById("readerPrev").addEventListener("click", () => {
     if (state.cardIndex > 0) {
       state.cardIndex--;
+      readerMeaningIndex = 0;
       render();
     }
   });
   document.getElementById("readerNext").addEventListener("click", () => {
     if (state.cardIndex + 1 < mod.kartu.length) {
       state.cardIndex++;
+      readerMeaningIndex = 0;
       render();
     }
   });
@@ -49,6 +84,7 @@ function renderQuranReader() {
     markCardSeen("quran", mod.id, state.cardIndex);
     if (state.cardIndex + 1 < mod.kartu.length) {
       state.cardIndex++;
+      readerMeaningIndex = 0;
       render();
     } else {
       goTo("quran");

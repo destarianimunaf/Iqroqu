@@ -362,7 +362,13 @@ test("23 Quran surahs preserve original order, translation and intact human audi
 test("105 practice cards have bundled human syllables without changing the old path", () => {
   const { run } = app();
   assert.equal(run("APP_DATA.latihan.modules.length"), 6);
-  assert.equal(run('APP_DATA.latihan.modules.every(m=>new Set(m.kartu.map(c=>c.latin)).size===m.kartu.length)'),true,'Ha tenggorokan and Ha have distinct written answers');
+  assert.equal(
+    run(
+      "APP_DATA.latihan.modules.every(m=>new Set(m.kartu.map(c=>c.latin)).size===m.kartu.length)",
+    ),
+    true,
+    "Ha tenggorokan and Ha have distinct written answers",
+  );
   assert.equal(
     run("APP_DATA.latihan.modules.reduce((n,m)=>n+m.kartu.length,0)"),
     105,
@@ -516,20 +522,51 @@ test("repeated Quran text keeps both ayah recordings and short-screen meaning st
   assert.equal(run("readerMeaningIndex"), 0);
 });
 
-test('identical Quran ayahs never become conflicting game answers', () => {
-  const {run}=app();
-  run('state.category="quran";state.jilidId="q109";const testMod=APP_DATA.quran.modules.find(m=>m.id==="q109")');
-  assert.equal(run('gameCardIndices(testMod.kartu).length'),5);
-  for (let attempt=0;attempt<20;attempt++) {
-    for (const index of [2,4]) assert.equal(run(`pickDistractors(testMod.kartu,${index},5).some(i=>testMod.kartu[i].arab===testMod.kartu[${index}].arab)`),false);
+test("identical Quran ayahs never become conflicting game answers", () => {
+  const { run } = app();
+  run(
+    'state.category="quran";state.jilidId="q109";const testMod=APP_DATA.quran.modules.find(m=>m.id==="q109")',
+  );
+  assert.equal(run("gameCardIndices(testMod.kartu).length"), 5);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    for (const index of [2, 4])
+      assert.equal(
+        run(
+          `pickDistractors(testMod.kartu,${index},5).some(i=>testMod.kartu[i].arab===testMod.kartu[${index}].arab)`,
+        ),
+        false,
+      );
     run('startTF("q109")');
-    assert.equal(run('state.tf.rounds.every(r=>r.isTrue || testMod.kartu.find(c=>c.latin===r.shownLatin).arab!==testMod.kartu[r.idx].arab)'),true);
+    assert.equal(
+      run(
+        "state.tf.rounds.every(r=>r.isTrue || testMod.kartu.find(c=>c.latin===r.shownLatin).arab!==testMod.kartu[r.idx].arab)",
+      ),
+      true,
+    );
     run('startMatch("q109")');
-    assert.equal(run('new Set(state.match.cards.filter(c=>c.type==="arab").map(c=>testMod.kartu[c.idx].arab)).size'),run('state.match.total'));
+    assert.equal(
+      run(
+        'new Set(state.match.cards.filter(c=>c.type==="arab").map(c=>testMod.kartu[c.idx].arab)).size',
+      ),
+      run("state.match.total"),
+    );
     run('startSheet("q109")');
-    assert.equal(run('state.sheet.questions.every(q=>q.options.filter(i=>testMod.kartu[i].arab===testMod.kartu[q.cardIdx].arab).length===1)'),true);
+    assert.equal(
+      run(
+        "state.sheet.questions.every(q=>q.options.filter(i=>testMod.kartu[i].arab===testMod.kartu[q.cardIdx].arab).length===1)",
+      ),
+      true,
+    );
     run('startOrder("q109")');
-    assert.equal(run('new Set(state.order.correctOrder.map(i=>testMod.kartu[i].arab)).size'),run('state.order.total'));
+    assert.equal(
+      run(
+        "new Set(state.order.correctOrder.map(i=>testMod.kartu[i].arab)).size",
+      ),
+      run("state.order.total"),
+    );
   }
-  assert.equal(run('APP_DATA.quran.modules.find(m=>m.id==="q109").kartu.length'),6);
+  assert.equal(
+    run('APP_DATA.quran.modules.find(m=>m.id==="q109").kartu.length'),
+    6,
+  );
 });

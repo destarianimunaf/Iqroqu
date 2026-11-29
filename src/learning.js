@@ -4,6 +4,8 @@ const CHALLENGE_KEY = "iqroqu-challenges-v1";
 const pages = {};
 let pendingActivity = null;
 let readerHidden = false;
+let readerTranslation = false;
+let readerMeaningIndex = 0;
 function ageGroup() {
   return (
     AGE_GROUPS.find((a) => a.id === localStorage.getItem(PROFILE_KEY)) ||
@@ -52,6 +54,8 @@ function openModule(category, id, target = "lesson") {
   state.jilidId = id;
   state.cardIndex = getResumeCardIndex(category, id);
   readerHidden = false;
+  readerTranslation = false;
+  readerMeaningIndex = 0;
   if (pendingActivity) {
     const activity = pendingActivity;
     pendingActivity = null;
@@ -95,7 +99,10 @@ function rewardChallenge(key, score, total) {
   return improvement * 3;
 }
 function launchActivity(type, moduleId) {
-  if (PLAYLAB_TYPES.includes(type)) { startPlayLab(type); return; }
+  if (PLAYLAB_TYPES.includes(type)) {
+    startPlayLab(type);
+    return;
+  }
   state.jilidId = moduleId;
   const starters = {
     quiz: startQuiz,
