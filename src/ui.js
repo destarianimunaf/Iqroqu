@@ -68,6 +68,9 @@ function gameIcon(name) {
 // Long prayers use their topic label in games, never a clipped transcription.
 // The complete text and pronunciation remain on the lesson/verse reader.
 function learningLabel(card) {
+  // Quran cards already have a concise surah/ayah reference. Their meaning
+  // belongs in the reader, not on a small game tile.
+  if (card.ayah) return card.latin;
   return card.arab.length > 35 || card.latin.length > 30
     ? card.ket.split(/[:.]/)[0]
     : card.latin;

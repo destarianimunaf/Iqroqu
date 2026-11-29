@@ -219,6 +219,20 @@ test("ordering long Arabic cards uses readable labels even when their Latin text
   assert.ok(!run('root.innerHTML').includes(basmala.latin), 'do not replace Arabic with an unbroken transcription');
 });
 
+test("Quran game cards keep short verse references instead of full translations", () => {
+  const { run } = app();
+  const verse = JSON.parse(run('JSON.stringify(APP_DATA.quran.modules.find(m=>m.id==="q103").kartu[2])'));
+  assert.equal(run('learningLabel(APP_DATA.quran.modules.find(m=>m.id==="q103").kartu[2])'), "Al-Asr · Ayat 3");
+  run('state.category="quran";startOrder("q103")');
+  assert.ok(run('root.innerHTML').includes("Al-Asr · Ayat 3"));
+  assert.ok(!run('root.innerHTML').includes(verse.ket));
+  run('startMatch("q103");state.match.flipped=state.match.cards.filter(c=>c.type==="latin");render()');
+  assert.ok(run('root.innerHTML').includes("Al-Asr · Ayat 3"));
+  assert.ok(!run('root.innerHTML').includes(verse.ket));
+  run('openModule("quran","q103");state.cardIndex=2;render()');
+  assert.ok(run('root.innerHTML').includes(verse.ket), "the reader retains the complete translation");
+});
+
 test("six Quran surahs are complete, ordered, translated and backed by intact human audio", () => {
   const { run, storage } = app();
   const modules = JSON.parse(run("JSON.stringify(QURAN_LIBRARY.modules)"));
