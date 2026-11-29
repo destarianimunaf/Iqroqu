@@ -33,9 +33,18 @@ function goTo(view, category) {
   render();
 }
 function openModule(category, id, target = "lesson") {
+  const modules = APP_DATA[category]?.modules;
+  const index = modules?.findIndex((mod) => mod.id === id) ?? -1;
+  if (index < 0) return;
+  // Free games do not unlock the learning trail, even from an old favorite.
+  if (!pendingActivity && target === "lesson" && isModuleLocked(category, modules, index)) {
+    goTo("category-home", category);
+    return;
+  }
   state.category = category;
   state.jilidId = id;
   state.cardIndex = getResumeCardIndex(category, id);
+  readerHidden = false;
   if (pendingActivity) {
     const activity = pendingActivity;
     pendingActivity = null;

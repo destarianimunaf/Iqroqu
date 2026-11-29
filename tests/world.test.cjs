@@ -126,6 +126,19 @@ test("pagination clamps shrinking collections and exposes every module and activ
   assert.equal(run("pageSize()"), 2);
 });
 
+test("a game favorite cannot bypass a trail prerequisite", () => {
+  const { run } = app();
+  run('toggleFavorite("iqro", "i2"); openModule("iqro", "i2")');
+  assert.equal(run('state.view'), 'category-home');
+  assert.equal(run('getProgress("iqro", "i2").seen.length'), 0);
+  run('pendingActivity="balloon"; openModule("iqro", "i2")');
+  assert.equal(run('state.view'), 'challenge', 'free play remains available');
+  run('openModule("iqro", "i2")');
+  assert.equal(run('state.view'), 'category-home', 'playing cannot unlock lessons');
+  run('APP_DATA.iqro.modules[0].kartu.forEach((_,i)=>markCardSeen("iqro","i1",i));openModule("iqro","i2")');
+  assert.equal(run('state.view'), 'lesson');
+});
+
 test("all age exams contain valid, mixed questions and cannot score a double answer", () => {
   const { run } = app();
   for (const [age, count] of [
