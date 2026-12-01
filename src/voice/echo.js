@@ -210,6 +210,7 @@ function renderEchoGame() {
   mountEcho(root.querySelector(".echo-inline"), {
     text: card.arab,
     key: "latihan:" + card.arab,
+    onClose: () => goTo(game.returnTo),
     nextLabel: game.index + 1 < game.cards.length ? "Bunyi berikutnya" : "Lihat stiker",
     onResult(result) {
       const best = game.stickers[game.index];
