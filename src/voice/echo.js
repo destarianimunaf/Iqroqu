@@ -80,7 +80,7 @@ function mountEcho(container, target) {
       if (current !== run) return;
       stream = await openMicrophone();
       if (current !== run) return release();
-      const seconds = Math.min(25, Math.max(3, reference.seconds * 2 + 1.5));
+      const seconds = Math.min(90, Math.max(3, reference.seconds * 2 + 1.5));
       take = recordFromStream(stream, seconds, (level) =>
         container.style.setProperty("--voice-level", level.toFixed(2)),
       );
