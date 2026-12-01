@@ -166,6 +166,14 @@ function openEchoPanel(target) {
   });
   sheet.addEventListener("keydown", (event) => {
     if (event.key === "Escape") closeEchoPanel();
+    if (event.key !== "Tab") return;
+    const controls = [...sheet.querySelectorAll("button:not([disabled])")];
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
   });
   root.appendChild(sheet);
   mountEcho(sheet, { ...target, onClose: closeEchoPanel, onNext: target.onNext || closeEchoPanel });
