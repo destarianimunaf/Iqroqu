@@ -4,7 +4,7 @@
 // Hasilnya mencocokkan kata yang terdengar, bukan menilai tajwid atau makhraj.
 const RECITER_LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const RECITER_MODEL = "Sharjeelbaig/whisper-tiny-ar-quran-onnx";
-const RECITATION_LIMITS = { good: 0.9, close: 0.5, sameWord: 0.7 };
+const RECITATION_LIMITS = { good: 0.9, close: 0.5, sameWord: 0.7, clearWord: 0.85 };
 let reciterReady = null;
 let reciterLoaded = false;
 
@@ -40,7 +40,7 @@ async function transcribeRecitation(samples, rate) {
 
 // Uthmani and ordinary spelling differ mostly in how alef is written (dagger
 // alef, alef wasla, hamza seats), so those become a plain alef and the other
-// marks are dropped. Alef itself is kept: قل and قال are different words.
+// marks are dropped (ءَامَنُوا is آمنوا). Alef itself is kept: قل and قال are different words.
 // A dagger alef is sometimes written as a full alef (ٱلْعَٰلَمِينَ, العالمين) and
 // sometimes not (إِلَٰهِ, إله), so `daggerAlef: false` gives the other spelling.
 function arabicSkeleton(word, { daggerAlef = true } = {}) {
@@ -49,6 +49,7 @@ function arabicSkeleton(word, { daggerAlef = true } = {}) {
     .replace(/\u0670/g, daggerAlef ? "ا" : "")
     .replace(/[ٱأإآ]/g, "ا")
     .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640\uFEFF]/g, "")
+    .replace(/ءا/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
     .replace(/ؤ/g, "و")
@@ -89,32 +90,47 @@ function matchRecitation(expected, heard) {
   const said = recitationWords(heard.replace(/<\|[^|]*\|>/g, " "));
   if (!said.length) return { level: "diam", score: 0, words: shown.map((text) => ({ text, ok: false })) };
   const optional = target.length > BASMALAH.length && BASMALAH.every((word, i) => target[i].includes(word)) ? BASMALAH.length : 0;
+  // A printed word can be heard as two (يَٰٓأَيُّهَا is often written يا أيها), so
+  // each ayah word is matched against one heard word or two heard words joined.
+  const credit = (i, j, span) => {
+    if (j < span) return 0;
+    const similar = similarity(target[i - 1], said.slice(j - span, j).join(""));
+    return similar >= RECITATION_LIMITS.sameWord ? similar : 0;
+  };
   const best = Array.from({ length: target.length + 1 }, () => new Float64Array(said.length + 1));
   for (let i = 1; i <= target.length; i++)
     for (let j = 1; j <= said.length; j++) {
-      const similar = similarity(target[i - 1], said[j - 1]);
-      const hit = similar >= RECITATION_LIMITS.sameWord ? similar : 0;
-      best[i][j] = Math.max(best[i - 1][j], best[i][j - 1], best[i - 1][j - 1] + hit);
+      best[i][j] = Math.max(best[i - 1][j], best[i][j - 1]);
+      for (const span of [1, 2]) {
+        const hit = credit(i, j, span);
+        if (hit) best[i][j] = Math.max(best[i][j], best[i - 1][j - span] + hit);
+      }
     }
   const found = new Array(target.length).fill(0);
+  let heardMatched = 0;
   for (let i = target.length, j = said.length; i > 0 && j > 0; ) {
-    const similar = similarity(target[i - 1], said[j - 1]);
-    if (similar >= RECITATION_LIMITS.sameWord && best[i][j] === best[i - 1][j - 1] + similar) {
-      found[i - 1] = similar;
+    const span = [1, 2].find((n) => {
+      const hit = credit(i, j, n);
+      return hit && best[i][j] === best[i - 1][j - n] + hit;
+    });
+    if (span) {
+      found[i - 1] = credit(i, j, span);
+      heardMatched += span;
       i--;
-      j--;
+      j -= span;
     } else if (best[i][j] === best[i - 1][j]) i--;
     else j--;
   }
   const required = found.slice(optional);
   const score = required.reduce((sum, value) => sum + value, 0) / Math.max(required.length, 1);
-  const matched = found.filter(Boolean).length;
-  const extra = said.length - matched;
+  const extra = said.length - heardMatched;
+  // A word that only roughly matches (e.g. أيها for يَٰٓأَيُّهَا, a skipped يا) is shown as missed.
+  const clear = (value) => value >= RECITATION_LIMITS.clearWord;
   let level = score >= RECITATION_LIMITS.good ? "benar" : score >= RECITATION_LIMITS.close ? "hampir" : "ulang";
-  if (level === "benar" && extra > Math.max(1, required.length / 2)) level = "hampir";
+  if (level === "benar" && (extra > Math.max(1, required.length / 2) || !required.every(clear))) level = "hampir";
   return {
     level,
     score: Math.round(score * 100),
-    words: shown.map((text, i) => ({ text, ok: found[i] > 0 || i < optional })),
+    words: shown.map((text, i) => ({ text, ok: clear(found[i]) || i < optional })),
   };
 }
