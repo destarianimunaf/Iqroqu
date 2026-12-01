@@ -263,9 +263,11 @@ button.echo-mic {
 .echo-finish {
   flex: 1;
   min-height: 0;
-  justify-content: center;
+  justify-content: safe center;
   animation: none;
 }
+/* Very short screens can still overflow; scroll inside the card instead of clipping "Lanjut". */
+.echo-inline { overflow-y: auto; }
 .echo-finish .success-scene {
   position: relative;
   inset: auto;
@@ -279,6 +281,12 @@ button.echo-mic {
 @keyframes echo-star { from { transform: scale(0) rotate(-40deg); } }
 @keyframes echo-sticker { from { transform: scale(0) rotate(30deg); } }
 
+/* Gema Raqi shares the card with the target, so a result trims the header to keep "Lanjut" on screen. */
+.echo-inline:has(.echo-stage[data-step="result"]) .eyebrow,
+.echo-inline:has(.echo-stage[data-step="result"]) .echo-latin,
+.echo-inline .echo-result img { display: none; }
+.echo-inline:has(.echo-stage[data-step="result"]) .echo-target { font-size: 36px; line-height: 1.25; }
+
 @media (max-height: 560px) {
   .echo-card { padding: 14px 14px 10px; gap: 4px; }
   .echo-target { font-size: 44px; line-height: 1.3; }
@@ -291,6 +299,7 @@ button.echo-mic {
   .sticker-slot { width: 42px; height: 42px; }
 }
 @media (max-height: 420px) {
+  .echo-inline:has(.echo-stage[data-step="result"]) .echo-target { display: none; }
   #btnVoice { display: none; }
   .echo-game { gap: 6px; }
   .echo-inline .eyebrow, .echo-inline .echo-latin { display: none; }
