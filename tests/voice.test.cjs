@@ -201,3 +201,18 @@ test("ayah check treats a printed basmalah as optional but not a longer passage"
   assert.equal(matchRecitation(first, "<|ar|><|transcribe|> بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ").level, "benar");
   assert.equal(matchRecitation("ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ").level, "hampir");
 });
+
+test("ayah check keeps alef, so a changed word is not accepted", () => {
+  const { matchRecitation } = reciterContext();
+  const ayah = "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ";
+  const heard = matchRecitation(ayah, "قَالَ أَعُوذُ بِرَبِّ النَّاسِ");
+  assert.equal(heard.level, "hampir");
+  assert.equal(heard.words[0].ok, false);
+  assert.equal(matchRecitation("ذَٰلِكَ ٱلْكِتَٰبُ لَا رَيْبَ ۛ فِيهِ ۛ هُدًى لِّلْمُتَّقِينَ", "ذَلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ هُدًى لِلْمُتَّقِينَ").level, "benar");
+});
+
+test("ayah check accepts a dagger alef written either way", () => {
+  const { matchRecitation } = reciterContext();
+  assert.equal(matchRecitation("إِلَٰهِ ٱلنَّاسِ", "إِلَهِ النَّاسِ").level, "benar");
+  assert.equal(matchRecitation("رَبِّ ٱلْعَٰلَمِينَ", "رَبِّ الْعَالَمِينَ").level, "benar");
+});

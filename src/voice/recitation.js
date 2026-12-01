@@ -28,16 +28,27 @@ function loadReciter() {
 
 async function transcribeRecitation(samples, rate) {
   const recognize = await loadReciter();
-  const result = await recognize(resampleVoice(samples, rate), { language: "ar", task: "transcribe" });
+  const result = await recognize(resampleVoice(samples, rate), {
+    language: "ar",
+    task: "transcribe",
+    // Whisper hears 30 s at a time; long ayahs are read in overlapping windows.
+    chunk_length_s: 30,
+    stride_length_s: 5,
+  });
   return result.text || "";
 }
 
-// Uthmani and ordinary spelling differ mostly in alef and small marks, so
-// words are compared by their consonant skeleton.
-function arabicSkeleton(word) {
+// Uthmani and ordinary spelling differ mostly in how alef is written (dagger
+// alef, alef wasla, hamza seats), so those become a plain alef and the other
+// marks are dropped. Alef itself is kept: قل and قال are different words.
+// A dagger alef is sometimes written as a full alef (ٱلْعَٰلَمِينَ, العالمين) and
+// sometimes not (إِلَٰهِ, إله), so `daggerAlef: false` gives the other spelling.
+function arabicSkeleton(word, { daggerAlef = true } = {}) {
   return word
-    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640\uFEFF]/g, "")
-    .replace(/[اٱأإآ]/g, "")
+    .replace(/ىٰ/g, "ى")
+    .replace(/\u0670/g, daggerAlef ? "ا" : "")
+    .replace(/[ٱأإآ]/g, "ا")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640\uFEFF]/g, "")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
     .replace(/ؤ/g, "و")
@@ -68,21 +79,26 @@ const BASMALAH = recitationWords("بِسْمِ ٱللَّهِ ٱلرَّحْمَ
 // heard words are allowed, but reading a much longer passage is not "benar".
 // Returns { level, score, words: [{ text, ok }] } with level benar/hampir/ulang/diam.
 function matchRecitation(expected, heard) {
-  const shown = expected.replace(/\uFEFF/g, "").split(/\s+/).filter(Boolean);
-  const target = shown.map(arabicSkeleton);
+  // Standalone pause or sajdah marks (e.g. ۛ ۩) have no letters to read.
+  const shown = expected
+    .replace(/\uFEFF/g, "")
+    .split(/\s+/)
+    .filter((word) => arabicSkeleton(word));
+  const target = shown.map((word) => [arabicSkeleton(word), arabicSkeleton(word, { daggerAlef: false })]);
+  const similarity = (spellings, said) => Math.max(...spellings.map((spelling) => wordSimilarity(spelling, said)));
   const said = recitationWords(heard.replace(/<\|[^|]*\|>/g, " "));
   if (!said.length) return { level: "diam", score: 0, words: shown.map((text) => ({ text, ok: false })) };
-  const optional = target.length > BASMALAH.length && BASMALAH.every((word, i) => target[i] === word) ? BASMALAH.length : 0;
+  const optional = target.length > BASMALAH.length && BASMALAH.every((word, i) => target[i].includes(word)) ? BASMALAH.length : 0;
   const best = Array.from({ length: target.length + 1 }, () => new Float64Array(said.length + 1));
   for (let i = 1; i <= target.length; i++)
     for (let j = 1; j <= said.length; j++) {
-      const similar = wordSimilarity(target[i - 1], said[j - 1]);
+      const similar = similarity(target[i - 1], said[j - 1]);
       const hit = similar >= RECITATION_LIMITS.sameWord ? similar : 0;
       best[i][j] = Math.max(best[i - 1][j], best[i][j - 1], best[i - 1][j - 1] + hit);
     }
   const found = new Array(target.length).fill(0);
   for (let i = target.length, j = said.length; i > 0 && j > 0; ) {
-    const similar = wordSimilarity(target[i - 1], said[j - 1]);
+    const similar = similarity(target[i - 1], said[j - 1]);
     if (similar >= RECITATION_LIMITS.sameWord && best[i][j] === best[i - 1][j - 1] + similar) {
       found[i - 1] = similar;
       i--;
