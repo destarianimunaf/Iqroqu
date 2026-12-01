@@ -13,10 +13,11 @@ function voiceSupported() {
     (window.AudioContext || window.webkitAudioContext)
   );
 }
-// Only bundled recordings can be compared; device text-to-speech has no clip.
+// Only a single bundled recording can be compared. Device text-to-speech has
+// no clip, and multi-syllable cards play several clips in a row.
 function voiceTargetClip(text, reference) {
   const clips = audioExamples(text, reference);
-  return clips?.[0] || null;
+  return clips?.length === 1 ? clips[0] : null;
 }
 function getVoiceContext() {
   if (!voiceContext) voiceContext = new (window.AudioContext || window.webkitAudioContext)();
