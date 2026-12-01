@@ -10,7 +10,7 @@ function renderGameHub() {
     order: "tileOrder",
     sheet: "tileSheet",
   };
-  setScreen(`${topbar(mod.judul + " · Main", true)}<div class="section-intro"><span class="eyebrow">SATU TOPIK, BANYAK CARA MAIN</span><h1>Latihan jadi petualangan</h1><p>${mod.judul} · Pilih permainanmu sendiri.</p></div>
+  setScreen(`${topbar(mod.judul + " · Main", true)}<div class="section-intro"><span class="eyebrow">SATU TOPIK, BANYAK CARA MAIN</span><h1>Latihan jadi petualangan</h1><p>${mod.judul} · Pilih permainanmu, lalu coba Ujian usia.</p></div>
     <div class="game-grid">${pageItems("gamehub", ACTIVITY_TYPES)
       .map(
         (a) =>

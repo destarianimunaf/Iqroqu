@@ -327,3 +327,14 @@ Google Fonts opsional; font sistem dipakai saat jaringan tidak tersedia.
 Subset lokal Noto Color Emoji (`IqroQu Symbols`) dipertahankan sebagai fallback
 untuk simbol di luar atlas. Lisensi SIL Open Font License tersedia di
 `assets/Noto-Emoji-LICENSE.txt`.
+
+## Alur belajar dan Tirukan Raqi
+
+Alur utama setiap topik: **Dengar → Tirukan → Main → Ujian usia**. Kartu belajar dan ayat memutar contoh, tombol **Tirukan** merekam anak, lalu kartu terakhir membuka Rumah Main dan Ujian usia.
+
+- `src/voice/analysis.js` membandingkan suara anak dengan rekaman contoh di perangkat (MFCC + DTW + panjang bacaan). Hasilnya `benar`, `hampir` (sedikit lagi benar), `ulang`, atau `diam` (tidak terdengar suara).
+- `src/voice/recorder.js` membuka mikrofon, merekam, dan menyimpan hanya tingkat terbaik per kartu (`iqroqu-voice-v1`) serta izin orang tua (`iqroqu-voice-consent-v1`). Audio anak tidak dikirim dan tidak disimpan.
+- `src/voice/echo.js` berisi panel Tirukan dan permainan **Gema Raqi** (lima bunyi, stiker scrapbook).
+- `src/styles/scrapbook.css` membuat sampul surah terbuka dan lembar ayat berganti; mati otomatis saat "kurangi gerakan" aktif.
+
+Penilaian ini perkiraan latihan, bukan penilaian makhraj atau tajwid. Ambang `VOICE_LIMITS` dikalibrasi dengan `node scripts/calibrate_voice_check.cjs` (butuh ffmpeg) memakai rekaman bawaan yang diubah nada, kecepatan, dan derau; perlu dikalibrasi ulang dengan rekaman anak sungguhan.

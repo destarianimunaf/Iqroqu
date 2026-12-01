@@ -20,7 +20,9 @@ MEASURE = """() => {
   const name = e => e.id || e.className || e.tagName;
   const errors = [];
   // Include the dock: checking only stage children misses an offscreen dock.
-  for (const e of [...document.querySelectorAll('button,select')].filter(visible)) {
+  // An open Tirukan dialog is modal, so only its own controls must be reachable.
+  const scope = document.querySelector('.echo-sheet') || document;
+  for (const e of [...scope.querySelectorAll('button,select')].filter(visible)) {
     const r = e.getBoundingClientRect();
     if (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)
       errors.push({type: 'offscreen', element: name(e)});
@@ -30,14 +32,14 @@ MEASURE = """() => {
         !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)))
       errors.push({type: 'covered hit target', element: name(e)});
   }
-  for (const e of document.querySelectorAll('.stage-island,.exam-island,.lab-board,.lab-choice,.reader-arab,.reader-meaning'))
+  for (const e of document.querySelectorAll('.stage-island,.exam-island,.lab-board,.lab-choice,.reader-arab,.reader-meaning,.echo-card,.echo-game'))
     if (e.scrollHeight > e.clientHeight + 5 || e.scrollWidth > e.clientWidth + 5)
       errors.push({type: 'clipped panel', element: name(e)});
   if (document.documentElement.scrollHeight > innerHeight + 1 ||
       document.documentElement.scrollWidth > innerWidth + 1)
     errors.push({type: 'document overflow'});
   for (const panel of document.querySelectorAll('.lab-board,.quran-page')) {
-    const content = [...panel.children].filter(e => visible(e) && !e.classList.contains('ayah-ornament'));
+    const content = [...panel.children].filter(e => visible(e) && !e.classList.contains('ayah-ornament') && !e.classList.contains('scrap-fx'));
     for (let i=0; i<content.length; i++) {
       const a = content[i].getBoundingClientRect();
       for (const other of content.slice(i+1)) {
@@ -107,6 +109,13 @@ async def main(args):
             'lab-hidden': 'startPlayLab("recall");state.lab.reveal=false;render()',
             'lab-feedback': 'startPlayLab("different");answerLab(state.lab.rounds[0].correct)',
             'lab-result': 'startPlayLab("harakat");state.lab.index=5;render()',
+            'lesson-echo': 'openModule("latihan","huruf-a")',
+            'echo-consent': 'localStorage.removeItem("iqroqu-voice-consent-v1");openModule("latihan","huruf-a");openEchoPanel({text:"بَ",latin:"BA"})',
+            'echo-panel': 'giveVoiceConsent();openModule("latihan","huruf-a");openEchoPanel({text:"بَ",latin:"BA"})',
+            'echo-ayah': 'openModule("quran","q98");state.cardIndex=7;render();openEchoPanel({text:APP_DATA.quran.modules.find(m=>m.id==="q98").kartu[7].arab})',
+            'echo-game': 'state.view="main";startEchoGame()',
+            'echo-game-done': 'startEchoGame();state.echo.stickers=["benar","hampir","ulang","benar","diam"];state.echo.index=5;render()',
+            'quran-open': 'openModule("quran","q1")',
         }
         for width, height in SIZES:
             await page.set_viewport_size({'width': width, 'height': height})

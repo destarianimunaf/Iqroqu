@@ -22,9 +22,19 @@ function meaningPages(text, limit = 120) {
 }
 // Paging, toggles, and rotation redraw the same ayah; its recitation keeps playing.
 let readerRedraw = false;
+let readerTurnNow = "";
 let readerCompact = false;
 let readerMeaningLimit = 120;
 let readerMeaningKey = "";
+// Scrapbook layers drawn over the page: a cover that opens with stickers for
+// a new surah, or a single sheet that turns away between ayahs.
+function scrapbookMotion(turn, mod) {
+  if (turn === "open")
+    return `<div class="scrap-fx scrap-cover" aria-hidden="true"><span class="scrap-tape tape-a"></span><span class="scrap-tape tape-b"></span><span class="scrap-cover-arab" lang="ar" dir="rtl">${mod.arabicName}</span><strong>${mod.judul}</strong><span class="scrap-sticker sticker-star">${worldIcon("star")}</span><span class="scrap-sticker sticker-leaf">${worldIcon("leaf")}</span><span class="scrap-sticker sticker-heart">${worldIcon("heart")}</span></div>`;
+  if (turn === "next" || turn === "prev")
+    return '<div class="scrap-fx scrap-sheet" aria-hidden="true"></div>';
+  return "";
+}
 function redrawReader() {
   readerRedraw = true;
   render({ preserveSpeech: true });
@@ -38,7 +48,11 @@ function renderQuranReader() {
     readerMeaningKey = key;
     readerMeaningLimit = 120;
   }
+  // Page motion plays once per navigation, never for resize or paging redraws.
+  readerTurnNow = autoplay ? readerTurn : "";
+  readerTurn = "";
   const card = drawQuranReader();
+  readerTurnNow = "";
   if (autoplay) playLessonAudio(card.arab);
 }
 function panelOverflows(panel) {
@@ -46,6 +60,7 @@ function panelOverflows(panel) {
   // Layout offsets ignore hover/press transforms, so paging cannot refit pages.
   return [...panel.children].some(
     (child) =>
+      !child.classList.contains("scrap-fx") &&
       child.offsetHeight > 0 &&
       (child.offsetTop < -1 ||
         child.offsetTop + child.offsetHeight > panel.clientHeight + 1),
@@ -56,6 +71,9 @@ function drawQuranReader(fitting = true) {
   const card = mod.kartu[state.cardIndex];
   const seen = getProgress("quran", mod.id).seen.includes(state.cardIndex);
   const recording = audioRecording(card.arab);
+  const reference = `${mod.number}:${state.cardIndex + 1}`;
+  const canEcho = !!voiceTargetClip(card.arab, reference);
+  const turn = readerTurnNow;
   // Long translations get their own readable pages on short screens, not
   // microscopic text or hidden vertical overflow. The Arabic ayah stays whole.
   const compact = window.innerHeight < 600;
@@ -67,10 +85,11 @@ function drawQuranReader(fitting = true) {
   const meaning = compact && readerTranslation;
   setScreen(`${topbar(mod.judul, true)}
     <div class="reader-heading"><span class="eyebrow">SATU AYAT, SATU LANGKAH</span><span>Ayat <b>${state.cardIndex + 1}</b> / ${mod.kartu.length}</span>${compact ? `<button class="mini-action" id="toggleMeaning" aria-pressed="${readerTranslation}">${worldIcon("book")}${meaning ? "Ayat" : "Arti"}</button>` : ""}<button class="mini-action" id="toggleMemorize">${worldIcon(readerHidden ? "book" : "leaf")}${readerHidden ? "Lihat ayat" : "Coba hafalan"}</button></div>
-    <section class="quran-page ${compact ? "reader-compact" : ""} ${readerHidden ? "memorizing" : ""}" aria-label="Ayat ${card.ayah}">
+    <section class="quran-page scrapbook-page ${turn ? "turn-" + turn : ""} ${compact ? "reader-compact" : ""} ${readerHidden ? "memorizing" : ""}" aria-label="Ayat ${card.ayah}">
+      ${scrapbookMotion(turn, mod)}
       <span class="ayah-ornament">${card.ayah}</span>
       ${meaning ? `<p class="reader-meaning">${fitting ? longest : meanings[page]}</p><div class="meaning-pager"><button class="mini-action" id="meaningPrev" ${page === 0 ? "disabled" : ""} aria-label="Arti sebelumnya">${worldIcon("left")}</button><span>Arti ${page + 1}/${meanings.length}</span><button class="mini-action" id="meaningNext" ${page + 1 === meanings.length ? "disabled" : ""} aria-label="Arti berikutnya">${worldIcon("arrow")}</button></div>` : readerHidden ? `<div class="memory-prompt">${worldIcon("sound")}<h2>Dengarkan, lalu ulangi</h2><p>Sentuh “Lihat ayat” kapan pun kamu perlu.</p></div>` : `<div class="reader-arab ${arabSizeClass(card.arab)}" lang="ar" dir="rtl">${card.arab}</div>${compact ? "" : `<p class="reader-meaning">${card.ket}</p>`}`}
-      <button class="reader-listen" id="btnSpeak">${worldIcon("sound")} Dengarkan ayat</button>
+      <div class="reader-voice-row"><button class="reader-listen" id="btnSpeak">${worldIcon("sound")} Dengarkan ayat</button>${canEcho ? `<button class="reader-listen reader-echo" id="btnEcho">${worldIcon("mic")} Tirukan</button>` : ""}</div>
       <p class="reader-source">Al-Husary · Rekaman manusia${recording?.prefixedBasmala ? " · Diawali basmalah" : ""}</p>
     </section>
     <div class="reader-controls"><button class="btn btn-secondary" id="readerPrev" ${state.cardIndex === 0 ? "disabled" : ""}>${worldIcon("left")} <span>Sebelumnya</span></button><button class="btn btn-primary" id="readerKnown">${worldIcon(seen ? "check" : "star")} ${seen ? "Sudah ditandai" : "Aku hafal"}</button><button class="btn btn-secondary" id="readerNext" ${state.cardIndex + 1 === mod.kartu.length ? "disabled" : ""}><span>Berikutnya</span> ${worldIcon("arrow")}</button></div>
@@ -79,6 +98,13 @@ function drawQuranReader(fitting = true) {
     primeSpeech();
     playLessonAudio(card.arab);
   });
+  document.getElementById("btnEcho")?.addEventListener("click", () =>
+    openEchoPanel({
+      text: card.arab,
+      reference,
+      key: `quran:${mod.id}:${state.cardIndex}`,
+    }),
+  );
   document.getElementById("toggleMemorize").addEventListener("click", () => {
     readerHidden = !readerHidden;
     readerTranslation = false;
@@ -104,6 +130,7 @@ function drawQuranReader(fitting = true) {
     if (state.cardIndex > 0) {
       state.cardIndex--;
       readerMeaningIndex = 0;
+      readerTurn = "prev";
       render();
     }
   });
@@ -111,6 +138,7 @@ function drawQuranReader(fitting = true) {
     if (state.cardIndex + 1 < mod.kartu.length) {
       state.cardIndex++;
       readerMeaningIndex = 0;
+      readerTurn = "next";
       render();
     }
   });
@@ -119,6 +147,7 @@ function drawQuranReader(fitting = true) {
     if (state.cardIndex + 1 < mod.kartu.length) {
       state.cardIndex++;
       readerMeaningIndex = 0;
+      readerTurn = "next";
       render();
     } else {
       goTo("quran");
