@@ -1,6 +1,7 @@
 // Small, original SVG drawings. No emoji glyphs, icon service, or font dependency.
 function worldIcon(name) {
   const drawings = {
+    repeat: '<path d="M32 12a14 14 0 1 0 1 16M32 4v9H23"/>',
     book: '<path fill="#e5b658" d="M6 9q8-3 14 1v22q-7-4-14-1z"/><path fill="#f7e9bd" d="M20 10q7-4 14-1v22q-7-3-14 1z"/><path d="M20 11v21M10 15l6 1m9-1 5-1m-20 7 6 1m9-1 5-1"/>',
     trail:
       '<path fill="#e7bd7b" d="M11 35c-10-12 23-9 15-19S15 9 22 3l7 1c-8 6-2 7 3 13s-7 12-14 13-3 3-1 5z"/><circle fill="#6c9979" cx="16" cy="13" r="4"/><circle fill="#cf845c" cx="22" cy="27" r="4"/>',

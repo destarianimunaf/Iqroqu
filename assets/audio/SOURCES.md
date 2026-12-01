@@ -1,5 +1,18 @@
 # Arabic pronunciation examples
 
+## Expanded Quran reader and Iqro practice
+
+`src/data/quran.js` bundles Al-Fatihah and all surahs 93–114: **23 complete
+surahs / 164 ayahs**, with unmodified Uthmani text, `id.indonesian` translation
+and Al-Husary recitation from the editions API above. Rebuild with
+`python3 scripts/import_quran_lessons.py`. Per-ayah provenance and SHA-256 stay
+in that generated file. Existing short-surah module IDs and order are unchanged.
+
+`src/data/practice.js` adds 84 isolated a/i/u syllables and 21 four-letter
+sequences (105 cards). These use the CC0 human marked-letter recordings below;
+sequence audio plays the isolated syllables consecutively, not joined words.
+Neither these exercises nor the original marketing music are Quran recitation.
+
 ## Human Qur'an and dua recordings from APIs
 
 `recordings.js` takes priority over synthetic examples. It contains 27 complete

@@ -11,7 +11,7 @@ from playwright.async_api import async_playwright
 
 
 SIZES = [(1440, 900), (1280, 720), (768, 1024), (390, 844), (360, 640),
-         (320, 568), (667, 375), (844, 390), (480, 320),
+         (320, 568), (667, 375), (844, 390), (480, 320), (568, 320),
          (375, 510), (375, 480), (320, 460), (375, 599), (375, 600)]
 
 MEASURE = """() => {
@@ -30,12 +30,24 @@ MEASURE = """() => {
         !e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)))
       errors.push({type: 'covered hit target', element: name(e)});
   }
-  for (const e of document.querySelectorAll('.stage-island,.exam-island'))
+  for (const e of document.querySelectorAll('.stage-island,.exam-island,.lab-board,.lab-choice,.reader-arab,.reader-meaning'))
     if (e.scrollHeight > e.clientHeight + 5 || e.scrollWidth > e.clientWidth + 5)
       errors.push({type: 'clipped panel', element: name(e)});
   if (document.documentElement.scrollHeight > innerHeight + 1 ||
       document.documentElement.scrollWidth > innerWidth + 1)
     errors.push({type: 'document overflow'});
+  for (const panel of document.querySelectorAll('.lab-board,.quran-page')) {
+    const content = [...panel.children].filter(e => visible(e) && !e.classList.contains('ayah-ornament'));
+    for (let i=0; i<content.length; i++) {
+      const a = content[i].getBoundingClientRect();
+      for (const other of content.slice(i+1)) {
+        const b = other.getBoundingClientRect();
+        if (Math.min(a.right,b.right)-Math.max(a.left,b.left)>2 &&
+            Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2)
+          errors.push({type:'overlapping reading content',elements:[name(content[i]),name(other)]});
+      }
+    }
+  }
   const elements = [...document.querySelectorAll(
     '.map-destination,.world-race-link,.continue-ticket,.raqi-companion>img,' +
     '#welcomeReplay,.world-welcome h1,.bottom-nav,.adventure-header')].filter(visible);
@@ -83,9 +95,23 @@ async def main(args):
             'exams-9-12': 'saveAge("9-12");state.view="exams";render()',
             'settings-sound': 'pages.settings=0;state.view="pengaturan";render()',
             'settings-reset': 'pages.settings=1;state.view="pengaturan";render()',
+            'practice-topics': 'state.category="latihan";state.view="category-home";render()',
+            'practice-sequence': 'openModule("latihan","rangkaian-u")',
+            'quran-library': 'pages.surahs=999;state.view="quran";render()',
+            'quran-long': 'openModule("quran","q98");state.cardIndex=7;render()',
+            'quran-meaning': 'openModule("quran","q98");state.cardIndex=7;readerTranslation=true;render()',
+            'quran-short-meaning': 'openModule("quran","q103");state.cardIndex=2;readerTranslation=true;render()',
+            'lab-vowels': 'state.view="main";startPlayLab("harakat")',
+            'lab-different': 'startPlayLab("different")',
+            'lab-memory': 'startPlayLab("recall")',
+            'lab-hidden': 'startPlayLab("recall");state.lab.reveal=false;render()',
+            'lab-feedback': 'startPlayLab("different");answerLab(state.lab.rounds[0].correct)',
+            'lab-result': 'startPlayLab("harakat");state.lab.index=5;render()',
         }
         for width, height in SIZES:
             await page.set_viewport_size({'width': width, 'height': height})
+            # Let the app's debounced resize redraw finish before measuring.
+            await page.wait_for_timeout(250)
             for view, code in views.items():
                 await page.evaluate(code + ';stopMusic();stopSpeech()')
                 errors = await page.evaluate(MEASURE)
@@ -93,10 +119,14 @@ async def main(args):
                     failures.append({'size': [width, height], 'view': view, 'errors': errors})
                 compact = (width < 950 and height > width) or (width >= 480 and height < 480)
                 if view == 'world' and compact:
-                    tile = page.locator('.map-destination').first
+                    tile = page.locator('.map-destination:visible').first
                     before = await tile.bounding_box()
                     await tile.hover()
                     after = await tile.bounding_box()
+                    if before is None or after is None:
+                        failures.append({'size': [width, height], 'view': view,
+                                         'errors': [{'type': 'destination missing before/after hover'}]})
+                        continue
                     if any(abs(before[axis] - after[axis]) > 1 for axis in ('x', 'y')):
                         failures.append({'size': [width, height], 'view': view,
                                          'errors': [{'type': 'tile moves away on hover'}]})

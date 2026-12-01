@@ -34,6 +34,7 @@ function updateBottomNav() {
     "reader",
     "challenge",
     "race",
+    "playlab",
   ];
   if (document.documentElement)
     document.documentElement.classList.toggle(
@@ -116,6 +117,7 @@ function gameGesturesLocked() {
     "reader",
     "challenge",
     "race",
+    "playlab",
   ].includes(state.view);
 }
 // Keep one-finger scrolling, but avoid accidental game zoom on touch screens,
@@ -227,16 +229,28 @@ function shuffle(arr) {
 // Ambil pilihan pengecoh (distractor) yang "gayanya" mirip dengan jawaban benar —
 // supaya huruf tunggal tidak tercampur dengan kartu latihan gabungan huruf (yang
 // berisi " - "), sehingga pilihan ganda terlihat rapi dan setara.
+function gameCardIndices(cards) {
+  const seen = new Set();
+  return cards.flatMap((card, index) => {
+    // A sound/text game cannot ask which of two identically worded ayahs it is.
+    // Deduplicate only game pools; both ayahs remain in the complete reader.
+    const key = card.arab.normalize("NFC");
+    if (card.ayah && seen.has(key)) return [];
+    if (card.ayah) seen.add(key);
+    return [index];
+  });
+}
 function pickDistractors(kartuArr, correctIdx, count) {
   const target = kartuArr[correctIdx];
   const isDrill = target.latin.includes(" - ");
-  let pool = kartuArr
-    .map((k, i) => i)
-    .filter(
-      (i) => i !== correctIdx && kartuArr[i].latin.includes(" - ") === isDrill,
-    );
-  if (pool.length < count)
-    pool = kartuArr.map((k, i) => i).filter((i) => i !== correctIdx);
+  const available = gameCardIndices(kartuArr).filter(
+    (i) =>
+      i !== correctIdx && (!target.ayah || kartuArr[i].arab !== target.arab),
+  );
+  let pool = available.filter(
+    (i) => kartuArr[i].latin.includes(" - ") === isDrill,
+  );
+  if (pool.length < count) pool = available;
   return shuffle(pool).slice(0, count);
 }
 function arabSizeClass(text) {

@@ -26,12 +26,13 @@ function startOrder(jilidId) {
   const longCards = mod.kartu.some(
     (card) => card.arab.length > 35 || card.latin.length > 30,
   );
-  const n = Math.min(longCards ? 3 : 5, mod.kartu.length);
+  const available = gameCardIndices(mod.kartu);
+  const n = Math.min(longCards ? 3 : 5, available.length);
   const startAt =
-    mod.kartu.length > n
-      ? Math.floor(Math.random() * (mod.kartu.length - n + 1))
+    available.length > n
+      ? Math.floor(Math.random() * (available.length - n + 1))
       : 0;
-  const correctOrder = Array.from({ length: n }, (_, i) => startAt + i);
+  const correctOrder = available.slice(startAt, startAt + n);
   state.view = "order";
   state.jilidId = jilidId;
   state.order = {
@@ -120,8 +121,9 @@ function renderOrder() {
 function startSheet(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
-  const total = Math.min(8, mod.kartu.length);
-  const pool = shuffle(mod.kartu.map((k, i) => i)).slice(0, total);
+  const available = gameCardIndices(mod.kartu);
+  const total = Math.min(8, available.length);
+  const pool = shuffle(available).slice(0, total);
   const questions = pool.map((idx) => {
     const distractors = pickDistractors(mod.kartu, idx, 3);
     const options = shuffle([idx, ...distractors]);
@@ -273,13 +275,14 @@ function renderSheet() {
 function startTF(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
-  const total = Math.min(6, mod.kartu.length);
-  const pool = shuffle(mod.kartu.map((k, i) => i)).slice(0, total);
+  const available = gameCardIndices(mod.kartu);
+  const total = Math.min(6, available.length);
+  const pool = shuffle(available).slice(0, total);
   const rounds = pool.map((idx) => {
-    const isTrue = Math.random() < 0.5 || mod.kartu.length < 2;
+    const isTrue = Math.random() < 0.5 || available.length < 2;
     let shownLatin = mod.kartu[idx].latin;
     if (!isTrue) {
-      const others = mod.kartu.map((k, i) => i).filter((i) => i !== idx);
+      const others = available.filter((i) => i !== idx);
       const swapIdx = pick(others);
       shownLatin = mod.kartu[swapIdx].latin;
     }
@@ -362,8 +365,9 @@ function renderTF() {
 function startQuiz(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
-  const totalSoal = Math.min(5, mod.kartu.length);
-  const pool = shuffle(mod.kartu.map((k, i) => i)).slice(0, totalSoal);
+  const available = gameCardIndices(mod.kartu);
+  const totalSoal = Math.min(5, available.length);
+  const pool = shuffle(available).slice(0, totalSoal);
   state.view = "quiz";
   state.jilidId = jilidId;
   state.quiz = {
@@ -471,8 +475,9 @@ function startMatch(jilidId) {
   const longFaces = mod.kartu.some(
     (card) => card.arab.length > 35 || card.latin.length > 60,
   );
-  const n = Math.min(longFaces ? 3 : 6, mod.kartu.length);
-  const chosen = shuffle(mod.kartu.map((k, i) => i)).slice(0, n);
+  const available = gameCardIndices(mod.kartu);
+  const n = Math.min(longFaces ? 3 : 6, available.length);
+  const chosen = shuffle(available).slice(0, n);
   let cards = [];
   chosen.forEach((idx) => {
     cards.push({ uid: idx + "-a", idx, type: "arab" });
