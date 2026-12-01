@@ -42,8 +42,12 @@ function mountEcho(container, target) {
   let take = null;
   let attemptUrl = null;
   let mine = null;
+  let exampleOn = false;
+  stage.tabIndex = -1;
 
   const draw = (step, data) => {
+    // Redrawing removes the focused button, so keep keyboard focus in the stage.
+    const hadFocus = stage.contains?.(document.activeElement);
     stage.dataset.step = step;
     if (step === "consent")
       stage.innerHTML = `<p class="echo-consent">Raqi akan mendengar suaramu lewat mikrofon. Suaramu dinilai di HP ini saja, tidak dikirim dan tidak disimpan. Minta izin ayah atau bunda dulu, ya.</p><div class="echo-actions"><button class="btn btn-primary" data-echo="allow">${worldIcon("check")} Boleh, ayo!</button><button class="btn btn-secondary" data-echo="close">Nanti saja</button></div>`;
@@ -61,6 +65,7 @@ function mountEcho(container, target) {
       stage.innerHTML = `<div class="echo-result result-${data.level}"><img src="${IMG_MASCOT}" alt="" draggable="false">${voiceStars(feedback.stars)}<strong>${feedback.title}</strong>${data.words ? recitationWordsHtml(data.words) : `<p>${feedback.tip}${lengthTip ? "<br>" + lengthTip : ""}</p>`}</div><div class="echo-actions">${data.level !== "diam" ? `<button class="mini-action" data-echo="mine">${worldIcon("play")} Suaraku</button>` : ""}<button class="mini-action" data-echo="listen">${worldIcon("sound")} Contoh</button><button class="mini-action" data-echo="go">${worldIcon("repeat")} Coba lagi</button>${target.onNext ? `<button class="btn btn-primary" data-echo="next">${target.nextLabel || "Lanjut"} ${worldIcon("arrow")}</button>` : ""}</div><small class="echo-note">Perkiraan latihan, bukan penilaian tajwid. Makhraj tetap dicek guru.</small>`;
     } else if (step === "error")
       stage.innerHTML = `<span class="echo-mic is-error" aria-hidden="true">${worldIcon("mic")}</span><p class="echo-line">${data}</p><div class="echo-actions"><button class="mini-action" data-echo="go">${worldIcon("repeat")} Coba lagi</button></div>`;
+    if (hadFocus) (stage.querySelector("button") || stage).focus({ preventScroll: true });
   };
   const release = () => {
     take?.stop();
@@ -68,8 +73,17 @@ function mountEcho(container, target) {
     closeMicrophone(stream);
     stream = null;
   };
-  const playTarget = () =>
-    new Promise((resolve) => speak(target.text, resolve, undefined, target.reference));
+  const stopMine = () => mine?.pause();
+  const playTarget = () => {
+    stopMine();
+    exampleOn = true;
+    return new Promise((resolve) =>
+      speak(target.text, () => {
+        exampleOn = false;
+        resolve();
+      }, undefined, target.reference),
+    );
+  };
 
   async function go() {
     if (!voiceSupported())
@@ -159,7 +173,8 @@ function mountEcho(container, target) {
     dispose() {
       run++;
       release();
-      mine?.pause();
+      stopMine();
+      if (exampleOn) stopSpeech();
       if (attemptUrl) URL.revokeObjectURL(attemptUrl);
       container.removeEventListener("click", onClick);
     },
@@ -205,7 +220,8 @@ function openEchoPanel(target) {
 
 // ---------------- GAME: Gema Raqi ----------------
 function startEchoGame() {
-  const returnTo = state.view === "gamehub" ? "gamehub" : "main";
+  const returnTo =
+    state.view === "echo" ? state.echo.returnTo : state.view === "gamehub" ? "gamehub" : "main";
   pendingActivity = null;
   const cards = shuffle(PRACTICE_SYLLABLES.filter((card) => voiceTargetClip(card.arab))).slice(0, 5);
   state.echo = { returnTo, cards, index: 0, stickers: [] };
