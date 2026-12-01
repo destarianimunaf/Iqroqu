@@ -219,6 +219,8 @@ test("ayah check flags a word skipped inside a joined printed word", () => {
   assert.equal(skipped.words[1].ok, false);
   assert.equal(matchRecitation(ayah, "قُلْ يَا أَيُّهَا الْكَافِرُونَ").level, "benar");
   assert.equal(matchRecitation("إِلَّا ٱلَّذِينَ ءَامَنُوا۟", "إِلَّا الَّذِينَ آمَنُوا").level, "benar");
+  assert.equal(matchRecitation("إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ", "إِذَا جَاءَا نَصْرُ اللَّهِ وَالْفَتْحُ").level, "hampir");
+  assert.equal(matchRecitation("إِذَا جَآءَ نَصْرُ ٱللَّهِ وَٱلْفَتْحُ", "إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ").level, "benar");
   assert.equal(matchRecitation("أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ", "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ").level, "benar");
 });
 

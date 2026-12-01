@@ -40,7 +40,8 @@ async function transcribeRecitation(samples, rate) {
 
 // Uthmani and ordinary spelling differ mostly in how alef is written (dagger
 // alef, alef wasla, hamza seats), so those become a plain alef and the other
-// marks are dropped (ءَامَنُوا is آمنوا, أَرَءَيْتَ is أرأيت). Alef itself is kept: قل and قال are different words.
+// marks are dropped (ءَامَنُوا is آمنوا, أَرَءَيْتَ is أرأيت). A final ءا stays two
+// letters, so جاءا (they two came) is not read as جاء. Alef itself is kept: قل and قال are different words.
 // A dagger alef is sometimes written as a full alef (ٱلْعَٰلَمِينَ, العالمين) and
 // sometimes not (إِلَٰهِ, إله), so `daggerAlef: false` gives the other spelling.
 function arabicSkeleton(word, { daggerAlef = true } = {}) {
@@ -49,7 +50,7 @@ function arabicSkeleton(word, { daggerAlef = true } = {}) {
     .replace(/\u0670/g, daggerAlef ? "ا" : "")
     .replace(/[ٱأإآ]/g, "ا")
     .replace(/[\u0610-\u061A\u064B-\u065F\u06D6-\u06ED\u0640\uFEFF]/g, "")
-    .replace(/ءا/g, "ا")
+    .replace(/ءا(?!$)/g, "ا")
     .replace(/ء/g, "ا")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
