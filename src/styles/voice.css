@@ -331,3 +331,11 @@ button.echo-mic {
   text-decoration: underline wavy #e3b25a;
   text-underline-offset: 6px;
 }
+
+/* The word report already shows the ayah, so the large copy steps aside and
+   the card scrolls inside itself on short screens instead of clipping. */
+.echo-card:has(.echo-words) .echo-target { display: none; }
+.echo-card:has(.echo-stage[data-step="result"]) { overflow-y: auto; }
+@media (max-height: 560px) {
+  .echo-words { max-height: 18dvh; font-size: 21px; line-height: 1.7; }
+}
