@@ -7,3 +7,7 @@
 /.gitignore
 /README.md
 /wrangler.jsonc
+/package.json
+/capacitor.config.json
+/dist/
+/node_modules/

@@ -2,19 +2,37 @@
 // (Apache-2.0) berjalan di perangkat lewat transformers.js. Suara anak tidak
 // dikirim ke server; hanya model (~40 MB) yang diunduh sekali lalu disimpan browser.
 // Hasilnya mencocokkan kata yang terdengar, bukan menilai tajwid atau makhraj.
-const RECITER_LIBRARY = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
+// iOS/Android builds bundle transformers.js and the ONNX runtime in vendor/
+// (copied by scripts/build_app.mjs), so the app never downloads code at runtime.
+// The website has no vendor/ folder and loads the same pinned version from jsDelivr.
+const RECITER_VENDOR = "vendor/transformers/";
+const RECITER_CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/";
 const RECITER_MODEL = "Sharjeelbaig/whisper-tiny-ar-quran-onnx";
 const RECITATION_LIMITS = { good: 0.9, close: 0.5, sameWord: 0.7, clearWord: 0.85 };
 let reciterReady = null;
 let reciterLoaded = false;
 
+async function importReciterLibrary() {
+  const vendor = (file) => new URL(RECITER_VENDOR + file, document.baseURI).href;
+  try {
+    const library = await import(vendor("transformers.min.js"));
+    library.env.backends.onnx.wasm.wasmPaths = {
+      mjs: vendor("ort-wasm-simd-threaded.mjs"),
+      wasm: vendor("ort-wasm-simd-threaded.wasm"),
+    };
+    return library;
+  } catch {
+    return import(RECITER_CDN + "transformers.min.js");
+  }
+}
+
 function loadReciter() {
-  reciterReady ||= import(RECITER_LIBRARY)
-    .then(({ pipeline }) =>
-      pipeline("automatic-speech-recognition", RECITER_MODEL, {
+  reciterReady ||= importReciterLibrary()
+    .then(({ pipeline }) => {
+      return pipeline("automatic-speech-recognition", RECITER_MODEL, {
         dtype: { encoder_model: "q8", decoder_model_merged: "q8" },
-      }),
-    )
+      });
+    })
     .then((recognize) => {
       reciterLoaded = true;
       return recognize;

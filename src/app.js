@@ -1,4 +1,33 @@
 // Titik masuk aplikasi: pilih layar, pasang tombol kembali, lalu mulai.
+
+// Every screen in one table: how it is drawn, where "Kembali" goes, and
+// whether it is live (audio or a timer is running, so a resize must not redraw).
+// A screen without `back` returns to the dashboard.
+const lessonParent = () => (state.category === "quran" ? "quran" : "category-home");
+const VIEWS = {
+  dashboard: { render: renderDashboard },
+  topics: { render: renderTopics },
+  "category-home": { render: renderCategoryHome, back: () => "topics" },
+  lesson: { render: renderLesson, back: lessonParent, live: true },
+  gamehub: { render: renderGameHub, back: lessonParent },
+  quiz: { render: renderQuiz, back: () => "gamehub", live: true },
+  match: { render: renderMatch, back: () => "gamehub", live: true },
+  order: { render: renderOrder, back: () => "gamehub", live: true },
+  tf: { render: renderTF, back: () => "gamehub", live: true },
+  sheet: { render: renderSheet, back: () => "gamehub", live: true },
+  quran: { render: renderQuranHome },
+  reader: { render: renderQuranReader, back: () => "quran", live: true },
+  exams: { render: renderExams },
+  challenge: { render: renderChallenge, back: () => state.challenge.returnTo, live: true },
+  race: { render: renderRace, back: () => state.race.returnTo, live: true },
+  playlab: { render: renderPlayLab, back: () => state.lab.returnTo, live: true },
+  echo: { render: renderEchoGame, back: () => state.echo.returnTo, live: true },
+  main: { render: renderMainPage },
+  progres: { render: renderProgres },
+  favorit: { render: renderFavorit },
+  pengaturan: { render: renderPengaturan },
+};
+
 function render({ preserveSpeech = false } = {}) {
   stopRaceLoop();
   stopEcho();
@@ -11,27 +40,7 @@ function render({ preserveSpeech = false } = {}) {
   gameStepTimers.clear();
   root.classList.toggle("dashboard-view", state.view === "dashboard");
   root.dataset.view = state.view;
-  if (state.view === "dashboard") renderDashboard();
-  else if (state.view === "category-home") renderCategoryHome();
-  else if (state.view === "lesson") renderLesson();
-  else if (state.view === "gamehub") renderGameHub();
-  else if (state.view === "quiz") renderQuiz();
-  else if (state.view === "match") renderMatch();
-  else if (state.view === "order") renderOrder();
-  else if (state.view === "tf") renderTF();
-  else if (state.view === "sheet") renderSheet();
-  else if (state.view === "progres") renderProgres();
-  else if (state.view === "main") renderMainPage();
-  else if (state.view === "favorit") renderFavorit();
-  else if (state.view === "pengaturan") renderPengaturan();
-  else if (state.view === "topics") renderTopics();
-  else if (state.view === "quran") renderQuranHome();
-  else if (state.view === "reader") renderQuranReader();
-  else if (state.view === "exams") renderExams();
-  else if (state.view === "challenge") renderChallenge();
-  else if (state.view === "race") renderRace();
-  else if (state.view === "playlab") renderPlayLab();
-  else if (state.view === "echo") renderEchoGame();
+  VIEWS[state.view]?.render();
   attachGlobalHandlers();
   updateMusicPlayback();
   updateBottomNav();
@@ -113,17 +122,8 @@ function attachGlobalHandlers() {
   const back = document.getElementById("btnBack");
   if (back) {
     back.addEventListener("click", () => {
-      if (["quiz", "match", "order", "tf", "sheet"].includes(state.view))
-        state.view = "gamehub";
-      else if (state.view === "challenge")
-        state.view = state.challenge.returnTo;
-      else if (state.view === "race") state.view = state.race.returnTo;
-      else if (state.view === "playlab") state.view = state.lab.returnTo;
-      else if (state.view === "echo") state.view = state.echo.returnTo;
-      else if (state.view === "reader") state.view = "quran";
-      else if (state.view === "gamehub" || state.view === "lesson")
-        state.view = state.category === "quran" ? "quran" : "category-home";
-      else if (state.view === "category-home") state.view = "topics";
+      const back = VIEWS[state.view]?.back;
+      if (back) state.view = back();
       else {
         state.view = "dashboard";
         pendingActivity = null;
@@ -143,21 +143,7 @@ window.addEventListener?.("resize", () => {
       (readerTranslation || window.innerHeight < 600 !== readerCompact)
     )
       redrawReader();
-    else if (
-      ![
-        "lesson",
-        "quiz",
-        "match",
-        "order",
-        "tf",
-        "sheet",
-        "reader",
-        "challenge",
-        "race",
-        "playlab",
-        "echo",
-      ].includes(state.view)
-    )
+    else if (!VIEWS[state.view]?.live)
       render();
   }, 150);
 });
@@ -168,3 +154,8 @@ try {
 } catch (_) {
   showWelcome();
 }
+
+// Installed web app: cache files for offline play. Native builds load from the
+// app bundle, and plain http (except localhost) cannot register a worker.
+if (window.isSecureContext && navigator.serviceWorker && !window.Capacitor)
+  navigator.serviceWorker.register("sw.js").catch(() => {});

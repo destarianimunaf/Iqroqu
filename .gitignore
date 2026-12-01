@@ -3,3 +3,5 @@ assets/audio/*.wav
 !assets/audio/unlock.wav
 __pycache__/
 marketing/exports/
+dist/
+node_modules/

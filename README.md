@@ -19,8 +19,12 @@ Buka <http://localhost:4173>. Saat deploy, sertakan `index.html`, `src/`, dan
 
 ```text
 index.html                 Kerangka halaman dan urutan pemuatan skrip
+manifest.webmanifest       Nama, warna, dan ikon saat dipasang sebagai aplikasi web
+sw.js                      Cache offline (jaringan dulu, cache saat offline)
+package.json               Perintah npm: start, test, build, app:sync
+capacitor.config.json      Konfigurasi aplikasi iOS/Android (Capacitor)
 src/
-  app.js                   Titik masuk dan perpindahan layar
+  app.js                   Titik masuk; tabel VIEWS berisi semua layar dan tujuan tombol Kembali
   state.js                 Progres, favorit, XP, streak, dan state permainan
   learning.js              Usia, halaman pilihan, navigasi, dan skor tantangan
   audio.js                 Pemutaran contoh suara, fallback, dan musik latar
@@ -104,6 +108,26 @@ agar tulisan tetap besar, tanpa membuat dokumen bisa digulir ke bawah.
 **Jangan mengganti ID modul atau menyisipkan kartu di tengah modul lama.**
 Progres menyimpan ID modul dan indeks kartu. Tambahkan modul baru untuk materi
 tambahan agar progres pengguna lama tidak bergeser.
+
+## Menambah layar baru
+
+1. Buat fungsi `renderNamaLayar()` di `src/screens/` dan muat berkasnya di `index.html` sebelum `src/app.js`.
+2. Tambahkan satu baris di tabel `VIEWS` (`src/app.js`): `render`, `back` (layar tujuan tombol Kembali), dan `live: true` bila layar memutar audio atau timer sehingga tidak boleh digambar ulang saat layar diputar.
+3. Buka layar dengan `goTo("nama-layar")`.
+
+## Web, iOS, dan Android
+
+Kode yang sama dipakai untuk ketiganya. Tidak ada bundler: `npm ci && npm run build` hanya menyalin berkas aplikasi ke `dist/`, ditambah mesin pengenal ayat (`@huggingface/transformers` 4.3.2, Apache-2.0, dan ONNX Runtime Web, MIT) dari `node_modules` ke `dist/vendor/transformers/`. Versi web memuat versi yang sama dari jsDelivr. Untuk memperbarui, ganti versi di `package.json` dan `RECITER_CDN` di `src/voice/recitation.js` bersamaan.
+
+| Target | Cara |
+| --- | --- |
+| Web | Cloudflare Pages menayangkan root repo. `manifest.webmanifest` + `sw.js` membuat IqroQu bisa dipasang ke layar utama dan tetap jalan offline untuk halaman yang pernah dibuka. |
+| iOS / Android | Pakai [Capacitor](https://capacitorjs.com): `npm i -D @capacitor/cli && npm i @capacitor/core @capacitor/ios @capacitor/android`, lalu `npx cap add ios` / `npx cap add android`, dan `npm run app:sync` setiap kali kode berubah. iOS perlu Mac dengan Xcode. |
+
+Catatan untuk aplikasi toko:
+- Tambahkan `NSMicrophoneUsageDescription` di `ios/App/App/Info.plist` (contoh: "IqroQu merekam suara anak untuk latihan membaca; rekaman tidak dikirim") dan izin `RECORD_AUDIO` di `AndroidManifest.xml`.
+- Semua kode berjalan dari dalam aplikasi; tidak ada skrip yang diunduh saat aplikasi berjalan (aturan App Store 2.5.2). Hanya bobot model pengenal ayat (~40 MB, data) yang diunduh sekali dari Hugging Face.
+- Aplikasi anak: ikuti kategori Kids (Apple) dan Families (Google), tanpa iklan pihak ketiga dan dengan kebijakan privasi.
 
 ## Progres pemain
 

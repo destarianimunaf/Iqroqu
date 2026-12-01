@@ -1,0 +1,19 @@
+{
+  "name": "iqroqu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IqroQu: game belajar Iqro, Quran, doa, dan bahasa Arab untuk anak",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "test": "node --test tests/*.test.cjs",
+    "check:layout": "python3 scripts/check_mobile_layout.py --cdp http://localhost:29229",
+    "build": "node scripts/build_app.mjs",
+    "app:sync": "npm run build && npx cap sync"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}
