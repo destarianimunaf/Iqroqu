@@ -87,7 +87,7 @@ function mountEcho(container, target) {
       draw("record", seconds);
       const recorded = await take.done;
       release();
-      if (current !== run) return;
+      if (current !== run) return URL.revokeObjectURL(recorded.url);
       draw("think");
       await new Promise((resolve) => setTimeout(resolve, 40)); // Paint first.
       const result = compareVoice(reference, voiceFeatures(recorded.samples, recorded.rate));
