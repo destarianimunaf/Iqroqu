@@ -219,6 +219,7 @@ test("ayah check flags a word skipped inside a joined printed word", () => {
   assert.equal(skipped.words[1].ok, false);
   assert.equal(matchRecitation(ayah, "قُلْ يَا أَيُّهَا الْكَافِرُونَ").level, "benar");
   assert.equal(matchRecitation("إِلَّا ٱلَّذِينَ ءَامَنُوا۟", "إِلَّا الَّذِينَ آمَنُوا").level, "benar");
+  assert.equal(matchRecitation("أَرَءَيْتَ ٱلَّذِى يُكَذِّبُ بِٱلدِّينِ", "أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ").level, "benar");
 });
 
 test("ayah check accepts a dagger alef written either way", () => {
