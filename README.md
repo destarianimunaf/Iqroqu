@@ -332,9 +332,10 @@ untuk simbol di luar atlas. Lisensi SIL Open Font License tersedia di
 
 Alur utama setiap topik: **Dengar → Tirukan → Main → Ujian usia**. Kartu belajar dan ayat memutar contoh, tombol **Tirukan** merekam anak, lalu kartu terakhir membuka Rumah Main dan Ujian usia.
 
-- `src/voice/analysis.js` membandingkan suara anak dengan rekaman contoh di perangkat (MFCC + DTW + panjang bacaan). Hasilnya `benar`, `hampir` (sedikit lagi benar), `ulang`, atau `diam` (tidak terdengar suara).
+- `src/voice/recitation.js` menilai **ayat**: model pengenal bacaan Quran `Sharjeelbaig/whisper-tiny-ar-quran-onnx` (Whisper tiny dari Tarteel, Apache-2.0, ±40 MB, diunduh sekali lalu disimpan browser) mengubah suara anak menjadi teks Arab di perangkat, lalu `matchRecitation()` mencocokkan per kata dengan teks ayat tanpa memedulikan harakat. Basmalah di awal surah boleh dibaca atau tidak. Kata yang belum terdengar ditandai jingga.
+- `src/voice/analysis.js` menilai **suku kata Iqro**: membandingkan suara anak dengan rekaman contoh (MFCC + DTW + panjang bacaan), juga dipakai untuk mendeteksi rekaman diam. Hasil keduanya `benar`, `hampir` (sedikit lagi benar), `ulang`, atau `diam` (tidak terdengar suara).
 - `src/voice/recorder.js` membuka mikrofon, merekam, dan menyimpan hanya tingkat terbaik per kartu (`iqroqu-voice-v1`) serta izin orang tua (`iqroqu-voice-consent-v1`). Audio anak tidak dikirim dan tidak disimpan.
 - `src/voice/echo.js` berisi panel Tirukan dan permainan **Gema Raqi** (lima bunyi, stiker scrapbook).
 - `src/styles/scrapbook.css` membuat sampul surah terbuka dan lembar ayat berganti; mati otomatis saat "kurangi gerakan" aktif.
 
-Penilaian ini perkiraan latihan, bukan penilaian makhraj atau tajwid. Ambang `VOICE_LIMITS` dikalibrasi dengan `node scripts/calibrate_voice_check.cjs` (butuh ffmpeg) memakai rekaman bawaan yang diubah nada, kecepatan, dan derau; perlu dikalibrasi ulang dengan rekaman anak sungguhan.
+Penilaian ini perkiraan latihan, bukan penilaian makhraj atau tajwid. Uji ayat: 84 rekaman Alafasy, Abdul Basit, dan Minshawi untuk 28 ayat semuanya `benar`; dicocokkan dengan ayat lain, tidak ada yang `benar`; separuh ayat menjadi `hampir`. Ambang `VOICE_LIMITS` dikalibrasi dengan `node scripts/calibrate_voice_check.cjs` (butuh ffmpeg) memakai rekaman bawaan yang diubah nada, kecepatan, dan derau; perlu dikalibrasi ulang dengan rekaman anak sungguhan.

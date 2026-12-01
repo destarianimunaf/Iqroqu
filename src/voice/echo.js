@@ -19,6 +19,14 @@ function voiceStars(count) {
     .map((i) => `<span class="${i < count ? "on" : ""}">${worldIcon("star")}</span>`)
     .join("")}</span>`;
 }
+// Ayah words the recognizer heard are green; missed words are marked to retry.
+function recitationWordsHtml(words) {
+  const missed = words.filter((word) => !word.ok).length;
+  return `<p class="echo-words" lang="ar" dir="rtl">${words
+    .map((word) => `<span class="${word.ok ? "is-heard" : "is-missed"}">${word.text}</span>`)
+    .join(" ")}</p><p>${missed ? `${missed} kata yang berwarna jingga belum terdengar jelas.` : "Semua kata terdengar jelas."}</p>`;
+}
+
 function stopEcho() {
   activeEcho?.dispose();
   activeEcho = null;
@@ -46,11 +54,11 @@ function mountEcho(container, target) {
     else if (step === "record")
       stage.innerHTML = `<span class="echo-mic is-recording" aria-hidden="true">${worldIcon("mic")}</span><strong class="echo-line">Giliranmu! Baca sekarang</strong><span class="echo-timer" style="--echo-seconds:${data}s"></span><div class="echo-actions"><button class="btn btn-primary" data-echo="stop">${worldIcon("check")} Selesai</button></div>`;
     else if (step === "think")
-      stage.innerHTML = `<span class="echo-mic is-thinking" aria-hidden="true">${worldIcon("search")}</span><strong class="echo-line">Raqi sedang mendengarkan…</strong>`;
+      stage.innerHTML = `<span class="echo-mic is-thinking" aria-hidden="true">${worldIcon("search")}</span><strong class="echo-line">Raqi sedang mendengarkan…</strong>${data ? '<small class="echo-note">Pertama kali, Raqi mengunduh pendengar ayat (~40 MB). Berikutnya langsung.</small>' : ""}`;
     else if (step === "result") {
       const feedback = VOICE_FEEDBACK[data.level];
       const lengthTip = voiceLengthTip(data);
-      stage.innerHTML = `<div class="echo-result result-${data.level}"><img src="${IMG_MASCOT}" alt="" draggable="false">${voiceStars(feedback.stars)}<strong>${feedback.title}</strong><p>${feedback.tip}${lengthTip ? "<br>" + lengthTip : ""}</p></div><div class="echo-actions">${data.level !== "diam" ? `<button class="mini-action" data-echo="mine">${worldIcon("play")} Suaraku</button>` : ""}<button class="mini-action" data-echo="listen">${worldIcon("sound")} Contoh</button><button class="mini-action" data-echo="go">${worldIcon("repeat")} Coba lagi</button>${target.onNext ? `<button class="btn btn-primary" data-echo="next">${target.nextLabel || "Lanjut"} ${worldIcon("arrow")}</button>` : ""}</div><small class="echo-note">Perkiraan latihan, bukan penilaian tajwid. Makhraj tetap dicek guru.</small>`;
+      stage.innerHTML = `<div class="echo-result result-${data.level}"><img src="${IMG_MASCOT}" alt="" draggable="false">${voiceStars(feedback.stars)}<strong>${feedback.title}</strong>${data.words ? recitationWordsHtml(data.words) : `<p>${feedback.tip}${lengthTip ? "<br>" + lengthTip : ""}</p>`}</div><div class="echo-actions">${data.level !== "diam" ? `<button class="mini-action" data-echo="mine">${worldIcon("play")} Suaraku</button>` : ""}<button class="mini-action" data-echo="listen">${worldIcon("sound")} Contoh</button><button class="mini-action" data-echo="go">${worldIcon("repeat")} Coba lagi</button>${target.onNext ? `<button class="btn btn-primary" data-echo="next">${target.nextLabel || "Lanjut"} ${worldIcon("arrow")}</button>` : ""}</div><small class="echo-note">Perkiraan latihan, bukan penilaian tajwid. Makhraj tetap dicek guru.</small>`;
     } else if (step === "error")
       stage.innerHTML = `<span class="echo-mic is-error" aria-hidden="true">${worldIcon("mic")}</span><p class="echo-line">${data}</p><div class="echo-actions"><button class="mini-action" data-echo="go">${worldIcon("repeat")} Coba lagi</button></div>`;
   };
@@ -72,6 +80,10 @@ function mountEcho(container, target) {
     release();
     try {
       const referenceReady = loadVoiceReference(clip);
+      // Ayahs are checked word by word with the Quran recognizer; it starts
+      // downloading while the example plays.
+      const reciter = target.reference ? loadReciter() : null;
+      reciter?.catch(() => {});
       // The example plays before the microphone opens, so phones keep full
       // speaker volume and the example is never recorded as the child's voice.
       draw("listen");
@@ -88,9 +100,18 @@ function mountEcho(container, target) {
       const recorded = await take.done;
       release();
       if (current !== run) return URL.revokeObjectURL(recorded.url);
-      draw("think");
+      draw("think", reciter && !reciterLoaded);
       await new Promise((resolve) => setTimeout(resolve, 40)); // Paint first.
-      const result = compareVoice(reference, voiceFeatures(recorded.samples, recorded.rate));
+      const attempt = voiceFeatures(recorded.samples, recorded.rate);
+      let result = compareVoice(reference, attempt);
+      if (reciter && result.level !== "diam") {
+        const heard = await transcribeRecitation(recorded.samples, recorded.rate).catch((cause) => {
+          URL.revokeObjectURL(recorded.url);
+          throw Object.assign(new Error("Quran recognizer unavailable"), { name: "ReciterError", cause });
+        });
+        if (current !== run) return URL.revokeObjectURL(recorded.url);
+        result = matchRecitation(target.text, heard);
+      }
       if (attemptUrl) URL.revokeObjectURL(attemptUrl);
       attemptUrl = recorded.url;
       saveVoiceResult(target.key, result.level);
@@ -107,6 +128,8 @@ function mountEcho(container, target) {
           ? "Mikrofon belum diizinkan. Izinkan mikrofon untuk IqroQu di pengaturan browser, lalu coba lagi."
           : name === "NotFoundError"
             ? "Mikrofon tidak ditemukan di perangkat ini."
+            : name === "ReciterError"
+              ? "Pendengar ayat Raqi belum terunduh. Sambungkan internet sekali, lalu coba lagi."
             : "Rekamannya belum berhasil. Coba sekali lagi, ya.",
       );
     }

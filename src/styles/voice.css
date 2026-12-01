@@ -316,3 +316,18 @@ button.echo-mic {
 @media (prefers-reduced-motion: reduce) {
   .echo-sheet, .echo-card, .echo-mic, .echo-stars span.on, .sticker-slot[lang="ar"], .echo-result img { animation: none !important; }
 }
+
+/* Ayah result: each word heard by the recognizer, missed ones in orange. */
+.echo-words {
+  max-height: 22dvh;
+  overflow-y: auto;
+  font-family: var(--font-arab, "Amiri", serif);
+  font-size: clamp(22px, 5vw, 30px);
+  line-height: 1.9;
+}
+.echo-words .is-heard { color: #4f8a5b; }
+.echo-words .is-missed {
+  color: #c76f2a;
+  text-decoration: underline wavy #e3b25a;
+  text-underline-offset: 6px;
+}

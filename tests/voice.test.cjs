@@ -173,3 +173,31 @@ test("without a microphone the echo step explains instead of failing", async () 
   assert.equal(stage.dataset.step, "error");
   assert.match(stage.innerHTML, /belum bisa merekam/);
 });
+
+function reciterContext() {
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const context = vm.createContext({ Math, Float32Array, Float64Array, Array, console });
+  for (const file of ["src/voice/analysis.js", "src/voice/recitation.js"])
+    vm.runInContext(fs.readFileSync(path.join(__dirname, "..", file), "utf8"), context);
+  return context;
+}
+
+test("ayah check matches recognized words regardless of spelling marks", () => {
+  const { matchRecitation } = reciterContext();
+  const ayah = "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ";
+  assert.equal(matchRecitation(ayah, "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ").level, "benar");
+  const half = matchRecitation(ayah, "الْحَمْدُ لِلَّهِ");
+  assert.equal(half.level, "hampir");
+  assert.equal(half.words.map((word) => word.ok).join(), "true,true,false,false");
+  assert.equal(matchRecitation(ayah, "قُلْ هُوَ اللَّهُ أَحَدٌ").level, "ulang");
+  assert.equal(matchRecitation(ayah, "").level, "diam");
+});
+
+test("ayah check treats a printed basmalah as optional but not a longer passage", () => {
+  const { matchRecitation } = reciterContext();
+  const first = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ";
+  assert.equal(matchRecitation(first, "قُلْ هُوَ اللَّهُ أَحَدٌ").level, "benar");
+  assert.equal(matchRecitation(first, "<|ar|><|transcribe|> بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ قُلْ هُوَ اللَّهُ أَحَدٌ").level, "benar");
+  assert.equal(matchRecitation("ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ").level, "hampir");
+});
