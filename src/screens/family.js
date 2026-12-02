@@ -105,11 +105,13 @@ function renderChildForm() {
     else switchChild(addChild(form).id);
     goTo(form.returnTo === "family-start" ? "dashboard" : form.returnTo);
   });
-  document.getElementById("childRemove")?.addEventListener("click", () => {
-    if (!confirm(`Hapus profil ${cleanChildName(form.name)} beserta progresnya?`)) return;
-    removeChild(form.id);
-    goTo(loadFamily().profiles.length ? form.returnTo : "family-start");
-  });
+  document.getElementById("childRemove")?.addEventListener("click", () =>
+    withParentGate(() => {
+      if (!confirm(`Hapus profil ${cleanChildName(form.name)} beserta progresnya?`)) return render();
+      removeChild(form.id);
+      goTo(loadFamily().profiles.length ? form.returnTo : "family-start");
+    }),
+  );
 }
 
 function renderParent() {
