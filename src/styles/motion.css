@@ -83,6 +83,12 @@
   border: 3px solid #77b657;
   background: #f6ffdf;
 }
+/* ui.js moves it into the empty band nearest the middle when there is one. */
+.answer-feedback.is-placed {
+  top: var(--feedback-top);
+  bottom: auto;
+  margin-block: 0;
+}
 .answer-feedback img {
   width: 48px;
   height: 54px;

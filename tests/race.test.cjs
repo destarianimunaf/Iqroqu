@@ -16,6 +16,7 @@ function app() {
         dataset: {},
         style: { setProperty() {} },
         classList: { toggle() {}, add() {}, remove() {} },
+        style: { setProperty() {} },
         setAttribute() {},
         removeAttribute() {},
         addEventListener() {},
