@@ -35,7 +35,9 @@ function renderParentGate() {
         return render();
       }
       parentUnlockedAt = Date.now();
+      // Draw the screen the gate guarded first, so an action that is then cancelled leaves it showing.
       state.view = gate.returnTo;
+      render();
       gate.next();
     }),
   );
