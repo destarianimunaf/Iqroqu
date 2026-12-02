@@ -114,6 +114,12 @@ async def main(args):
             'echo-panel': 'giveVoiceConsent();openModule("latihan","huruf-a");openEchoPanel({text:"بَ",latin:"BA"})',
             'echo-ayah': 'openModule("quran","q98");state.cardIndex=7;render();openEchoPanel({text:APP_DATA.quran.modules.find(m=>m.id==="q98").kartu[7].arab})',
             'echo-game': 'state.view="main";startEchoGame()',
+            'family-start': 'state.view="family-start";render()',
+            'profiles': 'if(!loadFamily().profiles.length){addChild({name:"Muhammad Al Fatih",age:"6-8",avatar:1});addChild({name:"Muhammad Umar",age:"3-5",avatar:0})}state.view="profiles";render()',
+            'parent-gate': 'parentUnlockedAt=0;state.view="parent";render()',
+            'child-form': 'parentUnlockedAt=Date.now();state.view="parent";openChildForm(null,"parent")',
+            'parent-area': 'parentUnlockedAt=Date.now();state.view="parent";render()',
+            'world-named': 'state.view="dashboard";render()',
             'echo-game-done': 'startEchoGame();state.echo.stickers=["benar","hampir","ulang","benar","diam"];state.echo.index=5;render()',
             'quran-open': 'openModule("quran","q1")',
         }

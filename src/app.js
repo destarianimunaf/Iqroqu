@@ -25,7 +25,12 @@ const VIEWS = {
   main: { render: renderMainPage },
   progres: { render: renderProgres },
   favorit: { render: renderFavorit },
-  pengaturan: { render: renderPengaturan },
+  pengaturan: { render: renderPengaturan, back: () => "parent" },
+  "family-start": { render: renderFamilyStart },
+  profiles: { render: renderProfiles },
+  gate: { render: renderParentGate, back: () => (state.gate.returnTo === "parent" ? "dashboard" : state.gate.returnTo) },
+  "child-form": { render: renderChildForm, back: () => state.childForm.returnTo },
+  parent: { render: renderParent },
 };
 
 function render({ preserveSpeech = false } = {}) {
@@ -148,6 +153,8 @@ window.addEventListener?.("resize", () => {
   }, 150);
 });
 
+state.view = familyStartView();
+resumeParentSession();
 render();
 try {
   if (!sessionStorage.getItem(WELCOME_SEEN_KEY)) showWelcome();

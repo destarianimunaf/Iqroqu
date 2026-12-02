@@ -211,7 +211,7 @@ function adventureHeader() {
   const xp = getXP();
   const streak = getStreak();
   return `<header class="adventure-header"><button class="game-logo" data-route="dashboard" aria-label="IqroQu, kembali ke dunia bermain"><span class="logo-book">${worldIcon("book")}</span><span>iqro<span>qu</span><small>DUNIA KECIL, ILMU BESAR</small></span></button>
-    <div class="player-stats"><span class="player-level">Level ${Math.floor(xp / 100) + 1}</span><div class="player-stat flame" aria-label="${streak} hari belajar berturut-turut">${worldIcon("sun")} <strong>${streak}</strong><small>hari</small></div><div class="player-stat" aria-label="${xp} XP">${worldIcon("star")} <strong>${xp}</strong><small>XP</small></div><button class="parent-control" data-route="pengaturan" aria-label="Ruang orang tua">${worldIcon("settings")}</button></div>
+    <div class="player-stats"><span class="player-level">Level ${Math.floor(xp / 100) + 1}</span><div class="player-stat flame" aria-label="${streak} hari belajar berturut-turut">${worldIcon("sun")} <strong>${streak}</strong><small>hari</small></div><div class="player-stat" aria-label="${xp} XP">${worldIcon("star")} <strong>${xp}</strong><small>XP</small></div><button class="parent-control" data-route="parent" aria-label="Ruang orang tua">${worldIcon("settings")}</button></div>
   </header>`;
 }
 function screenHeading(label, title) {
