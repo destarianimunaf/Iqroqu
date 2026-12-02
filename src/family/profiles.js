@@ -13,9 +13,9 @@ const PARENT_GATE_MINUTES = 10;
 function loadFamily() {
   try {
     const family = JSON.parse(localStorage.getItem(FAMILY_KEY));
-    if (family && Array.isArray(family.profiles)) return { removed: [], parent: null, ...family };
+    if (family && Array.isArray(family.profiles)) return { removed: [], parent: null, ownerUid: null, ...family };
   } catch (_) { /* Rusak atau tidak tersedia: mulai keluarga baru. */ }
-  return { profiles: [], activeId: null, removed: [], parent: null };
+  return { profiles: [], activeId: null, removed: [], parent: null, ownerUid: null };
 }
 function saveFamily(family) {
   try { localStorage.setItem(FAMILY_KEY, JSON.stringify(family)); } catch (_) {}

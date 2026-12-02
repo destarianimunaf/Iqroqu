@@ -57,6 +57,7 @@ async function signInParent() {
   return false;
 }
 async function signOutParent() {
+  await pushFamily();
   const family = loadFamily();
   family.parent = null;
   saveFamily(family);
@@ -67,19 +68,46 @@ async function signOutParent() {
   setFamilySync("idle");
 }
 
-// After sign-in, this device and the account's copy are merged and saved back.
-async function parentSignedIn(user) {
+// The profiles on this device belong to one parent account (`ownerUid`). When a
+// different parent signs in, the previous family is set aside on the device
+// under its own key, so children never move between accounts.
+function familyForAccount(uid) {
+  const family = snapshotActiveChild(loadFamily());
+  if (!family.ownerUid || family.ownerUid === uid) return family;
+  try {
+    localStorage.setItem(`${FAMILY_KEY}:${family.ownerUid}`, JSON.stringify(family));
+    const saved = JSON.parse(localStorage.getItem(`${FAMILY_KEY}:${uid}`));
+    localStorage.removeItem(`${FAMILY_KEY}:${uid}`);
+    writeChildData(activeChild(saved || { profiles: [] })?.data);
+    if (saved) return saved;
+  } catch (_) {
+    writeChildData({});
+  }
+  return { profiles: [], activeId: null, removed: [], parent: null, ownerUid: uid };
+}
+
+// Merges this device with the account's copy inside one transaction, so a
+// device that was offline never overwrites newer progress from another one.
+async function syncFamily(parent) {
   const { store, db } = await loadFirebase();
-  const ref = store.doc(db, "families", user.uid);
-  const remote = (await store.getDoc(ref)).data();
-  const local = snapshotActiveChild(loadFamily());
-  const family = mergeFamilies(local, remote);
-  family.parent = { uid: user.uid, email: user.email || "", name: user.displayName || "" };
+  const ref = store.doc(db, "families", parent.uid);
+  const local = familyForAccount(parent.uid);
+  let family;
+  await store.runTransaction(db, async (tx) => {
+    family = mergeFamilies(local, (await tx.get(ref)).data());
+    const profiles = family.profiles.map(({ id, name, age, avatar, data, updatedAt }) => ({ id, name, age, avatar, data: data || {}, updatedAt }));
+    tx.set(ref, { profiles, removed: family.removed, updatedAt: Date.now() });
+  });
   const before = activeChild(local);
   const after = activeChild(family);
-  if (after && after.updatedAt > (before?.updatedAt || 0)) writeChildData(after.data);
-  saveFamily(family);
-  await pushFamily();
+  if (before && !after) writeChildData({});
+  else if (after && after.updatedAt > (before?.updatedAt || 0)) writeChildData(after.data);
+  saveFamily({ ...family, parent, ownerUid: parent.uid });
+}
+async function parentSignedIn(user) {
+  setFamilySync("busy", "Menyambungkan akun…");
+  await syncFamily({ uid: user.uid, email: user.email || "", name: user.displayName || "" });
+  setFamilySync("saved", "Tersimpan di akun " + (user.email || ""));
 }
 async function pushFamily() {
   clearTimeout(familySyncTimer);
@@ -88,9 +116,7 @@ async function pushFamily() {
   if (!family.parent || !cloudConfigured()) return;
   setFamilySync("busy", "Menyimpan…");
   try {
-    const { store, db } = await loadFirebase();
-    const profiles = family.profiles.map(({ id, name, age, avatar, data, updatedAt }) => ({ id, name, age, avatar, data: data || {}, updatedAt }));
-    await store.setDoc(store.doc(db, "families", family.parent.uid), { profiles, removed: family.removed, updatedAt: Date.now() });
+    await syncFamily(family.parent);
     setFamilySync("saved", "Tersimpan di akun " + family.parent.email);
   } catch (_) {
     setFamilySync("error", "Belum tersimpan ke akun. Akan dicoba lagi saat online.");
