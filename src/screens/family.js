@@ -11,7 +11,7 @@ function ageLabel(id) {
 function googleButton(id) {
   return cloudConfigured()
     ? `<button class="btn btn-primary google-btn" id="${id}" ${familySync.state === "busy" ? "disabled" : ""}><span class="google-mark" aria-hidden="true">G</span> Masuk dengan Google</button>`
-    : '<p class="quiet-note">Login Google aktif setelah project Firebase IqroQu disambungkan.</p>';
+    : "";
 }
 function syncNote() {
   return familySync.message ? `<p class="family-sync is-${familySync.state}" role="status">${escapeHtml(familySync.message)}</p>` : "";
@@ -44,7 +44,7 @@ function renderParentGate() {
 }
 
 function renderFamilyStart() {
-  setScreen(`<section class="family-start"><img src="${IMG_MASCOT}" alt="Raqi" draggable="false"><div class="family-copy"><span class="eyebrow">UNTUK AYAH & BUNDA</span><h1>Siapkan IqroQu untuk si kecil</h1><p>Masuk dengan Google supaya progres tiap anak tersimpan dan bisa dilihat di Ruang orang tua.</p>
+  setScreen(`<section class="family-start"><img src="${IMG_MASCOT}" alt="Raqi" draggable="false"><div class="family-copy"><span class="eyebrow">UNTUK AYAH & BUNDA</span><h1>Siapkan IqroQu untuk si kecil</h1>
     <div class="family-actions">${googleButton("startGoogle")}<button class="btn btn-secondary" id="startTrial">Coba dulu tanpa akun</button></div>${syncNote()}
     <a class="privacy-link" href="${PRIVACY_URL}" target="_blank" rel="noopener">Kebijakan privasi</a></div></section>`);
   document.getElementById("startGoogle")?.addEventListener("click", () =>
