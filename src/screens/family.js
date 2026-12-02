@@ -132,12 +132,14 @@ function renderParent() {
   const sections = [account, ...rows, `<div class="setting-row"><div><h2>Tambah anak</h2><p>Satu profil untuk tiap anak.</p></div><button class="setting-btn" id="parentAddChild">Tambah</button></div>`];
   setScreen(`${topbar("Ruang orang tua", true)}<div class="section-intro"><span class="eyebrow">RUANG ORANG TUA</span><h1>Perjalanan anak-anak</h1></div>
     <div class="parent-panel">${pageItems("parent", sections, Math.max(2, pageSize())).join("")}</div>${pager("parent", sections.length, Math.max(2, pageSize()))}
-    ${syncNote()}<div class="family-links">${family.profiles.length > 1 ? `<button class="mini-action" data-route="profiles">${worldIcon("repeat")} Ganti pemain</button>` : ""}<button class="mini-action" data-route="pengaturan">${worldIcon("settings")} Suara & reset</button><a class="privacy-link" href="${PRIVACY_URL}" target="_blank" rel="noopener">Kebijakan privasi</a></div>`);
+    ${syncNote()}<div class="family-links">${family.profiles.length > 1 ? `<button class="mini-action" data-route="profiles">${worldIcon("repeat")} Ganti pemain</button>` : ""}<button class="mini-action" id="parentSettings">${worldIcon("settings")} Suara & reset</button><a class="privacy-link" href="${PRIVACY_URL}" target="_blank" rel="noopener">Kebijakan privasi</a></div>`);
   document.getElementById("parentSignOut")?.addEventListener("click", signOutParent);
   document.getElementById("parentSignIn")?.addEventListener("click", signInParent);
-  document.getElementById("parentAddChild")?.addEventListener("click", () => openChildForm(null, "parent"));
+  // The screen can stay open past the gate's 10 minutes, so each control asks again.
+  document.getElementById("parentAddChild")?.addEventListener("click", () => withParentGate(() => openChildForm(null, "parent")));
+  document.getElementById("parentSettings").addEventListener("click", () => withParentGate(() => goTo("pengaturan")));
   root.querySelectorAll("[data-edit-child]").forEach((button) =>
-    button.addEventListener("click", () => openChildForm(button.dataset.editChild, "parent")),
+    button.addEventListener("click", () => withParentGate(() => openChildForm(button.dataset.editChild, "parent"))),
   );
 }
 

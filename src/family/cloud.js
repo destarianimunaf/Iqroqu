@@ -158,7 +158,16 @@ function resumeParentSession() {
   loadFirebase()
     .then(({ auth, session }) => {
       auth.onAuthStateChanged(session, (user) => {
-        if (user) parentSignedIn(user).catch(() => setFamilySync("error", "Belum tersambung ke akun."));
+        if (!user) return;
+        parentSignedIn(user)
+          .then(() => {
+            // Back from the Google redirect on first setup: continue where the popup flow would.
+            if (!redirected || state.view !== "family-start") return;
+            redirected = false;
+            if (loadFamily().profiles.length) goTo("profiles");
+            else openChildForm(null, "family-start");
+          })
+          .catch(() => setFamilySync("error", "Belum tersambung ke akun."));
       });
     })
     .catch(() => {});

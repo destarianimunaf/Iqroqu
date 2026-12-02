@@ -119,7 +119,7 @@ async def main(args):
             'parent-gate': 'parentUnlockedAt=0;state.view="parent";render()',
             'child-form': 'parentUnlockedAt=Date.now();state.view="parent";openChildForm(null,"parent")',
             'parent-area': 'parentUnlockedAt=Date.now();state.view="parent";render()',
-            'world-named': 'state.view="dashboard";render()',
+            'world-named': 'switchChild(loadFamily().profiles[0].id);state.view="dashboard";render()',
             'echo-game-done': 'startEchoGame();state.echo.stickers=["benar","hampir","ulang","benar","diam"];state.echo.index=5;render()',
             'quran-open': 'openModule("quran","q1")',
         }

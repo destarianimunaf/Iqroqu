@@ -77,7 +77,7 @@ function renderPengaturan() {
     cycleArabicVoice();
     render();
   });
-  document.getElementById("setReset")?.addEventListener("click", () => {
+  document.getElementById("setReset")?.addEventListener("click", () => withParentGate(() => {
     if (
       !confirm(
         "Yakin mau reset semua progres belajar, XP, favorit, dan hasil tantangan? Tindakan ini tidak bisa dibatalkan.",
@@ -93,5 +93,5 @@ function renderPengaturan() {
       CHALLENGE_KEY,
     ].forEach((key) => localStorage.removeItem(key));
     render();
-  });
+  }));
 }

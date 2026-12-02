@@ -81,6 +81,24 @@ test('the parent area stays behind the parent gate', () => {
   assert.match(node('app').innerHTML, /Perjalanan anak-anak/);
 });
 
+test('parent controls ask the gate again once it expires', () => {
+  run('parentUnlockedAt = Date.now(); state.view = "parent"; render()');
+  run('parentUnlockedAt = 0');
+  node('parentAddChild').handlers.click();
+  assert.equal(run('state.view'), 'gate');
+  run('parentUnlockedAt = Date.now(); state.view = "parent"; render()');
+  node('parentSettings').handlers.click();
+  assert.equal(run('state.view'), 'pengaturan');
+});
+
+test('with several children, play waits until this launch picks a player', () => {
+  session.delete('iqroqu-child-picked');
+  run('state.view = "lesson"; render()');
+  assert.equal(run('state.view'), 'profiles');
+  run('switchChild(loadFamily().profiles[0].id); state.view = "dashboard"; render()');
+  assert.equal(run('state.view'), 'dashboard');
+});
+
 test('merging devices keeps the newer child copy and honours removals', () => {
   const merged = run(`mergeFamilies(
     { profiles: [{ id: "a", name: "Old", updatedAt: 1 }, { id: "b", name: "Gone", updatedAt: 5 }], removed: [], activeId: "a" },

@@ -43,6 +43,8 @@ function render({ preserveSpeech = false } = {}) {
   // A pending game response must not redraw a screen the player has left.
   gameStepTimers.forEach((timer) => clearTimeout(timer));
   gameStepTimers.clear();
+  // With several children, nothing is played until this launch's player is picked.
+  if (!NO_CHILD_VIEWS.includes(state.view) && familyStartView() === "profiles") state.view = "profiles";
   root.classList.toggle("dashboard-view", state.view === "dashboard");
   root.dataset.view = state.view;
   VIEWS[state.view]?.render();
