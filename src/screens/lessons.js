@@ -9,6 +9,7 @@ function renderLesson() {
   const sudahDilihat = prog.seen.includes(state.cardIndex);
   const arabClass = arabSizeClass(kartu.arab);
   const hasExample = !!audioExamples(kartu.arab);
+  const canEcho = !!voiceTargetClip(kartu.arab);
 
   const dots = mod.kartu.map((_, i) => {
     const cls = i === state.cardIndex ? "active" : prog.seen.includes(i) ? "done" : "";
@@ -27,6 +28,7 @@ function renderLesson() {
       <div class="audio-tools-row">
         <button class="audio-tool-btn" id="btnSlow">${gameIcon("slow")} Pelan-pelan</button>
         <button class="audio-tool-btn" id="btnVoice">${gameIcon("sound")} ${hasExample ? "Tentang suara" : "Ganti suara"}</button>
+        ${canEcho ? `<button class="audio-tool-btn voice-tool" id="btnEcho">${worldIcon("mic")} Tirukan</button>` : ""}
       </div>
       <div class="audio-source" id="lessonAudioSource"></div>
     </div>
@@ -53,6 +55,13 @@ function renderLesson() {
     if (hasExample) showAudioNote(audioSourceDescription(kartu.arab));
     else cycleArabicVoice();
   });
+  document.getElementById("btnEcho")?.addEventListener("click", () =>
+    openEchoPanel({
+      text: kartu.arab,
+      latin: kartu.latin,
+      key: `${state.category}:${mod.id}:${state.cardIndex}`,
+    }),
+  );
   document.getElementById("btnBisa").addEventListener("click", () => {
     if (lessonAdvancing) return;
     lessonAdvancing = true;
@@ -62,7 +71,7 @@ function renderLesson() {
     markCardSeen(state.category, mod.id, state.cardIndex);
     const button = document.getElementById("btnBisa");
     button.textContent = isLast ? "Hebat! Ayo main!" : "Hebat! Lanjut yuk…";
-    ["btnBisa", "btnPrev", "btnNext", "btnGame", "btnSpeak", "btnSlow", "btnVoice"].forEach((id) => {
+    ["btnBisa", "btnPrev", "btnNext", "btnGame", "btnSpeak", "btnSlow", "btnVoice", "btnEcho"].forEach((id) => {
       const control = document.getElementById(id);
       if (control) control.disabled = true;
     });

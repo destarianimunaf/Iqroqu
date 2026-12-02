@@ -6,6 +6,8 @@ let pendingActivity = null;
 let readerHidden = false;
 let readerTranslation = false;
 let readerMeaningIndex = 0;
+// Scrapbook motion for the next reader render: "open", "next", "prev", or "".
+let readerTurn = "";
 function ageGroup() {
   return (
     AGE_GROUPS.find((a) => a.id === localStorage.getItem(PROFILE_KEY)) ||
@@ -56,6 +58,7 @@ function openModule(category, id, target = "lesson") {
   readerHidden = false;
   readerTranslation = false;
   readerMeaningIndex = 0;
+  readerTurn = "open";
   if (pendingActivity) {
     const activity = pendingActivity;
     pendingActivity = null;
@@ -101,6 +104,10 @@ function rewardChallenge(key, score, total) {
 function launchActivity(type, moduleId) {
   if (PLAYLAB_TYPES.includes(type)) {
     startPlayLab(type);
+    return;
+  }
+  if (type === "echo") {
+    startEchoGame();
     return;
   }
   state.jilidId = moduleId;

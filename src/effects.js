@@ -43,4 +43,22 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest?.("button");
   if (!button || button.matches(":disabled, [aria-disabled='true']")) return;
   playButtonSound();
+  if (button.querySelector?.(".icon-arrow")) spreadStars(button);
 }, true);
+
+// "Next" buttons scatter a few small stars. The burst lives on <body>, so it keeps
+// playing when the screen re-renders and removes the tapped button.
+function spreadStars(button) {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const icon = button.querySelector(".icon-arrow").getBoundingClientRect();
+  const burst = document.createElement("div");
+  burst.className = "star-burst";
+  burst.setAttribute("aria-hidden", "true");
+  burst.style.left = `${icon.left + icon.width / 2}px`;
+  burst.style.top = `${icon.top + icon.height / 2}px`;
+  burst.innerHTML = [-70, -40, -15, 10, 35, 60, 85]
+    .map((angle, i) => `<span style="--angle:${angle}deg;--size:${8 + (i % 3) * 3}px">${worldIcon("star")}</span>`)
+    .join("");
+  document.body.append(burst);
+  setTimeout(() => burst.remove(), 650);
+}

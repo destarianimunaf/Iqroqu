@@ -10,7 +10,7 @@ function renderDashboard() {
       ${WORLD_DESTINATIONS.map((d) => `<button class="map-destination destination-${d.id}" data-destination="${d.id}" style="--map-x:${d.x}%;--map-y:${d.y}%;--destination-color:${d.color}" aria-label="${d.title}: ${d.subtitle}"><span class="destination-marker">${worldIcon(d.icon)}</span><span class="destination-label"><small>${d.tag}</small><strong>${d.title}</strong><span>${worldIcon("arrow")}</span></span></button>`).join("")}
     </div>
     <button class="world-race-link" data-activity="race"><span class="world-race-friends" aria-hidden="true">${RACE_FRIENDS.map((_, index) => runnerSprite(index)).join("")}</span><span><small>AYO MAIN BARENG!</small><strong>Lari Bintang ${worldIcon("arrow")}</strong></span></button></div>
-    <button class="continue-ticket" id="continueAdventure"><span class="ticket-icon">${worldIcon("trail")}</span><span><small>LANJUTKAN LANGKAHMU</small><strong>${next.module.judul}</strong><span>${TOPIC_META[next.category].title} · ${getProgress(next.category, next.module.id).seen.length}/${next.module.kartu.length} kartu</span></span><span class="ticket-play">${worldIcon("play")}</span></button>`);
+    <button class="continue-ticket" id="continueAdventure"><span class="ticket-icon">${worldIcon("trail")}</span><span><small>DENGAR → TIRUKAN → MAIN</small><strong>${next.module.judul}</strong><span>${TOPIC_META[next.category].title} · ${getProgress(next.category, next.module.id).seen.length}/${next.module.kartu.length} kartu</span></span><span class="ticket-play">${worldIcon("play")}</span></button>`);
   document
     .getElementById("continueAdventure")
     .addEventListener("click", () => openModule(next.category, next.module.id));

@@ -29,6 +29,7 @@ function worldIcon(name) {
     settings:
       '<path fill="#b6c6ab" d="m16 4 8 0 2 6 6 2 5 6-4 6-1 7-7 1-5 5-6-4-7-1-1-7-4-5 4-6 1-7 7-1z"/><circle fill="#f8eccd" cx="20" cy="20" r="7"/>',
     arrow: '<path d="M6 20h27M24 10l10 10-10 10"/>',
+    mic: '<rect fill="#d9a3b3" x="13" y="3" width="14" height="22" rx="7"/><path d="M8 19a12 12 0 0 0 24 0M20 31v6m-6 0h12"/>',
     left: '<path d="M34 20H7m9-10L6 20l10 10"/>',
     check: '<path d="m7 21 9 10L34 8"/>',
     lock: '<path d="M11 17V12a9 9 0 0 1 18 0v5"/><rect fill="#dbb573" x="7" y="17" width="26" height="20" rx="5"/><path d="M20 24v6"/>',
@@ -37,5 +38,5 @@ function worldIcon(name) {
     pause: '<rect fill="#e9c17c" x="9" y="7" width="8" height="26" rx="3"/><rect fill="#e9c17c" x="23" y="7" width="8" height="26" rx="3"/>',
     up: '<path fill="#e9c17c" d="m20 4 14 15H25v16H15V19H6z"/>',
   };
-  return `<svg class="world-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawings[name] || drawings.star}</svg>`;
+  return `<svg class="world-icon icon-${name}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawings[name] || drawings.star}</svg>`;
 }
