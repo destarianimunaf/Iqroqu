@@ -100,11 +100,14 @@ async function syncFamilyNow(parent) {
   const device = snapshotActiveChild(loadFamily());
   const switching = !!device.ownerUid && device.ownerUid !== parent.uid;
   const local = switching ? savedFamily(parent.uid) : device;
+  if (!switching) saveFamily(device);
   let cloud;
   await store.runTransaction(db, async (tx) => {
     cloud = mergeFamilies(local, (await tx.get(ref)).data());
     tx.set(ref, cloudCopy(cloud));
   });
+  // Another tab changed the signed-in parent meanwhile: leave its family alone.
+  if ((loadFamily().ownerUid || null) !== (device.ownerUid || null)) return;
   if (switching) {
     localStorage.setItem(`${FAMILY_KEY}:${device.ownerUid}`, JSON.stringify(device));
     localStorage.removeItem(`${FAMILY_KEY}:${parent.uid}`);
