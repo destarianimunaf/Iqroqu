@@ -48,7 +48,9 @@ function renderFamilyStart() {
   document.getElementById("startGoogle")?.addEventListener("click", () =>
     withParentGate(async () => {
       render();
-      if (await signInParent()) goTo(loadFamily().profiles.length ? "profiles" : "child-form");
+      if (!(await signInParent())) return;
+      if (loadFamily().profiles.length) goTo("profiles");
+      else openChildForm(null, "family-start");
     }),
   );
   document.getElementById("startTrial").addEventListener("click", () => withParentGate(() => openChildForm(null, "family-start")));
