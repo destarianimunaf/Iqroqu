@@ -71,10 +71,12 @@
 .star-top { left: 38%; top: 0; }
 .success-ripple { width: 70%; height: 12%; bottom: 0; }
 
-/* Shown at the top of the screen so it never covers the next button or answer choices. */
+/* Centred on screen, clear of the next button at the bottom. */
 .answer-feedback {
-  top: calc(env(safe-area-inset-top) + 10px);
-  bottom: auto;
+  top: 0;
+  bottom: 0;
+  height: fit-content;
+  margin-block: auto;
   max-height: none;
   padding: 9px 16px 9px 9px;
   border-radius: 999px;
