@@ -322,7 +322,7 @@
   .topbar .brand-title { font-size: 17px !important; }
   .back-btn { font-size: 15px; }
   .mini-action { font-size: 14px; }
-  .quiet-note, .family-copy .quiet-note { font-size: 14px; line-height: 1.3; }
+  .family-copy .quiet-note, .child-form .quiet-note { font-size: 14px; line-height: 1.3; }
   .age-chip { font-size: 15px; }
   .setting-btn, .privacy-link, .family-sync { font-size: 15px; }
   .parent-panel p, .parent-panel small, .profile-card small, .child-row h2 small { font-size: 15px; }
