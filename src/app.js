@@ -30,7 +30,7 @@ const VIEWS = {
   profiles: { render: renderProfiles },
   gate: { render: renderParentGate, back: () => (state.gate.returnTo === "parent" ? "dashboard" : state.gate.returnTo) },
   "child-form": { render: renderChildForm, back: () => state.childForm.returnTo },
-  parent: { render: renderParent },
+  parent: { render: renderParent, back: () => (activeChild() ? "dashboard" : "profiles") },
 };
 
 function render({ preserveSpeech = false } = {}) {

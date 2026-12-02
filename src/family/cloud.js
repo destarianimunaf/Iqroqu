@@ -71,38 +71,54 @@ async function signOutParent() {
 // The profiles on this device belong to one parent account (`ownerUid`). When a
 // different parent signs in, the previous family is set aside on the device
 // under its own key, so children never move between accounts.
-function familyForAccount(uid) {
-  const family = snapshotActiveChild(loadFamily());
-  if (!family.ownerUid || family.ownerUid === uid) return family;
+const NO_CHILD_VIEWS = ["family-start", "profiles", "gate", "child-form", "parent", "pengaturan"];
+let familySyncQueue = Promise.resolve();
+
+function savedFamily(uid) {
   try {
-    localStorage.setItem(`${FAMILY_KEY}:${family.ownerUid}`, JSON.stringify(family));
     const saved = JSON.parse(localStorage.getItem(`${FAMILY_KEY}:${uid}`));
-    localStorage.removeItem(`${FAMILY_KEY}:${uid}`);
-    writeChildData(activeChild(saved || { profiles: [] })?.data);
-    if (saved) return saved;
-  } catch (_) {
-    writeChildData({});
-  }
+    if (saved && Array.isArray(saved.profiles)) return saved;
+  } catch (_) {}
   return { profiles: [], activeId: null, removed: [], parent: null, ownerUid: uid };
 }
+function cloudCopy(family) {
+  const profiles = family.profiles.map(({ id, name, age, avatar, data, updatedAt }) => ({ id, name, age, avatar, data: data || {}, updatedAt }));
+  return { profiles, removed: family.removed, updatedAt: Date.now() };
+}
 
-// Merges this device with the account's copy inside one transaction, so a
-// device that was offline never overwrites newer progress from another one.
-async function syncFamily(parent) {
+// One sync at a time: sign-in and the session listener can both start one.
+function syncFamily(parent) {
+  const run = () => syncFamilyNow(parent);
+  familySyncQueue = familySyncQueue.then(run, run);
+  return familySyncQueue;
+}
+// Merges with the account's copy inside a transaction, so an offline device
+// never overwrites newer progress. The device changes only after it commits.
+async function syncFamilyNow(parent) {
   const { store, db } = await loadFirebase();
   const ref = store.doc(db, "families", parent.uid);
-  const local = familyForAccount(parent.uid);
-  let family;
+  const device = snapshotActiveChild(loadFamily());
+  const switching = !!device.ownerUid && device.ownerUid !== parent.uid;
+  const local = switching ? savedFamily(parent.uid) : device;
+  let cloud;
   await store.runTransaction(db, async (tx) => {
-    family = mergeFamilies(local, (await tx.get(ref)).data());
-    const profiles = family.profiles.map(({ id, name, age, avatar, data, updatedAt }) => ({ id, name, age, avatar, data: data || {}, updatedAt }));
-    tx.set(ref, { profiles, removed: family.removed, updatedAt: Date.now() });
+    cloud = mergeFamilies(local, (await tx.get(ref)).data());
+    tx.set(ref, cloudCopy(cloud));
   });
-  const before = activeChild(local);
+  if (switching) {
+    localStorage.setItem(`${FAMILY_KEY}:${device.ownerUid}`, JSON.stringify(device));
+    localStorage.removeItem(`${FAMILY_KEY}:${parent.uid}`);
+  }
+  // A child may have been picked while the transaction ran; keep that choice.
+  const current = switching ? local : snapshotActiveChild(loadFamily());
+  const family = { ...mergeFamilies(current, cloud), parent, ownerUid: parent.uid };
+  const before = switching ? null : activeChild(current);
   const after = activeChild(family);
-  if (before && !after) writeChildData({});
-  else if (after && after.updatedAt > (before?.updatedAt || 0)) writeChildData(after.data);
-  saveFamily({ ...family, parent, ownerUid: parent.uid });
+  if (switching) writeChildData(after?.data);
+  else if (before && !after) writeChildData({});
+  else if (before && after.updatedAt > (before.updatedAt || 0)) writeChildData(after.data);
+  saveFamily(family);
+  if (!after && family.profiles.length && !NO_CHILD_VIEWS.includes(state.view)) goTo("profiles");
 }
 async function parentSignedIn(user) {
   setFamilySync("busy", "Menyambungkan akun…");
