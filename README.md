@@ -122,10 +122,10 @@ Kode yang sama dipakai untuk ketiganya. Tidak ada bundler: `npm ci && npm run bu
 | Target | Cara |
 | --- | --- |
 | Web | Cloudflare Pages menayangkan root repo. `manifest.webmanifest` + `sw.js` membuat IqroQu bisa dipasang ke layar utama dan tetap jalan offline untuk halaman yang pernah dibuka. |
-| iOS / Android | Pakai [Capacitor](https://capacitorjs.com): `npm i -D @capacitor/cli && npm i @capacitor/core @capacitor/ios @capacitor/android`, lalu `npx cap add ios` / `npx cap add android`, dan `npm run app:sync` setiap kali kode berubah. iOS perlu Mac dengan Xcode. |
+| iOS / Android | Pakai [Capacitor](https://capacitorjs.com) 8 (butuh Node 22+; Capacitor 9 butuh Node 24): `npm i -D @capacitor/cli@8 && npm i @capacitor/core@8 @capacitor/ios@8 @capacitor/android@8`, lalu `npx cap add ios` / `npx cap add android`, dan `npm run app:sync` setiap kali kode berubah. iOS perlu Mac dengan Xcode. |
 
 Catatan untuk aplikasi toko:
-- Tambahkan `NSMicrophoneUsageDescription` di `ios/App/App/Info.plist` (contoh: "IqroQu merekam suara anak untuk latihan membaca; rekaman tidak dikirim") dan izin `RECORD_AUDIO` di `AndroidManifest.xml`.
+- Tambahkan `NSMicrophoneUsageDescription` di `ios/App/App/Info.plist` (contoh: "IqroQu merekam suara anak untuk latihan membaca; rekaman tidak dikirim") dan izin `RECORD_AUDIO` serta `MODIFY_AUDIO_SETTINGS` di `AndroidManifest.xml` (tanpa keduanya Capacitor menolak akses mikrofon).
 - Semua kode berjalan dari dalam aplikasi; tidak ada skrip yang diunduh saat aplikasi berjalan (aturan App Store 2.5.2). Hanya bobot model pengenal ayat (~40 MB, data) yang diunduh sekali dari Hugging Face.
 - Aplikasi anak: ikuti kategori Kids (Apple) dan Families (Google), tanpa iklan pihak ketiga dan dengan kebijakan privasi.
 
