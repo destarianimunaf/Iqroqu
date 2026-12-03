@@ -311,7 +311,8 @@ export function TrueFalse() {
   const mod = currentModule();
   const t = state.tf;
   const [chosen, setChosen] = useState(null);
-  const outOfHearts = t.hearts <= 0;
+  // The last wrong answer stays on screen until the next step shows the results.
+  const outOfHearts = t.hearts <= 0 && !t.answered;
   if (t.index >= t.total || outOfHearts)
     return (
       <Celebration
@@ -381,7 +382,7 @@ export function Quiz() {
   const cat = APP_DATA[state.category];
   const mod = currentModule();
   const q = state.quiz;
-  const outOfHearts = q.hearts <= 0;
+  const outOfHearts = q.hearts <= 0 && !q.answered;
   const finished = q.index >= q.total || outOfHearts;
   const cardIdx = q.pool[q.index];
   const [options] = useState(() =>
