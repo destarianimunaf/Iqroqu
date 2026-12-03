@@ -15,6 +15,7 @@ function app() {
         handlers: {},
         style: { setProperty() {} },
         classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
+        style: { setProperty() {} },
         setAttribute() {},
         removeAttribute() {},
         addEventListener(name, fn) {

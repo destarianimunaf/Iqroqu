@@ -26,6 +26,9 @@ capacitor.config.json      Konfigurasi aplikasi iOS/Android (Capacitor)
 src/
   app.js                   Titik masuk; tabel VIEWS berisi semua layar dan tujuan tombol Kembali
   state.js                 Progres, favorit, XP, streak, dan state permainan
+  config/firebase-config.js  Satu-satunya tempat config Firebase (null = tanpa login)
+  family/profiles.js       Profil anak, ganti pemain, gerbang orang tua
+  family/cloud.js          Login Google orang tua dan sinkron Firestore
   learning.js              Usia, halaman pilihan, navigasi, dan skor tantangan
   audio.js                 Pemutaran contoh suara, fallback, dan musik latar
   effects.js               Bunyi tombol ringan dan pengaturan mute terpisah
@@ -206,6 +209,37 @@ Sumber video sosial portrait **9:16** (bukan 16:9 landscape) tersedia di
 [`marketing/`](marketing/README.md): ekspor 24 detik, 1080×1920, musik original
 yang disintesis lokal, Raqi asli, dan ilustrasi anak. Renderer terpisah dari
 aplikasi; aplikasi tidak mengunduh video atau memuat dependensi render.
+
+## Akun keluarga
+
+Anak tidak punya akun. Orang tua masuk dengan Google, lalu membuat profil anak
+yang hanya berisi nama panggilan, kelompok usia, dan avatar. Alurnya:
+
+1. Pertama kali dibuka: layar `family-start` (masuk Google atau coba tanpa akun).
+2. Lebih dari satu anak: tiap kali aplikasi dibuka, layar `profiles` menanyakan siapa yang main.
+3. Dunia menyapa anak aktif: "Selamat datang, <nama>!".
+4. Ruang orang tua (`parent`), tambah anak, dan login Google selalu lewat
+   gerbang orang tua (soal perkalian), berlaku 10 menit.
+
+Progres anak aktif tetap di kunci localStorage lama (lihat `CHILD_KEYS` di
+`src/family/profiles.js`). Saat ganti anak, kunci itu disalin ke profilnya dan
+diganti dengan milik anak berikutnya. Anak pertama mewarisi progres yang sudah
+ada di perangkat.
+
+### Menyambungkan Firebase
+
+1. Isi `FIREBASE_CONFIG` di `src/config/firebase-config.js` dengan config web app dari
+   Firebase console. Nilainya bukan rahasia.
+2. Aktifkan Google di Authentication → Sign-in method, lalu tambahkan
+   `iqroqu.pages.dev` di Authentication → Settings → Authorized domains.
+3. Pasang aturan `firestore.rules` (Firestore → Rules). Tiap akun hanya bisa
+   membaca dan menulis dokumen `families/{uid}` miliknya.
+
+Selama config masih `null`, tombol Google tidak muncul dan profil hanya ada di
+perangkat. Untuk aplikasi iOS/Android, login Google perlu plugin native
+Capacitor dan iOS juga perlu Sign in with Apple; itu belum dikerjakan.
+
+Kebijakan privasi ada di `privacy.html` dan masih berstatus draf.
 
 ## Penyimpanan progres
 

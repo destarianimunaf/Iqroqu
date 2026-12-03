@@ -9,10 +9,14 @@ function scriptPaths() {
   return [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].map(match => match[1]);
 }
 
-function loadApp(context, { bundledAudio = true } = {}) {
+// `firebase: false` runs the app as if src/config/firebase-config.js were null.
+function loadApp(context, { bundledAudio = true, firebase = true } = {}) {
   for (const file of scriptPaths()) {
     if (!bundledAudio && file === 'assets/audio/manifest.js') continue;
-    vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
+    const source = !firebase && file === 'src/config/firebase-config.js'
+      ? 'const FIREBASE_CONFIG = null;'
+      : fs.readFileSync(path.join(root, file), 'utf8');
+    vm.runInContext(source, context, { filename: file });
   }
 }
 

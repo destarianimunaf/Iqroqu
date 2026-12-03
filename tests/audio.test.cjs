@@ -11,6 +11,7 @@ function harness() {
     if (!nodes.has(id)) nodes.set(id, {
       innerHTML: '', dataset: {}, handlers: {},
       classList: { toggle() {}, add() {}, remove() {} },
+      style: { setProperty() {} },
       setAttribute() {}, removeAttribute() {},
       focus() {},
       addEventListener(event, callback) { this.handlers[event] = callback; },

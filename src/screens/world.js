@@ -1,9 +1,16 @@
 // Dunia bermain, jalan belajar, topik terbuka, dan rumah permainan.
+function worldGreeting() {
+  const child = activeChild();
+  return child
+    ? `<h1><span class="greeting-lead">Selamat datang,</span><br><span class="child-name" style="--chars: ${child.name.length + 1}">${escapeHtml(child.name)}!</span></h1><p>Hari ini mau ke mana?<br>Yuk, temukan caramu bersama Raqi!</p>`
+    : "<h1>Hari ini,<br>mau ke mana?</h1><p>Ada banyak cara untuk jadi hebat.<br>Yuk, temukan caramu bersama Raqi!</p>";
+}
+
 function renderDashboard() {
   const next = recommendedAdventure();
   pendingActivity = null;
   setScreen(`${adventureHeader()}
-    <div class="world-hello"><section class="world-welcome"><span class="eyebrow">DUNIA KECIL, PETUALANGAN BESAR</span><h1>Hari ini,<br>mau ke mana?</h1><p>Ada banyak cara untuk jadi hebat.<br>Yuk, temukan caramu bersama Raqi!</p><div class="world-welcome-actions"><button class="age-chip" data-route="exams">${worldIcon("leaf")} Teman usia ${ageGroup().label}</button><button class="intro-replay" id="welcomeReplay" aria-label="Putar ulang motion pembuka">${worldIcon("play")} Intro</button></div></section>
+    <div class="world-hello"><section class="world-welcome"><span class="eyebrow">DUNIA KECIL, PETUALANGAN BESAR</span>${worldGreeting()}<div class="world-welcome-actions"><button class="age-chip" data-route="exams">${worldIcon("leaf")} Teman usia ${ageGroup().label}</button>${loadFamily().profiles.length ? `<button class="age-chip" data-route="profiles">${worldIcon("repeat")} Ganti pemain</button>` : ""}<button class="intro-replay" id="welcomeReplay" aria-label="Putar ulang motion pembuka">${worldIcon("play")} Intro</button></div></section>
     <aside class="raqi-companion"><img src="${IMG_MASCOT}" alt="Raqi melambaikan tangan"><div><span>HAI, SAHABAT!</span><p>Satu langkah kecil.<br>Petualangan yang besar.</p></div></aside></div>
     <div class="world-playgrounds"><div class="world-map" aria-label="Peta dunia belajar IqroQu">
       <div class="map-ambient ambient-one" aria-hidden="true"></div><div class="map-ambient ambient-two" aria-hidden="true"></div>
