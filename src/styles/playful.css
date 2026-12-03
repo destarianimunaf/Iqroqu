@@ -67,7 +67,7 @@ html.game-session, html.game-session body { touch-action: pan-x pan-y; }
   width: 1.35em;
   height: 1.35em;
   vertical-align: -.3em;
-  background: url("../../assets/images/game-icons.webp") var(--icon-x) var(--icon-y) / 500% 500% no-repeat;
+  background: url("/assets/images/game-icons.webp") var(--icon-x) var(--icon-y) / 500% 500% no-repeat;
 }
 .icon-arrowLeft { transform: scaleX(-1); }
 .icon-heartEmpty, .icon-starEmpty { filter: grayscale(1); opacity: .4; }

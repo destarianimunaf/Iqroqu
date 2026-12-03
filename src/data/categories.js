@@ -1,5 +1,7 @@
+import { IMG_CARD_ARAB, IMG_CARD_DOA, IMG_CARD_IQRO, IMG_CARD_NABI, IMG_CARD_SHOLAT, IMG_CARD_TAJWID } from "./images.js";
+
 // Label, warna, dan pilihan permainan setiap dunia belajar.
-const CATEGORY_META = {
+export const CATEGORY_META = {
   iqro: {
     label: "Iqro &amp; Qur'an", icon: "📖", desc: "Baca huruf hijaiyah sampai Al-Qur'an", badgeImg: IMG_CARD_IQRO,
     heroTitle: "Belajar Iqro jadi seru!",
@@ -68,7 +70,7 @@ const CATEGORY_META = {
   }
 };
 
-const MASKOT_KATA = {
+export const MASKOT_KATA = {
   benar: ["Betul sekali! Kamu hebat! 🌟", "Mantap! Lanjut yuk! 🎉", "Iya, tepat sekali! 👍"],
   salah: ["Belum tepat, coba dengarkan lagi ya! 🔁", "Ayo dicoba sekali lagi, pasti bisa! 💪"],
   selesaiJilid: ["Horeee! Kamu keren! 🏆"]

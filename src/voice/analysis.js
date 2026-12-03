@@ -1,17 +1,17 @@
 // Perbandingan suara anak dengan rekaman contoh. Semua dihitung di perangkat.
 // Bentuk bunyi (MFCC) dibandingkan dengan DTW, panjang bacaan dari bagian bersuara.
 // Ini perkiraan untuk menyemangati anak, bukan penilaian makhraj atau tajwid.
-const VOICE_RATE = 16000;
-const VOICE_FRAME = 400; // 25 ms
-const VOICE_HOP = 160; // 10 ms
-const VOICE_FFT = 512;
-const VOICE_MELS = 26;
-const VOICE_CEPSTRA = 12;
-const VOICE_RANGE = 1e-2; // 20 dB below the loudest band
+export const VOICE_RATE = 16000;
+export const VOICE_FRAME = 400; // 25 ms
+export const VOICE_HOP = 160; // 10 ms
+export const VOICE_FFT = 512;
+export const VOICE_MELS = 26;
+export const VOICE_CEPSTRA = 12;
+export const VOICE_RANGE = 1e-2; // 20 dB below the loudest band
 // Calibrated with scripts/calibrate_voice_check.cjs against the bundled recordings.
-const VOICE_LIMITS = { good: 5.5, close: 8, shortest: 0.5, longest: 2.2, minVoiced: 0.12 };
+export const VOICE_LIMITS = { good: 5.5, close: 8, shortest: 0.5, longest: 2.2, minVoiced: 0.12 };
 
-function resampleVoice(samples, rate) {
+export function resampleVoice(samples, rate) {
   if (rate === VOICE_RATE) return Float32Array.from(samples);
   const ratio = rate / VOICE_RATE;
   const out = new Float32Array(Math.floor(samples.length / ratio));
@@ -26,7 +26,7 @@ function resampleVoice(samples, rate) {
   return out;
 }
 
-function fftPower(frame) {
+export function fftPower(frame) {
   const re = new Float64Array(VOICE_FFT);
   const im = new Float64Array(VOICE_FFT);
   re.set(frame);
@@ -57,7 +57,7 @@ function fftPower(frame) {
   return power;
 }
 
-const melBank = (() => {
+export const melBank = (() => {
   const mel = (hz) => 2595 * Math.log10(1 + hz / 700);
   const hz = (m) => 700 * (10 ** (m / 2595) - 1);
   const low = mel(80);
@@ -72,10 +72,10 @@ const melBank = (() => {
     return weights;
   });
 })();
-const hannWindow = Float64Array.from({ length: VOICE_FRAME }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (VOICE_FRAME - 1)));
+export const hannWindow = Float64Array.from({ length: VOICE_FRAME }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (VOICE_FRAME - 1)));
 
 // Returns per-frame cepstra of the voiced part only, plus its duration in seconds.
-function voiceFeatures(samples, rate) {
+export function voiceFeatures(samples, rate) {
   const audio = resampleVoice(samples, rate);
   const mels = [];
   const energy = [];
@@ -128,7 +128,7 @@ function voiceFeatures(samples, rate) {
 }
 
 // Average frame distance along the cheapest time alignment of the two voices.
-function dtwDistance(a, b) {
+export function dtwDistance(a, b) {
   const n = a.length;
   const m = b.length;
   const band = Math.max(Math.abs(n - m), Math.ceil(Math.max(n, m) * 0.4));
@@ -159,7 +159,7 @@ function dtwDistance(a, b) {
 }
 
 // level: "benar", "hampir", "ulang", or "diam" when no voice was heard.
-function compareVoice(reference, attempt) {
+export function compareVoice(reference, attempt) {
   if (attempt.seconds < VOICE_LIMITS.minVoiced || !attempt.frames.length)
     return { level: "diam", score: 0, length: 0 };
   const distance = dtwDistance(reference.frames, attempt.frames);

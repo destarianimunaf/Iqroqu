@@ -1,16 +1,16 @@
 // Atlas ilustrasi orisinal: lima kolom, lima baris. Satu WebP untuk semua ikon.
-const GAME_ICONS = [
+export const GAME_ICONS = [
   "map", "game", "trophy", "star", "settings",
   "flame", "arrow", "play", "book", "slow",
   "repeat", "sound", "puzzle", "check", "list",
   "sheet", "lock", "heart", "close", "sun",
   "trash", "home", "rocket", "gift", "moon"
 ];
-const GAME_ICON_ALIASES = { arrowLeft: "arrow", muted: "sound", heartEmpty: "heart", starEmpty: "star" };
+export const GAME_ICON_ALIASES = { arrowLeft: "arrow", muted: "sound", heartEmpty: "heart", starEmpty: "star" };
 
 // Materi lama tetap dapat memakai penanda singkat; tampilannya selalu ilustrasi,
 // bukan emoji sistem operasi. Teks Arab dan atribut aksesibilitas tidak diubah.
-const GAME_ICON_GLYPHS = {
+export const GAME_ICON_GLYPHS = {
   "📖": "book", "📚": "book", "📜": "sheet", "🕌": "book", "👳": "book",
   "⭐": "star", "🌟": "star", "✨": "star", "☆": "starEmpty", "★": "star", "✦": "star",
   "🏆": "trophy", "🎮": "game", "🔥": "flame", "🚀": "rocket",
@@ -23,4 +23,4 @@ const GAME_ICON_GLYPHS = {
   "📝": "sheet", "✏️": "sheet", "❓": "gift", "ℹ️": "book", "⚡": "rocket",
   "🎉": "gift", "🎁": "gift", "🤗": "heart", "🤲": "heart", "👋": "heart"
 };
-const GAME_ICON_PATTERN = new RegExp(Object.keys(GAME_ICON_GLYPHS).join("|"), "gu");
+export const GAME_ICON_PATTERN = new RegExp(Object.keys(GAME_ICON_GLYPHS).join("|"), "gu");

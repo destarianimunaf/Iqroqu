@@ -1,6 +1,8 @@
+import { CATEGORY_META } from "./categories.js";
+
 // Isi pelajaran dan urutan kartu. Pertahankan ID modul dan urutan kartu lama
 // karena progres pemain menyimpan ID modul beserta indeks kartu.
-const IQRO_MODULES = [
+export const IQRO_MODULES = [
   {
     id: "i1", warna: "#FF6F59", judul: "Jilid 1", deskripsi: "Kenalan sama huruf hijaiyah",
     tujuan: "Mengenal 28 huruf hijaiyah tunggal berharakat fathah (bunyi 'a').",
@@ -203,7 +205,7 @@ const IQRO_MODULES = [
 // ============================================================
 // DATA KONTEN — BELAJAR SHOLAT
 // ============================================================
-const SHOLAT_MODULES = [
+export const SHOLAT_MODULES = [
   {
     id: "s1", warna: "#7C83FD", judul: "Wudhu", deskripsi: "Bersuci sebelum sholat",
     tujuan: "Belajar niat dan urutan gerakan wudhu yang benar sebelum sholat.",
@@ -249,7 +251,7 @@ const SHOLAT_MODULES = [
 // ============================================================
 // DATA KONTEN — BELAJAR TAJWID DASAR
 // ============================================================
-const TAJWID_MODULES = [
+export const TAJWID_MODULES = [
   {
     id: "t1", warna: "#FFC93C", judul: "Nun Mati & Tanwin", deskripsi: "5 hukum bacaan",
     tujuan: "Mengenal 5 hukum bacaan nun mati/tanwin bertemu huruf hijaiyah.",
@@ -286,7 +288,7 @@ const TAJWID_MODULES = [
 // ============================================================
 // DATA KONTEN — KISAH 25 NABI & RASUL
 // ============================================================
-const NABI_MODULES = [
+export const NABI_MODULES = [
   {
     id: "n1", warna: "#FF6F59", judul: "Nabi Adam - Ishaq", deskripsi: "9 Nabi pertama",
     tujuan: "Mengenal kisah singkat 9 Nabi pertama, dari Nabi Adam sampai Nabi Ishaq.",
@@ -335,7 +337,7 @@ const NABI_MODULES = [
 // ============================================================
 // DATA KONTEN — BELAJAR BAHASA ARAB (kosakata & percakapan dasar)
 // ============================================================
-const ARAB_MODULES = [
+export const ARAB_MODULES = [
   {
     id: "a1", warna: "#FF9F43", judul: "Salam & Sapaan", deskripsi: "Ucapan sehari-hari",
     tujuan: "Belajar kata sapaan dan ucapan dasar yang sering dipakai sehari-hari.",
@@ -487,7 +489,7 @@ const ARAB_MODULES = [
   }
 ];
 
-const DOA_MODULES = [
+export const DOA_MODULES = [
   {
     id: "d1", warna: "#2FA84F", judul: "Doa di Rumah", deskripsi: "Bangun tidur sampai tidur lagi",
     tujuan: "Menghafal doa-doa pendek yang dibaca sehari-hari di rumah, dari bangun tidur sampai mau tidur lagi.",
@@ -523,7 +525,7 @@ const DOA_MODULES = [
   }
 ];
 
-const APP_DATA = {
+export const APP_DATA = {
   iqro: Object.assign({}, CATEGORY_META.iqro, { modules: IQRO_MODULES }),
   sholat: Object.assign({}, CATEGORY_META.sholat, { modules: SHOLAT_MODULES }),
   tajwid: Object.assign({}, CATEGORY_META.tajwid, { modules: TAJWID_MODULES }),

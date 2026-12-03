@@ -1,12 +1,15 @@
+import { audioExamples } from "../lib/audio.js";
+import { voiceFeatures } from "./analysis.js";
+
 // Mikrofon dan contoh suara untuk fitur Tirukan.
 // Suara anak hanya diproses di perangkat ini: tidak dikirim dan tidak disimpan.
-const VOICE_CONSENT_KEY = "iqroqu-voice-consent-v1";
-const VOICE_BEST_KEY = "iqroqu-voice-v1";
-const VOICE_RANK = { diam: 0, ulang: 1, hampir: 2, benar: 3 };
-const voiceReferences = new Map();
-let voiceContext = null;
+export const VOICE_CONSENT_KEY = "iqroqu-voice-consent-v1";
+export const VOICE_BEST_KEY = "iqroqu-voice-v1";
+export const VOICE_RANK = { diam: 0, ulang: 1, hampir: 2, benar: 3 };
+export const voiceReferences = new Map();
+export let voiceContext = null;
 
-function voiceSupported() {
+export function voiceSupported() {
   return !!(
     navigator.mediaDevices?.getUserMedia &&
     window.MediaRecorder &&
@@ -15,16 +18,16 @@ function voiceSupported() {
 }
 // Only a single bundled recording can be compared. Device text-to-speech has
 // no clip, and multi-syllable cards play several clips in a row.
-function voiceTargetClip(text, reference) {
+export function voiceTargetClip(text, reference) {
   const clips = audioExamples(text, reference);
   return clips?.length === 1 ? clips[0] : null;
 }
-function getVoiceContext() {
+export function getVoiceContext() {
   if (!voiceContext) voiceContext = new (window.AudioContext || window.webkitAudioContext)();
   if (voiceContext.state === "suspended") voiceContext.resume().catch(() => {});
   return voiceContext;
 }
-function decodeVoiceBuffer(arrayBuffer) {
+export function decodeVoiceBuffer(arrayBuffer) {
   const context = getVoiceContext();
   return new Promise((resolve, reject) => {
     const done = (buffer) => {
@@ -40,7 +43,7 @@ function decodeVoiceBuffer(arrayBuffer) {
     if (promise?.catch) promise.catch(reject);
   });
 }
-function loadVoiceReference(clip) {
+export function loadVoiceReference(clip) {
   if (!voiceReferences.has(clip))
     voiceReferences.set(
       clip,
@@ -58,16 +61,16 @@ function loadVoiceReference(clip) {
     );
   return voiceReferences.get(clip);
 }
-function openMicrophone() {
+export function openMicrophone() {
   return navigator.mediaDevices.getUserMedia({
     audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 },
   });
 }
-function closeMicrophone(stream) {
+export function closeMicrophone(stream) {
   stream?.getTracks().forEach((track) => track.stop());
 }
 // Records until stop() or the time limit. onLevel receives a 0–1 loudness.
-function recordFromStream(stream, seconds, onLevel) {
+export function recordFromStream(stream, seconds, onLevel) {
   const recorder = new MediaRecorder(stream);
   const chunks = [];
   const context = getVoiceContext();
@@ -108,27 +111,27 @@ function recordFromStream(stream, seconds, onLevel) {
   meter();
   return { stop, done };
 }
-function hasVoiceConsent() {
+export function hasVoiceConsent() {
   try {
     return localStorage.getItem(VOICE_CONSENT_KEY) === "yes";
   } catch (_) {
     return false;
   }
 }
-function giveVoiceConsent() {
+export function giveVoiceConsent() {
   try {
     localStorage.setItem(VOICE_CONSENT_KEY, "yes");
   } catch (_) {}
 }
 // Keeps only the best level per card, never the audio itself.
-function voiceBest(key) {
+export function voiceBest(key) {
   try {
     return JSON.parse(localStorage.getItem(VOICE_BEST_KEY) || "{}")[key] || null;
   } catch (_) {
     return null;
   }
 }
-function saveVoiceResult(key, level) {
+export function saveVoiceResult(key, level) {
   if (!key) return;
   try {
     const all = JSON.parse(localStorage.getItem(VOICE_BEST_KEY) || "{}");

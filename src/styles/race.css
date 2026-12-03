@@ -226,7 +226,7 @@
   inset: 0 0 30%;
   background:
     linear-gradient(#ddf1de22, #c8dda3 90%),
-    url("../../assets/images/play-world.webp") center 40% / cover;
+    url("/assets/images/play-world.webp") center 40% / cover;
   z-index: -1;
 }
 .race-lanes {

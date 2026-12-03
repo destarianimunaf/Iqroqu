@@ -11,7 +11,7 @@
 /* Local open-license rounded type; Arabic retains its separate Amiri face. */
 @font-face {
   font-family: 'Fredoka';
-  src: url('../../assets/fonts/Fredoka-Latin.woff') format('woff');
+  src: url('/assets/fonts/Fredoka-Latin.woff') format('woff');
   font-weight: 300 700;
   font-style: normal;
   font-display: swap;

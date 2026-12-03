@@ -1,6 +1,5 @@
 // Small, original SVG drawings. No emoji glyphs, icon service, or font dependency.
-function worldIcon(name) {
-  const drawings = {
+export const WORLD_ICON_DRAWINGS = {
     repeat: '<path d="M32 12a14 14 0 1 0 1 16M32 4v9H23"/>',
     book: '<path fill="#e5b658" d="M6 9q8-3 14 1v22q-7-4-14-1z"/><path fill="#f7e9bd" d="M20 10q7-4 14-1v22q-7-3-14 1z"/><path d="M20 11v21M10 15l6 1m9-1 5-1m-20 7 6 1m9-1 5-1"/>',
     trail:
@@ -37,6 +36,8 @@ function worldIcon(name) {
     play: '<path fill="#6e9a7a" d="m12 6 22 14-22 14z"/>',
     pause: '<rect fill="#e9c17c" x="9" y="7" width="8" height="26" rx="3"/><rect fill="#e9c17c" x="23" y="7" width="8" height="26" rx="3"/>',
     up: '<path fill="#e9c17c" d="m20 4 14 15H25v16H15V19H6z"/>',
-  };
+};
+export function worldIcon(name) {
+  const drawings = WORLD_ICON_DRAWINGS;
   return `<svg class="world-icon icon-${name}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${drawings[name] || drawings.star}</svg>`;
 }
