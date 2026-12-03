@@ -1,6 +1,11 @@
+import { TOPIC_META } from "./adventures.js";
+import { CATEGORY_META } from "./categories.js";
+import { IMG_CARD_IQRO } from "./images.js";
+import { APP_DATA } from "./lessons.js";
+
 // Latihan bebas tambahan. ID/indeks kartu Jilid 1–6 tidak diubah.
-const PRACTICE_LETTERS = [..."أبتثجحخدذرزسشصضطظعغفقكلمنوهي"];
-const PRACTICE_NAMES = [
+export const PRACTICE_LETTERS = [..."أبتثجحخدذرزسشصضطظعغفقكلمنوهي"];
+export const PRACTICE_NAMES = [
   "Hamzah",
   "Ba",
   "Ta",
@@ -30,7 +35,7 @@ const PRACTICE_NAMES = [
   "Ha",
   "Ya",
 ];
-const PRACTICE_LATIN = [
+export const PRACTICE_LATIN = [
   "",
   "B",
   "T",
@@ -60,12 +65,12 @@ const PRACTICE_LATIN = [
   "H",
   "Y",
 ];
-const PRACTICE_VOWELS = [
+export const PRACTICE_VOWELS = [
   { id: "a", mark: "َ", name: "Fathah", color: "#ca8456" },
   { id: "i", mark: "ِ", name: "Kasrah", color: "#638faa" },
   { id: "u", mark: "ُ", name: "Dhammah", color: "#819a68" },
 ];
-const PRACTICE_SYLLABLES = PRACTICE_VOWELS.flatMap((vowel) =>
+export const PRACTICE_SYLLABLES = PRACTICE_VOWELS.flatMap((vowel) =>
   PRACTICE_LETTERS.map((letter, index) => ({
     arab: (index === 0 && vowel.id === "i" ? "إ" : letter) + vowel.mark,
     latin: PRACTICE_LATIN[index] + vowel.id.toUpperCase(),
@@ -99,8 +104,7 @@ APP_DATA.latihan = {
     const kartu = PRACTICE_SYLLABLES.filter((card) => card.vowel === vowel.id);
     const shared = {
       warna: vowel.color,
-      tujuan:
-        "Latihan huruf terpisah dengan rekaman manusia. Baca satu-satu; bukan kata bersambung.",
+      tujuan: "Latihan huruf terpisah dengan rekaman manusia. Baca satu-satu; bukan kata bersambung.",
     };
     return [
       {

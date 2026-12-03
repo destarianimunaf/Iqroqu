@@ -111,8 +111,7 @@
   border-bottom-width: 6px;
   border-radius: 45% 45% 22px 22px;
   padding: 10px;
-  background:
-    linear-gradient(transparent 0 18%, var(--friend-color) 100%), #fff8dfb8;
+  background: linear-gradient(transparent 0 18%, var(--friend-color) 100%), #fff8dfb8;
   color: #365d42;
   transition:
     border-color 0.15s,
@@ -226,7 +225,7 @@
   inset: 0 0 30%;
   background:
     linear-gradient(#ddf1de22, #c8dda3 90%),
-    url("../../assets/images/play-world.webp") center 40% / cover;
+    url("/assets/images/play-world.webp") center 40% / cover;
   z-index: -1;
 }
 .race-lanes {
@@ -347,13 +346,7 @@
   bottom: 0;
   z-index: 1;
   width: 10px;
-  background: conic-gradient(
-      #fff3d6 25%,
-      #56715a 0 50%,
-      #fff3d6 0 75%,
-      #56715a 0
-    )
-    0 0 / 10px 10px;
+  background: conic-gradient(#fff3d6 25%, #56715a 0 50%, #fff3d6 0 75%, #56715a 0) 0 0 / 10px 10px;
 }
 .race-finish > b {
   position: absolute;

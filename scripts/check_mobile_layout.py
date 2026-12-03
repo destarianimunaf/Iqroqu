@@ -87,6 +87,7 @@ async def main(args):
         page = await context.new_page()
         page.on('pageerror', lambda error: failures.append({'runtime': str(error)}))
         await page.goto(args.url)
+        await page.wait_for_function('window.__iqroqu')
         await page.evaluate('document.fonts.ready')
         await page.add_style_tag(content='*,*::before,*::after {animation:none!important;transition:none!important}')
         views = {
@@ -101,8 +102,8 @@ async def main(args):
             'practice-sequence': 'openModule("latihan","rangkaian-u")',
             'quran-library': 'pages.surahs=999;state.view="quran";render()',
             'quran-long': 'openModule("quran","q98");state.cardIndex=7;render()',
-            'quran-meaning': 'openModule("quran","q98");state.cardIndex=7;readerTranslation=true;render()',
-            'quran-short-meaning': 'openModule("quran","q103");state.cardIndex=2;readerTranslation=true;render()',
+            'quran-meaning': 'openModule("quran","q98");state.cardIndex=7;setReader({translation:true});render()',
+            'quran-short-meaning': 'openModule("quran","q103");state.cardIndex=2;setReader({translation:true});render()',
             'lab-vowels': 'state.view="main";startPlayLab("harakat")',
             'lab-different': 'startPlayLab("different")',
             'lab-memory': 'startPlayLab("recall")',
@@ -116,9 +117,9 @@ async def main(args):
             'echo-game': 'state.view="main";startEchoGame()',
             'family-start': 'state.view="family-start";render()',
             'profiles': 'if(!loadFamily().profiles.length){addChild({name:"Muhammad Al Fatih",age:"6-8",avatar:1});addChild({name:"Muhammad Umar",age:"3-5",avatar:0})}state.view="profiles";render()',
-            'parent-gate': 'parentUnlockedAt=0;state.view="parent";render()',
-            'child-form': 'parentUnlockedAt=Date.now();state.view="parent";openChildForm(null,"parent")',
-            'parent-area': 'parentUnlockedAt=Date.now();state.view="parent";render()',
+            'parent-gate': 'lockParent();state.view="parent";render()',
+            'child-form': 'unlockParent();state.view="parent";openChildForm(null,"parent")',
+            'parent-area': 'unlockParent();state.view="parent";render()',
             'world-named': 'switchChild(loadFamily().profiles[0].id);state.view="dashboard";render()',
             'echo-game-done': 'startEchoGame();state.echo.stickers=["benar","hampir","ulang","benar","diam"];state.echo.index=5;render()',
             'quran-open': 'openModule("quran","q1")',
@@ -128,7 +129,7 @@ async def main(args):
             # Let the app's debounced resize redraw finish before measuring.
             await page.wait_for_timeout(250)
             for view, code in views.items():
-                await page.evaluate(code + ';stopMusic();stopSpeech()')
+                await page.evaluate('with(window.__iqroqu){' + code + ';stopMusic();stopSpeech()}')
                 errors = await page.evaluate(MEASURE)
                 if errors:
                     failures.append({'size': [width, height], 'view': view, 'errors': errors})

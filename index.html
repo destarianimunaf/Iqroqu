@@ -4,89 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>IqroQu — Belajar Iqro, Qur'an & Islam</title>
-<link rel="manifest" href="manifest.webmanifest" />
+<link rel="manifest" href="/manifest.webmanifest" />
 <meta name="theme-color" content="#2f8f83" />
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
 <meta name="description" content="Aplikasi belajar Islam interaktif untuk anak-anak: Iqro jilid 1-6 sampai Al-Qur'an, belajar sholat, tajwid, dan kisah 25 nabi. Ringan, lucu, dan bisa dipakai di HP manapun." />
-<link rel="stylesheet" href="src/styles/base.css" />
-<link rel="stylesheet" href="src/styles/game.css" />
-<link rel="stylesheet" href="src/styles/playful.css" />
-<link rel="stylesheet" href="src/styles/world.css" />
-<link rel="stylesheet" href="src/styles/race.css" />
-<link rel="stylesheet" href="src/styles/controls.css" />
-<link rel="stylesheet" href="src/styles/motion.css" />
-<link rel="stylesheet" href="src/styles/mobile.css" />
-<link rel="stylesheet" href="src/styles/playlab.css" />
-<link rel="stylesheet" href="src/styles/voice.css" />
-<link rel="stylesheet" href="src/styles/scrapbook.css" />
-<link rel="stylesheet" href="src/styles/family.css" />
 <link rel="preload" as="font" type="font/woff" href="assets/fonts/Fredoka-Latin.woff" crossorigin />
 <link rel="preload" as="image" href="assets/images/play-world.webp" />
 </head>
 <body>
-  <button class="music-btn" id="musicBtn" aria-label="Nyalakan/matikan musik"></button>
-  <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi utama">
-    <a class="nav-brand" href="./" aria-label="IqroQu beranda"><span class="brand-book">ق</span><span>iqro<span>qu</span><small>BELAJAR JADI PETUALANGAN</small></span></a>
-    <div class="nav-caption">RUANG PETUALANG</div>
-    <button class="bn-item" data-nav="dashboard">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Dunia</span>
-    </button>
-    <button class="bn-item" data-nav="category-home">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Jejak</span>
-    </button>
-    <button class="bn-item" data-nav="main">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Main</span>
-    </button>
-    <button class="bn-item" data-nav="quran">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Qur’an</span>
-    </button>
-    <button class="bn-item" data-nav="progres">
-      <span class="bn-icon" aria-hidden="true"></span>
-      <span class="bn-label">Bintang</span>
-    </button>
-    <div class="nav-bottom"><span class="nav-bottom-star">✦</span><strong>Sedikit setiap hari,<br>hebat di kemudian hari.</strong><small>Progres tersimpan di perangkatmu</small></div>
-  </nav>
   <div class="app" id="app"></div>
-  <dialog class="welcome-dialog" id="welcomeDialog" aria-labelledby="welcomeTitle" aria-describedby="welcomeDescription"></dialog>
-
-<!-- Skrip defer dijalankan berurutan, setelah kerangka HTML siap. -->
-<script defer src="src/data/images.js"></script>
-<script defer src="src/data/icons.js"></script>
-<script defer src="src/data/categories.js"></script>
-<script defer src="src/data/lessons.js"></script>
-<script defer src="src/data/adventures.js"></script>
-<script defer src="src/data/practice.js"></script>
-<script defer src="src/data/race.js"></script>
-<script defer src="src/data/quran.js"></script>
-<script defer src="src/data/world-icons.js"></script>
-<script defer src="assets/audio/manifest.js"></script>
-<script defer src="assets/audio/recordings.js"></script>
-<script defer src="src/state.js"></script>
-<script defer src="src/learning.js"></script>
-<script defer src="src/ui.js"></script>
-<script defer src="src/audio.js"></script>
-<script defer src="src/effects.js"></script>
-<script defer src="src/voice/analysis.js"></script>
-<script defer src="src/voice/recitation.js"></script>
-<script defer src="src/voice/recorder.js"></script>
-<script defer src="src/voice/echo.js"></script>
-<script defer src="src/config/firebase-config.js"></script>
-<script defer src="src/family/profiles.js"></script>
-<script defer src="src/family/cloud.js"></script>
-<script defer src="src/screens/menu.js"></script>
-<script defer src="src/screens/lessons.js"></script>
-<script defer src="src/screens/games.js"></script>
-<script defer src="src/screens/world.js"></script>
-<script defer src="src/screens/challenges.js"></script>
-<script defer src="src/screens/playlab.js"></script>
-<script defer src="src/screens/race.js"></script>
-<script defer src="src/screens/quran.js"></script>
-<script defer src="src/screens/welcome.js"></script>
-<script defer src="src/screens/family.js"></script>
-<script defer src="src/app.js"></script>
+  <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

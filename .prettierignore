@@ -1,0 +1,7 @@
+dist
+ios
+android
+public
+src/data/quran.js
+src/data/audio-*.js
+package-lock.json

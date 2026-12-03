@@ -32,20 +32,28 @@
 .challenge-option {
   border-radius: var(--choice-radius);
 }
-.race-letter { border-radius: 28px; }
-.quiz-card .speaker-btn { border-radius: 50%; }
+.race-letter {
+  border-radius: 28px;
+}
+.quiz-card .speaker-btn {
+  border-radius: 50%;
+}
 .btn-primary,
 .btn-ok,
 .hero-cta {
   background: #269b86;
   border-color: #1b786b;
-  box-shadow: 0 5px #1b786b, inset 0 2px #ffffff45;
+  box-shadow:
+    0 5px #1b786b,
+    inset 0 2px #ffffff45;
   color: #fff;
 }
 .btn-secondary {
   background: #fffaf0;
   border-color: #b8b4d5;
-  box-shadow: 0 4px #b8b4d5, inset 0 2px #fff;
+  box-shadow:
+    0 4px #b8b4d5,
+    inset 0 2px #fff;
   color: #625486;
 }
 .world-welcome-actions {
@@ -71,7 +79,9 @@
   height: 16px;
 }
 @media (max-height: 700px), (max-width: 480px) {
-  .world-welcome-actions { gap: 5px; }
+  .world-welcome-actions {
+    gap: 5px;
+  }
   .world-welcome-actions .intro-replay {
     font-size: 9px;
     padding: 5px 9px;
@@ -79,5 +89,7 @@
 }
 /* Avoid the map destinations on compact screens; age remains in parent settings. */
 @media (max-width: 340px), (max-height: 599px) and (min-width: 480px) {
-  .world-welcome-actions .age-chip { display: none; }
+  .world-welcome-actions .age-chip {
+    display: none;
+  }
 }
