@@ -12,7 +12,14 @@ import { audioSourceLabel, primeSpeech, speak, stopSpeech } from "../lib/audio.j
 import { arabSizeClass, learningLabel, pick, pickDistractors, shuffle } from "../lib/cards.js";
 import { pageItems } from "../lib/learning.js";
 import { addXP, getXP, scheduleGameStep, state } from "../lib/state.js";
-import { CELEB_START, CELEB_TITLE, continueLearning, onMatchCardClick, startQuiz, startSheet } from "../games/rounds.js";
+import {
+  CELEB_START,
+  CELEB_TITLE,
+  continueLearning,
+  onMatchCardClick,
+  startQuiz,
+  startSheet,
+} from "../games/rounds.js";
 
 const currentModule = () => APP_DATA[state.category].modules.find((m) => m.id === state.jilidId);
 const hearts = (left) => "❤️".repeat(left) + "🤍".repeat(3 - left);
@@ -33,7 +40,13 @@ function backToGames() {
   render();
 }
 
-const TILE_IDS = { quiz: "tileQuiz", match: "tileMatch", tf: "tileTF", order: "tileOrder", sheet: "tileSheet" };
+const TILE_IDS = {
+  quiz: "tileQuiz",
+  match: "tileMatch",
+  tf: "tileTF",
+  order: "tileOrder",
+  sheet: "tileSheet",
+};
 
 export function GameHub() {
   const cat = APP_DATA[state.category];
@@ -75,7 +88,15 @@ export function Order() {
     const placedRight = o.picks.filter((idx, i) => idx === o.correctOrder[i]).length;
     const right = placedRight === o.total;
     const starCount = right ? 3 : placedRight >= Math.ceil(o.total / 2) ? 2 : 1;
-    return <Celebration mod={mod} kind="order" game={o} xp={o.total * 3 + starCount * 2} result={{ stars: starCount, right }} />;
+    return (
+      <Celebration
+        mod={mod}
+        kind="order"
+        game={o}
+        xp={o.total * 3 + starCount * 2}
+        result={{ stars: starCount, right }}
+      />
+    );
   }
   const choose = (idx) => {
     if (o.reveal || o.picks.includes(idx)) return;
@@ -94,17 +115,30 @@ export function Order() {
   return (
     <Screen title={mod.judul + " · Urutkan"}>
       <Mascot message="Ketuk kartu sesuai urutan yang benar, dari pertama sampai terakhir ya! 🔢" />
-      <div className="order-tip">{o.reveal ? "Ini urutan pilihanmu:" : `Langkah ke-${o.picks.length + 1} dari ${o.total}`}</div>
+      <div className="order-tip">
+        {o.reveal ? "Ini urutan pilihanmu:" : `Langkah ke-${o.picks.length + 1} dari ${o.total}`}
+      </div>
       <div className="order-grid" id="orderGrid" style={{ "--order-count": o.total }}>
         {o.display.map((idx) => {
           const card = mod.kartu[idx];
           const longCard = card.arab.length > 35 || card.latin.length > 30;
           const placedAt = o.picks.indexOf(idx);
           const placed = placedAt !== -1;
-          const verdict = o.reveal && placed ? (placedAt === o.correctOrder.indexOf(idx) ? " right" : " wrong") : "";
+          const verdict =
+            o.reveal && placed ? (placedAt === o.correctOrder.indexOf(idx) ? " right" : " wrong") : "";
           return (
-            <button key={idx} className={`order-chip ${placed ? "placed" : ""}${verdict}`} data-idx={idx} disabled={o.reveal || placed} onClick={() => choose(idx)}>
-              <Rich as="div" className={`oc-arab ${longCard ? "oc-topic" : ""}`} html={longCard ? learningLabel(card) : card.arab} />
+            <button
+              key={idx}
+              className={`order-chip ${placed ? "placed" : ""}${verdict}`}
+              data-idx={idx}
+              disabled={o.reveal || placed}
+              onClick={() => choose(idx)}
+            >
+              <Rich
+                as="div"
+                className={`oc-arab ${longCard ? "oc-topic" : ""}`}
+                html={longCard ? learningLabel(card) : card.arab}
+              />
               {!longCard && <Rich as="div" className="oc-latin" html={card.latin} />}
               <span className="oc-badge">{placed ? placedAt + 1 : "?"}</span>
             </button>
@@ -142,7 +176,11 @@ export function Sheet() {
     s.submitted = true;
     render();
     const allCorrect = s.questions.every((q) => q.chosen === q.cardIdx);
-    showAnswerFeedback(allCorrect, [], allCorrect ? "Hebat! Semua jawaban benar!" : "Sudah diperiksa. Yuk, lihat koreksinya!");
+    showAnswerFeedback(
+      allCorrect,
+      [],
+      allCorrect ? "Hebat! Semua jawaban benar!" : "Sudah diperiksa. Yuk, lihat koreksinya!",
+    );
   };
   return (
     <Screen title={mod.judul + " · Lembar Latihan"}>
@@ -168,7 +206,9 @@ export function Sheet() {
           ))}
         </div>
         <Rich as="div" className="ws-title" html={`📝 Lembar Latihan — ${mod.judul}`} />
-        <div className="ws-instruction">Lingkari (tap) jawaban A/B/C/D yang paling tepat untuk tiap nomor ya!</div>
+        <div className="ws-instruction">
+          Lingkari (tap) jawaban A/B/C/D yang paling tepat untuk tiap nomor ya!
+        </div>
         {s.questions.slice(page, page + 1).map((q) => {
           const i = page;
           const kartu = mod.kartu[q.cardIdx];
@@ -189,7 +229,12 @@ export function Sheet() {
                     else if (q.chosen === optIdx) cls += " wrong";
                   }
                   return (
-                    <button key={optIdx} className={`ws-opt ${cls}`} disabled={s.submitted} onClick={() => choose(i, optIdx)}>
+                    <button
+                      key={optIdx}
+                      className={`ws-opt ${cls}`}
+                      disabled={s.submitted}
+                      onClick={() => choose(i, optIdx)}
+                    >
                       <b>{["A", "B", "C", "D"][oi]}.</b> <Rich html={learningLabel(mod.kartu[optIdx])} />
                     </button>
                   );
@@ -207,13 +252,25 @@ export function Sheet() {
         })}
       </div>
       <div className="worksheet-pagination">
-        <button className="round-control" id="sheetPrev" disabled={page === 0} aria-label="Soal sebelumnya" onClick={() => turn(-1)}>
+        <button
+          className="round-control"
+          id="sheetPrev"
+          disabled={page === 0}
+          aria-label="Soal sebelumnya"
+          onClick={() => turn(-1)}
+        >
           <WorldIcon name="left" />
         </button>
         <span>
           Soal {page + 1} / {total}
         </span>
-        <button className="round-control" id="sheetNext" disabled={page + 1 >= total} aria-label="Soal berikutnya" onClick={() => turn(1)}>
+        <button
+          className="round-control"
+          id="sheetNext"
+          disabled={page + 1 >= total}
+          aria-label="Soal berikutnya"
+          onClick={() => turn(1)}
+        >
           <WorldIcon name="arrow" />
         </button>
       </div>
@@ -223,7 +280,12 @@ export function Sheet() {
             <button className="btn btn-primary" id="btnSheetUlangi" onClick={() => startSheet(mod.id)}>
               <Rich html="Kerjakan Lagi 🔁" />
             </button>
-            <button className="btn btn-secondary" id="btnSheetGameLain" style={{ marginTop: 10 }} onClick={backToGames}>
+            <button
+              className="btn btn-secondary"
+              id="btnSheetGameLain"
+              style={{ marginTop: 10 }}
+              onClick={backToGames}
+            >
               <Rich html="Main Game Lain 🎮" />
             </button>
           </>
@@ -233,7 +295,9 @@ export function Sheet() {
               Periksa Jawaban ✓
             </button>
             <p style={{ fontSize: 12, color: "#8A7F9C", fontWeight: 700, marginTop: 8 }}>
-              {answered === total ? "Semua sudah dijawab, yuk periksa!" : `Jawab semua nomor dulu ya (${answered}/${total})`}
+              {answered === total
+                ? "Semua sudah dijawab, yuk periksa!"
+                : `Jawab semua nomor dulu ya (${answered}/${total})`}
             </p>
           </>
         )}
@@ -277,13 +341,23 @@ export function TrueFalse() {
   return (
     <Screen title={mod.judul + " · Benar/Salah"}>
       <Mascot message="Perhatikan baik-baik, lalu tebak: benar atau salah? ⚡" />
-      <Rich as="div" className="hearts-row" aria-label={`Sisa ${t.hearts} dari 3 nyawa`} style={{ textAlign: "center" }} html={hearts(t.hearts)} />
+      <Rich
+        as="div"
+        className="hearts-row"
+        aria-label={`Sisa ${t.hearts} dari 3 nyawa`}
+        style={{ textAlign: "center" }}
+        html={hearts(t.hearts)}
+      />
       <div className="quiz-question" style={{ textAlign: "center", marginBottom: 6 }}>
         Soal {t.index + 1} dari {t.total}
       </div>
       <div className="tf-card">
         <Rich as="div" className={`tf-arab ${arabSizeClass(kartu.arab)}`} html={kartu.arab} />
-        <Rich as="div" className="tf-latin" html={learningLabel(mod.kartu.find((card) => card.latin === r.shownLatin))} />
+        <Rich
+          as="div"
+          className="tf-latin"
+          html={learningLabel(mod.kartu.find((card) => card.latin === r.shownLatin))}
+        />
         <div className="tf-hint">Apakah petunjuk di atas cocok dengan bacaan Arabnya?</div>
       </div>
       <div className="tf-buttons">
@@ -310,7 +384,9 @@ export function Quiz() {
   const outOfHearts = q.hearts <= 0;
   const finished = q.index >= q.total || outOfHearts;
   const cardIdx = q.pool[q.index];
-  const [options] = useState(() => (finished ? [] : shuffle([cardIdx, ...pickDistractors(mod.kartu, cardIdx, 3)])));
+  const [options] = useState(() =>
+    finished ? [] : shuffle([cardIdx, ...pickDistractors(mod.kartu, cardIdx, 3)]),
+  );
   const [chosen, setChosen] = useState(null);
   const [speaking, setSpeaking] = useState(false);
   const isAudio = cat.quizMode !== "text";
@@ -363,16 +439,30 @@ export function Quiz() {
   return (
     <Screen title={mod.judul + " · Kuis"}>
       <Mascot
-        message={isAudio ? "Dengarkan suaranya, lalu pilih tulisan yang cocok ya! 🎧" : "Baca petunjuknya, lalu tebak jawabannya ya! 🕵️"}
+        message={
+          isAudio
+            ? "Dengarkan suaranya, lalu pilih tulisan yang cocok ya! 🎧"
+            : "Baca petunjuknya, lalu tebak jawabannya ya! 🕵️"
+        }
       />
       <div className="quiz-card">
-        <Rich as="div" className="hearts-row" aria-label={`Sisa ${q.hearts} dari 3 nyawa`} html={hearts(q.hearts)} />
+        <Rich
+          as="div"
+          className="hearts-row"
+          aria-label={`Sisa ${q.hearts} dari 3 nyawa`}
+          html={hearts(q.hearts)}
+        />
         <div className="quiz-question">
           Soal {q.index + 1} dari {q.total}
         </div>
         {isAudio ? (
           <>
-            <button className={`speaker-btn${speaking ? " speaking" : ""}`} id="btnSpeakQuiz" aria-label="Dengarkan pelafalan" onClick={say}>
+            <button
+              className={`speaker-btn${speaking ? " speaking" : ""}`}
+              id="btnSpeakQuiz"
+              aria-label="Dengarkan pelafalan"
+              onClick={say}
+            >
               <GameIcon name="sound" />
             </button>
             {/* Mixed sources could hint at the answer, so the source shows only after answering. */}
@@ -407,14 +497,24 @@ export function Match() {
   if (m.matched.length === m.cards.length) {
     const maxMoves = m.total + 2;
     const starCount = m.moves <= maxMoves ? 3 : m.moves <= maxMoves + 3 ? 2 : 1;
-    return <Celebration mod={mod} kind="match" game={m} xp={m.total * 3 + starCount * 2} result={{ moves: m.moves, stars: starCount }} />;
+    return (
+      <Celebration
+        mod={mod}
+        kind="match"
+        game={m}
+        xp={m.total * 3 + starCount * 2}
+        result={{ moves: m.moves, stars: starCount }}
+      />
+    );
   }
   const retry = () => {
     m.reviewMismatch = false;
     m.flipped = [];
     m.busy = false;
     render({ preserveSpeech: true });
-    requestAnimationFrame(() => document.querySelector(".match-card:not([disabled])")?.focus({ preventScroll: true }));
+    requestAnimationFrame(() =>
+      document.querySelector(".match-card:not([disabled])")?.focus({ preventScroll: true }),
+    );
   };
   return (
     <Screen title={mod.judul + " · Cocok Kartu"}>
@@ -438,7 +538,8 @@ export function Match() {
           const isMatched = m.matched.includes(c.uid);
           const isFlipped = isMatched || m.flipped.some((f) => f.uid === c.uid);
           // A memory tile shows an explicit excerpt, not a clipped whole prayer.
-          const excerpt = card.arab.length > 70 ? card.arab.split(/\s+/).slice(0, 5).join(" ") + " …" : card.arab;
+          const excerpt =
+            card.arab.length > 70 ? card.arab.split(/\s+/).slice(0, 5).join(" ") + " …" : card.arab;
           const label = isFlipped ? (c.type === "arab" ? excerpt : learningLabel(card)) : "❓";
           const face = isFlipped ? (c.type === "arab" ? "face-arab" : "face-latin") : "";
           return (
@@ -482,7 +583,9 @@ function Celebration({ mod, kind, game, xp, result }) {
   };
   return (
     <Screen title={mod.judul}>
-      <Mascot message={outOfHearts ? "Tidak apa-apa, semua orang pasti pernah salah. Ayo coba lagi! 🤗" : cheer} />
+      <Mascot
+        message={outOfHearts ? "Tidak apa-apa, semua orang pasti pernah salah. Ayo coba lagi! 🤗" : cheer}
+      />
       <div className="celebrate">
         <div className="celebrate-card">
           {outOfHearts ? (
@@ -500,7 +603,11 @@ function Celebration({ mod, kind, game, xp, result }) {
               Lanjut petualangan <GameIcon name="arrow" />
             </button>
           )}
-          <button className={`btn ${outOfHearts ? "btn-primary" : "btn-secondary"}`} id="btnUlangi" onClick={() => (CELEB_START[kind] || startQuiz)(mod.id)}>
+          <button
+            className={`btn ${outOfHearts ? "btn-primary" : "btn-secondary"}`}
+            id="btnUlangi"
+            onClick={() => (CELEB_START[kind] || startQuiz)(mod.id)}
+          >
             <Rich html="Main Lagi 🔁" />
           </button>
           <button className="btn btn-secondary" id="btnGameLain" onClick={backToGames}>

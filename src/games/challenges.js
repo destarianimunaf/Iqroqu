@@ -10,14 +10,10 @@ export function choiceQuestion(category, moduleId, index, mode = "meaning") {
   const mod = APP_DATA[category].modules.find((m) => m.id === moduleId);
   const card = mod.kartu[index % mod.kartu.length];
   const otherCards = shuffle(
-    mod.kartu.filter(
-      (c) => c.latin !== card.latin && (!card.ayah || c.arab !== card.arab),
-    ),
+    mod.kartu.filter((c) => c.latin !== card.latin && (!card.ayah || c.arab !== card.arab)),
   );
   if (mode === "sound") {
-    const answers = [
-      ...new Set([card.arab, ...otherCards.map((c) => c.arab)]),
-    ].slice(0, 3);
+    const answers = [...new Set([card.arab, ...otherCards.map((c) => c.arab)])].slice(0, 3);
     return {
       category,
       mode,
@@ -34,15 +30,9 @@ export function choiceQuestion(category, moduleId, index, mode = "meaning") {
   return {
     category,
     mode,
-    prompt:
-      category === "quran"
-        ? "Ayat ini ada di surah dan nomor berapa?"
-        : "Temukan pasangan bacaan ini",
+    prompt: category === "quran" ? "Ayat ini ada di surah dan nomor berapa?" : "Temukan pasangan bacaan ini",
     display: card.arab,
-    options: shuffle([
-      card.latin,
-      ...otherCards.slice(0, 2).map((c) => c.latin),
-    ]),
+    options: shuffle([card.latin, ...otherCards.slice(0, 2).map((c) => c.latin)]),
     correct: card.latin,
     explanation: card.ket,
   };
@@ -56,21 +46,15 @@ export function ayahReference(category, mod, card) {
 export function missingWordQuestion(category, card, mod) {
   const words = card.arab.trim().split(/\s+/);
   // Quranic annotation marks do not count as words to be guessed.
-  const eligible = words
-    .map((word, i) => (/[\u0621-\u064a]/.test(word) ? i : -1))
-    .filter((i) => i >= 0);
+  const eligible = words.map((word, i) => (/[\u0621-\u064a]/.test(word) ? i : -1)).filter((i) => i >= 0);
   const index = eligible[Math.floor(eligible.length / 2)] ?? 0;
   const correct = words[index];
   const alternatives = shuffle([
     ...new Set(
-      mod.kartu
-        .flatMap((c) => c.arab.split(/\s+/))
-        .filter((w) => w !== correct && /[\u0621-\u064a]/.test(w)),
+      mod.kartu.flatMap((c) => c.arab.split(/\s+/)).filter((w) => w !== correct && /[\u0621-\u064a]/.test(w)),
     ),
   ]).slice(0, 2);
-  const display = words
-    .map((word, i) => (i === index ? "______" : word))
-    .join(" ");
+  const display = words.map((word, i) => (i === index ? "______" : word)).join(" ");
   return {
     category,
     mode: "missing",
@@ -92,8 +76,7 @@ export function startAgeExam(id) {
     const [category, moduleId] = age.sources[index % age.sources.length];
     const mod = APP_DATA[category].modules.find((m) => m.id === moduleId);
     const cardIndex = Math.floor(index / age.sources.length) % mod.kartu.length;
-    const mode =
-      category === "quran" ? "missing" : index % 3 === 0 ? "sound" : "meaning";
+    const mode = category === "quran" ? "missing" : index % 3 === 0 ? "sound" : "meaning";
     return choiceQuestion(category, moduleId, cardIndex, mode);
   });
   state.challenge = {
@@ -113,14 +96,7 @@ export function startExtraActivity(type, category, moduleId) {
   const mod = APP_DATA[category].modules.find((m) => m.id === moduleId);
   const questions = shuffle(mod.kartu.map((_, i) => i))
     .slice(0, 5)
-    .map((index) =>
-      choiceQuestion(
-        category,
-        moduleId,
-        index,
-        type === "balloon" ? "sound" : "missing",
-      ),
-    );
+    .map((index) => choiceQuestion(category, moduleId, index, type === "balloon" ? "sound" : "missing"));
   state.challenge = {
     key: `${type}:${category}:${moduleId}`,
     title: ACTIVITY_TYPES.find((a) => a.id === type).title,
@@ -139,13 +115,7 @@ export function answerChallenge(index) {
   const c = state.challenge;
   if (!c || c.index >= c.questions.length) return;
   const question = c.questions[c.index];
-  if (
-    c.chosen !== null ||
-    !Number.isInteger(index) ||
-    index < 0 ||
-    index >= question.options.length
-  )
-    return;
+  if (c.chosen !== null || !Number.isInteger(index) || index < 0 || index >= question.options.length) return;
   c.chosen = index;
   const correct = question.options[index] === question.correct;
   if (correct) c.score++;

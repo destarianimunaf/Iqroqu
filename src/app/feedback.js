@@ -20,7 +20,14 @@ function publish(next) {
 
 // `targets` are CSS selectors of the answer buttons to mark right or wrong.
 export function showAnswerFeedback(correct, targets = [], message) {
-  const shown = { correct, targets, message, screen: getRenderCount(), visible: true, id: (feedback?.id || 0) + 1 };
+  const shown = {
+    correct,
+    targets,
+    message,
+    screen: getRenderCount(),
+    visible: true,
+    id: (feedback?.id || 0) + 1,
+  };
   publish(shown);
   scheduleGameStep(() => {
     if (feedback === shown) publish({ ...shown, visible: false });

@@ -108,10 +108,14 @@ export function matchRecitation(expected, heard) {
     .split(/\s+/)
     .filter((word) => arabicSkeleton(word));
   const target = shown.map((word) => [arabicSkeleton(word), arabicSkeleton(word, { daggerAlef: false })]);
-  const similarity = (spellings, said) => Math.max(...spellings.map((spelling) => wordSimilarity(spelling, said)));
+  const similarity = (spellings, said) =>
+    Math.max(...spellings.map((spelling) => wordSimilarity(spelling, said)));
   const said = recitationWords(heard.replace(/<\|[^|]*\|>/g, " "));
   if (!said.length) return { level: "diam", score: 0, words: shown.map((text) => ({ text, ok: false })) };
-  const optional = target.length > BASMALAH.length && BASMALAH.every((word, i) => target[i].includes(word)) ? BASMALAH.length : 0;
+  const optional =
+    target.length > BASMALAH.length && BASMALAH.every((word, i) => target[i].includes(word))
+      ? BASMALAH.length
+      : 0;
   // A printed word can be heard as two (يَٰٓأَيُّهَا is often written يا أيها), so
   // each ayah word is matched against one heard word or two heard words joined.
   const credit = (i, j, span) => {
@@ -130,7 +134,7 @@ export function matchRecitation(expected, heard) {
     }
   const found = new Array(target.length).fill(0);
   let heardMatched = 0;
-  for (let i = target.length, j = said.length; i > 0 && j > 0; ) {
+  for (let i = target.length, j = said.length; i > 0 && j > 0;) {
     const span = [1, 2].find((n) => {
       const hit = credit(i, j, n);
       return hit && best[i][j] === best[i - 1][j - n] + hit;
@@ -148,8 +152,10 @@ export function matchRecitation(expected, heard) {
   const extra = said.length - heardMatched;
   // A word that only roughly matches (e.g. أيها for يَٰٓأَيُّهَا, a skipped يا) is shown as missed.
   const clear = (value) => value >= RECITATION_LIMITS.clearWord;
-  let level = score >= RECITATION_LIMITS.good ? "benar" : score >= RECITATION_LIMITS.close ? "hampir" : "ulang";
-  if (level === "benar" && (extra > Math.max(1, required.length / 2) || !required.every(clear))) level = "hampir";
+  let level =
+    score >= RECITATION_LIMITS.good ? "benar" : score >= RECITATION_LIMITS.close ? "hampir" : "ulang";
+  if (level === "benar" && (extra > Math.max(1, required.length / 2) || !required.every(clear)))
+    level = "hampir";
   return {
     level,
     score: Math.round(score * 100),

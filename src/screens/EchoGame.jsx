@@ -70,7 +70,8 @@ export default function EchoGame() {
                 nextLabel: game.index + 1 < game.cards.length ? "Bunyi berikutnya" : "Lihat stiker",
                 onResult(result) {
                   const best = game.stickers[game.index];
-                  if (!best || VOICE_RANK[result.level] > VOICE_RANK[best]) game.stickers[game.index] = result.level;
+                  if (!best || VOICE_RANK[result.level] > VOICE_RANK[best])
+                    game.stickers[game.index] = result.level;
                   refresh();
                 },
                 onNext() {

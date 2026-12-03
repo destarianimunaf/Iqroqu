@@ -38,7 +38,11 @@ export default function EchoPanel() {
           {target.text}
         </div>
         {target.latin && <p className="echo-latin">{target.latin}</p>}
-        <EchoStage key={target.id} target={{ ...target, onClose: closeEchoPanel, onNext: target.onNext || closeEchoPanel }} autoFocus />
+        <EchoStage
+          key={target.id}
+          target={{ ...target, onClose: closeEchoPanel, onNext: target.onNext || closeEchoPanel }}
+          autoFocus
+        />
       </div>
     </div>
   );

@@ -10,14 +10,8 @@ export function gameGesturesLocked() {
 export function preventGameZoom(event) {
   if (!gameGesturesLocked()) return;
   const zoomKey =
-    event.type === "keydown" &&
-    (event.ctrlKey || event.metaKey) &&
-    ["+", "=", "-", "0"].includes(event.key);
-  if (
-    event.type.startsWith("gesture") ||
-    (event.type === "wheel" && event.ctrlKey) ||
-    zoomKey
-  )
+    event.type === "keydown" && (event.ctrlKey || event.metaKey) && ["+", "=", "-", "0"].includes(event.key);
+  if (event.type.startsWith("gesture") || (event.type === "wheel" && event.ctrlKey) || zoomKey)
     event.preventDefault();
 }
 

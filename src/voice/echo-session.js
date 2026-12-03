@@ -29,7 +29,8 @@ function errorMessage(error) {
   if (name === "NotAllowedError" || name === "SecurityError")
     return "Mikrofon belum diizinkan. Izinkan mikrofon untuk IqroQu di pengaturan browser, lalu coba lagi.";
   if (name === "NotFoundError") return "Mikrofon tidak ditemukan di perangkat ini.";
-  if (name === "ReciterError") return "Pendengar ayat Raqi belum terunduh. Sambungkan internet sekali, lalu coba lagi.";
+  if (name === "ReciterError")
+    return "Pendengar ayat Raqi belum terunduh. Sambungkan internet sekali, lalu coba lagi.";
   return "Rekamannya belum berhasil. Coba sekali lagi, ya.";
 }
 
@@ -71,7 +72,8 @@ export function createEchoSession(target, { onStep, onLevel }) {
   };
 
   async function go() {
-    if (!voiceSupported()) return draw("error", "Perangkat ini belum bisa merekam. Coba Safari atau Chrome terbaru.");
+    if (!voiceSupported())
+      return draw("error", "Perangkat ini belum bisa merekam. Coba Safari atau Chrome terbaru.");
     if (!clip) return draw("error", "Contoh rekaman untuk bacaan ini belum ada.");
     getVoiceContext(); // Unlock audio while the tap is still a user gesture.
     const current = ++run;

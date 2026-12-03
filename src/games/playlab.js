@@ -19,27 +19,19 @@ export function makeLabRound(type) {
     };
   if (type === "different") {
     const other = pick(
-      PRACTICE_SYLLABLES.filter(
-        (c) => c.letter === target.letter && c.vowel !== target.vowel,
-      ),
+      PRACTICE_SYLLABLES.filter((c) => c.letter === target.letter && c.vowel !== target.vowel),
     );
     const correct = Math.floor(Math.random() * 4);
     return {
       target,
-      options: Array.from({ length: 4 }, (_, i) =>
-        i === correct ? target : other,
-      ),
+      options: Array.from({ length: 4 }, (_, i) => (i === correct ? target : other)),
       correct,
     };
   }
   // Different written letters, not merely different vowels of the same letter.
-  const sequence = shuffle(
-    PRACTICE_SYLLABLES.filter((c) => c.vowel === target.vowel),
-  ).slice(0, 3);
+  const sequence = shuffle(PRACTICE_SYLLABLES.filter((c) => c.vowel === target.vowel)).slice(0, 3);
   const extras = shuffle(
-    PRACTICE_SYLLABLES.filter(
-      (c) => c.vowel === target.vowel && !sequence.includes(c),
-    ),
+    PRACTICE_SYLLABLES.filter((c) => c.vowel === target.vowel && !sequence.includes(c)),
   ).slice(0, 3);
   return { sequence, options: shuffle([...sequence, ...extras]) };
 }
@@ -65,13 +57,7 @@ export function startPlayLab(type) {
 
 export function answerLab(index) {
   const lab = state.lab;
-  if (
-    state.view !== "playlab" ||
-    !lab ||
-    lab.answered ||
-    lab.index >= lab.rounds.length
-  )
-    return;
+  if (state.view !== "playlab" || !lab || lab.answered || lab.index >= lab.rounds.length) return;
   const round = lab.rounds[lab.index];
   if (
     !Number.isInteger(index) ||
@@ -86,11 +72,7 @@ export function answerLab(index) {
     const correct = card === round.sequence[lab.picked.length];
     if (!correct) {
       lab.mistake = true;
-      showAnswerFeedback(
-        false,
-        [],
-        "Belum yang itu. Coba ingat jejaknya lagi.",
-      );
+      showAnswerFeedback(false, [], "Belum yang itu. Coba ingat jejaknya lagi.");
       return;
     }
     lab.picked.push(card);
@@ -105,19 +87,14 @@ export function answerLab(index) {
   }
   lab.answered = true;
   lab.chosen = index;
-  const correct =
-    lab.type === "harakat"
-      ? round.options[index] === round.correct
-      : index === round.correct;
+  const correct = lab.type === "harakat" ? round.options[index] === round.correct : index === round.correct;
   if (correct) lab.score++;
   speak(round.target.arab);
   render({ preserveSpeech: true });
   showAnswerFeedback(
     correct,
     [],
-    correct
-      ? "Iya, kamu menemukannya!"
-      : "Tidak apa-apa. Perhatikan jawaban yang ditandai.",
+    correct ? "Iya, kamu menemukannya!" : "Tidak apa-apa. Perhatikan jawaban yang ditandai.",
   );
 }
 

@@ -21,21 +21,22 @@ export function setPendingActivity(activity) {
   pendingActivity = activity;
 }
 // The Quran reader's view options; only the given fields change.
-export function setReader({ hidden = readerHidden, translation = readerTranslation, meaningIndex = readerMeaningIndex, turn = readerTurn } = {}) {
+export function setReader({
+  hidden = readerHidden,
+  translation = readerTranslation,
+  meaningIndex = readerMeaningIndex,
+  turn = readerTurn,
+} = {}) {
   readerHidden = hidden;
   readerTranslation = translation;
   readerMeaningIndex = meaningIndex;
   readerTurn = turn;
 }
 export function ageGroup() {
-  return (
-    AGE_GROUPS.find((a) => a.id === localStorage.getItem(PROFILE_KEY)) ||
-    AGE_GROUPS[1]
-  );
+  return AGE_GROUPS.find((a) => a.id === localStorage.getItem(PROFILE_KEY)) || AGE_GROUPS[1];
 }
 export function saveAge(id) {
-  if (AGE_GROUPS.some((a) => a.id === id))
-    localStorage.setItem(PROFILE_KEY, id);
+  if (AGE_GROUPS.some((a) => a.id === id)) localStorage.setItem(PROFILE_KEY, id);
 }
 export function pageSize() {
   if (window.innerHeight < 360) return 1;
@@ -58,11 +59,7 @@ export function openModule(category, id, target = "lesson") {
   const index = modules?.findIndex((mod) => mod.id === id) ?? -1;
   if (index < 0) return;
   // Free games do not unlock the learning trail, even from an old favorite.
-  if (
-    !pendingActivity &&
-    target === "lesson" &&
-    isModuleLocked(category, modules, index)
-  ) {
+  if (!pendingActivity && target === "lesson" && isModuleLocked(category, modules, index)) {
     goTo("category-home", category);
     return;
   }
@@ -85,9 +82,7 @@ export function recommendedAdventure() {
   for (const category of ["iqro", "sholat", "arab", "doa", "tajwid", "nabi"]) {
     const cat = APP_DATA[category];
     const module = cat.modules.find(
-      (m, i) =>
-        !isModuleLocked(category, cat.modules, i) &&
-        !getProgress(category, m.id).selesai,
+      (m, i) => !isModuleLocked(category, cat.modules, i) && !getProgress(category, m.id).selesai,
     );
     if (module) return { category, module };
   }

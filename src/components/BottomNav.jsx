@@ -21,9 +21,18 @@ function openTab(view) {
 }
 
 export default function BottomNav() {
-  const active = state.view === "reader" ? "quran" : TABS.some((tab) => tab.view === state.view) ? state.view : "dashboard";
+  const active =
+    state.view === "reader"
+      ? "quran"
+      : TABS.some((tab) => tab.view === state.view)
+        ? state.view
+        : "dashboard";
   return (
-    <nav className={`bottom-nav${FOCUSED_VIEWS.includes(state.view) ? " focus-mode" : ""}`} id="bottomNav" aria-label="Navigasi utama">
+    <nav
+      className={`bottom-nav${FOCUSED_VIEWS.includes(state.view) ? " focus-mode" : ""}`}
+      id="bottomNav"
+      aria-label="Navigasi utama"
+    >
       <a className="nav-brand" href="./" aria-label="IqroQu beranda">
         <span className="brand-book">ق</span>
         <span>

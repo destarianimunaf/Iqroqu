@@ -55,7 +55,9 @@ export function Exams() {
           </button>
         </div>
       </section>
-      <p className="quiet-note">Usia hanya panduan. Orang tua boleh memilih kelompok lain. Ini latihan, bukan ujian kelulusan.</p>
+      <p className="quiet-note">
+        Usia hanya panduan. Orang tua boleh memilih kelompok lain. Ini latihan, bukan ujian kelulusan.
+      </p>
     </Screen>
   );
 }
@@ -79,8 +81,14 @@ function ChallengeResult({ c }) {
             {c.score}
             <span> / {c.questions.length}</span>
           </div>
-          <p>{perfect ? "Semua pasangan kamu temukan. Masyaallah!" : "Yang belum tepat bisa kita pelajari lagi, pelan-pelan."}</p>
-          <small>{c.xp ? `+${c.xp} XP untuk peningkatanmu` : "XP diberikan saat skor terbaikmu bertambah."}</small>
+          <p>
+            {perfect
+              ? "Semua pasangan kamu temukan. Masyaallah!"
+              : "Yang belum tepat bisa kita pelajari lagi, pelan-pelan."}
+          </p>
+          <small>
+            {c.xp ? `+${c.xp} XP untuk peningkatanmu` : "XP diberikan saat skor terbaikmu bertambah."}
+          </small>
           <button className="btn btn-primary" id="challengeDone" onClick={() => goTo(c.returnTo)}>
             Kembali menjelajah <WorldIcon name="arrow" />
           </button>
@@ -123,7 +131,13 @@ export function Challenge() {
         <span className="eyebrow">{EYEBROW[q.mode] || "JADI DETEKTIF KECIL"}</span>
         <h1>{q.prompt}</h1>
         {q.display ? (
-          <Rich as="div" className={`challenge-arab ${arabSizeClass(q.display)}`} lang="ar" dir="rtl" html={q.display} />
+          <Rich
+            as="div"
+            className={`challenge-arab ${arabSizeClass(q.display)}`}
+            lang="ar"
+            dir="rtl"
+            html={q.display}
+          />
         ) : (
           <div className="listen-illustration" aria-hidden="true">
             <WorldIcon name="sound" />

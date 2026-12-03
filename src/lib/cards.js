@@ -4,9 +4,7 @@ export function learningLabel(card) {
   // Quran cards already have a concise surah/ayah reference. Their meaning
   // belongs in the reader, not on a small game tile.
   if (card.ayah) return card.latin;
-  return card.arab.length > 35 || card.latin.length > 30
-    ? card.ket.split(/[:.]/)[0]
-    : card.latin;
+  return card.arab.length > 35 || card.latin.length > 30 ? card.ket.split(/[:.]/)[0] : card.latin;
 }
 
 export function pick(arr) {
@@ -41,12 +39,9 @@ export function pickDistractors(kartuArr, correctIdx, count) {
   const target = kartuArr[correctIdx];
   const isDrill = target.latin.includes(" - ");
   const available = gameCardIndices(kartuArr).filter(
-    (i) =>
-      i !== correctIdx && (!target.ayah || kartuArr[i].arab !== target.arab),
+    (i) => i !== correctIdx && (!target.ayah || kartuArr[i].arab !== target.arab),
   );
-  let pool = available.filter(
-    (i) => kartuArr[i].latin.includes(" - ") === isDrill,
-  );
+  let pool = available.filter((i) => kartuArr[i].latin.includes(" - ") === isDrill);
   if (pool.length < count) pool = available;
   return shuffle(pool).slice(0, count);
 }

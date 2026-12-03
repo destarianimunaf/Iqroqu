@@ -22,8 +22,7 @@ body {
 }
 body {
   color: var(--ink);
-  background: #d7e7c5 url("/assets/images/play-world.webp") center / cover
-    no-repeat;
+  background: #d7e7c5 url("/assets/images/play-world.webp") center / cover no-repeat;
   padding: 0 !important;
   font-family: "Fredoka", sans-serif;
 }

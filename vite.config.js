@@ -33,6 +33,8 @@ export default defineConfig({
     assetsDir: "static",
     sourcemap: false,
     minify: true,
+    // Lesson text and the audio index ship in the main bundle so the app works offline.
+    chunkSizeWarningLimit: 700,
     rollupOptions: { input: { app: "index.html", privacy: "privacy.html" } },
   },
   server: { port: 8790 },

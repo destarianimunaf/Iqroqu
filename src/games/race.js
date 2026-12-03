@@ -22,10 +22,11 @@ export function createRace(character = 0, returnTo = "main") {
     earnedXP: 0,
     cueUntil: 0,
     cue: "",
-    racers: [
-      character,
-      ...RACE_FRIENDS.map((_, i) => i).filter((i) => i !== character),
-    ].map((friend) => ({ friend, distance: 0, finishAt: null })),
+    racers: [character, ...RACE_FRIENDS.map((_, i) => i).filter((i) => i !== character)].map((friend) => ({
+      friend,
+      distance: 0,
+      finishAt: null,
+    })),
     gates: RACE_GATES.map((at, index) => ({
       at,
       card: APP_DATA.iqro.modules[0].kartu[index],
@@ -57,12 +58,7 @@ export function stopRaceLoop() {
 
 export function jumpRace() {
   const race = state.race;
-  if (
-    state.view !== "race" ||
-    race?.phase !== "running" ||
-    race.jumpUntil > race.elapsed
-  )
-    return false;
+  if (state.view !== "race" || race?.phase !== "running" || race.jumpUntil > race.elapsed) return false;
   race.jumpUntil = race.elapsed + RACE_JUMP_MS;
   return true;
 }
@@ -100,12 +96,8 @@ export function advanceRace(milliseconds) {
     race.phase = "finished";
     race.place =
       1 +
-      race.racers
-        .slice(1)
-        .filter(
-          (runner) =>
-            runner.finishAt !== null && runner.finishAt < player.finishAt,
-        ).length;
+      race.racers.slice(1).filter((runner) => runner.finishAt !== null && runner.finishAt < player.finishAt)
+        .length;
     // Skill rewards never mark cards seen or unlock a learning stage.
     race.earnedXP = rewardChallenge("race:park", race.stars, RACE_GATES.length);
   }
@@ -140,9 +132,7 @@ export function startRaceLoop() {
     const now = Date.now();
     const events = advanceRace(now - previous);
     previous = now;
-    events
-      .filter((gate) => gate.collected)
-      .forEach((gate) => speak(gate.card.arab));
+    events.filter((gate) => gate.collected).forEach((gate) => speak(gate.card.arab));
     if (state.race.phase === "finished") render();
     else refresh();
   }, 100);

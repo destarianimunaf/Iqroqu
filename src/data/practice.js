@@ -104,8 +104,7 @@ APP_DATA.latihan = {
     const kartu = PRACTICE_SYLLABLES.filter((card) => card.vowel === vowel.id);
     const shared = {
       warna: vowel.color,
-      tujuan:
-        "Latihan huruf terpisah dengan rekaman manusia. Baca satu-satu; bukan kata bersambung.",
+      tujuan: "Latihan huruf terpisah dengan rekaman manusia. Baca satu-satu; bukan kata bersambung.",
     };
     return [
       {

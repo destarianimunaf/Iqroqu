@@ -31,7 +31,11 @@ function LabResult({ lab, meta }) {
           <p>
             {lab.score} dari {lab.rounds.length} putaran tepat tanpa bantuan.
           </p>
-          <small>{lab.xp ? `+${lab.xp} XP untuk peningkatanmu` : "Boleh ulangi lagi. XP hanya untuk skor terbaik baru."}</small>
+          <small>
+            {lab.xp
+              ? `+${lab.xp} XP untuk peningkatanmu`
+              : "Boleh ulangi lagi. XP hanya untuk skor terbaik baru."}
+          </small>
           <button className="btn btn-primary" id="labAgain" onClick={again}>
             Main lagi <WorldIcon name="repeat" />
           </button>
@@ -103,7 +107,12 @@ export default function PlayLab() {
             {round.options.map((option, i) => {
               const correct = isCorrect(option, i);
               const used = recall && lab.picked.includes(option);
-              const verdict = lab.answered && correct ? "correct" : lab.answered && lab.chosen === i && !correct ? "wrong" : "";
+              const verdict =
+                lab.answered && correct
+                  ? "correct"
+                  : lab.answered && lab.chosen === i && !correct
+                    ? "wrong"
+                    : "";
               return (
                 <button
                   key={i}
@@ -128,10 +137,15 @@ export default function PlayLab() {
       </section>
       <div className="lab-bottom">
         <p role="status">
-          {lab.answered ? (recall ? "Tiga huruf sudah kembali ke tempatnya." : round.target.ket) : "Tanpa timer. Boleh berpikir pelan-pelan."}
+          {lab.answered
+            ? recall
+              ? "Tiga huruf sudah kembali ke tempatnya."
+              : round.target.ket
+            : "Tanpa timer. Boleh berpikir pelan-pelan."}
         </p>
         <button className="btn btn-primary" id="labNext" disabled={!lab.answered} onClick={nextLabRound}>
-          {lab.index + 1 === lab.rounds.length ? "Lihat hasilku" : "Putaran berikutnya"} <WorldIcon name="arrow" />
+          {lab.index + 1 === lab.rounds.length ? "Lihat hasilku" : "Putaran berikutnya"}{" "}
+          <WorldIcon name="arrow" />
         </button>
       </div>
     </Screen>

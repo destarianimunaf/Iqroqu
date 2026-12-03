@@ -28,13 +28,20 @@ import { goTo, pageItems, pageSize } from "../lib/learning.js";
 import { state } from "../lib/state.js";
 
 function ChildAvatar({ child }) {
-  return <RunnerSprite index={Math.min(child?.avatar || 0, RACE_FRIENDS.length - 1)} className="child-avatar" />;
+  return (
+    <RunnerSprite index={Math.min(child?.avatar || 0, RACE_FRIENDS.length - 1)} className="child-avatar" />
+  );
 }
 
 function GoogleButton({ id, onClick }) {
   if (!cloudConfigured()) return null;
   return (
-    <button className="btn btn-primary google-btn" id={id} disabled={familySync.state === "busy"} onClick={onClick}>
+    <button
+      className="btn btn-primary google-btn"
+      id={id}
+      disabled={familySync.state === "busy"}
+      onClick={onClick}
+    >
       <span className="google-mark" aria-hidden="true">
         G
       </span>{" "}
@@ -76,7 +83,11 @@ export function ParentGate() {
       <section className="gate-card">
         <span className="eyebrow">GERBANG ORANG TUA</span>
         <h1>Berapa {gate.question.text}?</h1>
-        <p>{gate.wrong ? "Belum tepat. Coba soal yang baru, ya." : "Minta ayah atau bunda menjawab untuk lanjut."}</p>
+        <p>
+          {gate.wrong
+            ? "Belum tepat. Coba soal yang baru, ya."
+            : "Minta ayah atau bunda menjawab untuk lanjut."}
+        </p>
         <div className="gate-choices">
           {gate.question.choices.map((choice) => (
             <button key={choice} className="btn btn-secondary" onClick={() => answer(choice)}>
@@ -106,7 +117,11 @@ export function FamilyStart() {
           <h1>Siapkan IqroQu untuk si kecil</h1>
           <div className="family-actions">
             <GoogleButton id="startGoogle" onClick={signIn} />
-            <button className="btn btn-secondary" id="startTrial" onClick={() => withParentGate(() => openChildForm(null, "family-start"))}>
+            <button
+              className="btn btn-secondary"
+              id="startTrial"
+              onClick={() => withParentGate(() => openChildForm(null, "family-start"))}
+            >
               Coba dulu tanpa akun
             </button>
           </div>
@@ -146,7 +161,12 @@ export function Profiles() {
               <small>Usia {ageLabel(child.age)}</small>
             </button>
           ) : (
-            <button key="new" className="profile-card is-new" id="addChild" onClick={() => withParentGate(() => openChildForm(null, "profiles"))}>
+            <button
+              key="new"
+              className="profile-card is-new"
+              id="addChild"
+              onClick={() => withParentGate(() => openChildForm(null, "profiles"))}
+            >
               <span className="profile-plus">
                 <WorldIcon name="star" />
               </span>
@@ -231,7 +251,9 @@ export function ChildForm() {
             ))}
           </div>
         </fieldset>
-        <p className="quiet-note">Cukup nama panggilan. IqroQu tidak meminta email, foto, atau sekolah anak.</p>
+        <p className="quiet-note">
+          Cukup nama panggilan. IqroQu tidak meminta email, foto, atau sekolah anak.
+        </p>
         <div className="family-actions">
           <button className="btn btn-primary" type="submit">
             <WorldIcon name="check" /> Simpan
@@ -292,10 +314,14 @@ function ParentArea() {
             {child.name} <small>usia {ageLabel(child.age)}</small>
           </h2>
           <p>
-            {s.xp} XP · {s.streak} hari · {s.modulesDone} tahap selesai · {s.cardsSeen} kartu · {s.readingsRight} bacaan benar · {s.exams} ujian
+            {s.xp} XP · {s.streak} hari · {s.modulesDone} tahap selesai · {s.cardsSeen} kartu ·{" "}
+            {s.readingsRight} bacaan benar · {s.exams} ujian
           </p>
         </div>
-        <button className="setting-btn" onClick={() => withParentGate(() => openChildForm(child.id, "parent"))}>
+        <button
+          className="setting-btn"
+          onClick={() => withParentGate(() => openChildForm(child.id, "parent"))}
+        >
           Ubah
         </button>
       </div>
@@ -305,7 +331,11 @@ function ParentArea() {
     account,
     ...rows,
     <SettingRow key="add" title="Tambah anak" note="Satu profil untuk tiap anak.">
-      <button className="setting-btn" id="parentAddChild" onClick={() => withParentGate(() => openChildForm(null, "parent"))}>
+      <button
+        className="setting-btn"
+        id="parentAddChild"
+        onClick={() => withParentGate(() => openChildForm(null, "parent"))}
+      >
         Tambah
       </button>
     </SettingRow>,
@@ -325,7 +355,11 @@ function ParentArea() {
             <WorldIcon name="repeat" /> Ganti pemain
           </button>
         )}
-        <button className="mini-action" id="parentSettings" onClick={() => withParentGate(() => goTo("pengaturan"))}>
+        <button
+          className="mini-action"
+          id="parentSettings"
+          onClick={() => withParentGate(() => goTo("pengaturan"))}
+        >
           <WorldIcon name="settings" /> Suara &amp; reset
         </button>
         <PrivacyLink />
@@ -336,6 +370,7 @@ function ParentArea() {
 
 export function Parent() {
   if (parentUnlocked()) return <ParentArea />;
-  if (state.gate?.returnTo !== "parent") state.gate = { next: render, returnTo: "parent", question: parentGateQuestion(), wrong: false };
+  if (state.gate?.returnTo !== "parent")
+    state.gate = { next: render, returnTo: "parent", question: parentGateQuestion(), wrong: false };
   return <ParentGate />;
 }

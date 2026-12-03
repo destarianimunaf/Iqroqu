@@ -1,5 +1,11 @@
 import { AGE_GROUPS } from "../data/adventures.js";
-import { activeChild, childPickedThisLaunch, loadFamily, parentGateQuestion, parentUnlocked } from "./profiles.js";
+import {
+  activeChild,
+  childPickedThisLaunch,
+  loadFamily,
+  parentGateQuestion,
+  parentUnlocked,
+} from "./profiles.js";
 import { ageGroup, goTo } from "../lib/learning.js";
 import { state } from "../lib/state.js";
 
@@ -20,7 +26,13 @@ export function withParentGate(next) {
 
 export function openChildForm(id, returnTo) {
   const child = loadFamily().profiles.find((c) => c.id === id);
-  state.childForm = { id, returnTo, name: child?.name || "", age: child?.age || ageGroup().id, avatar: child?.avatar || 0 };
+  state.childForm = {
+    id,
+    returnTo,
+    name: child?.name || "",
+    age: child?.age || ageGroup().id,
+    avatar: child?.avatar || 0,
+  };
   goTo("child-form");
 }
 

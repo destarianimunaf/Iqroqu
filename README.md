@@ -6,26 +6,37 @@ tanpa akun, server aplikasi, framework, atau proses build.
 
 ## Menjalankan aplikasi
 
-Dari folder utama proyek:
+Butuh Node.js 22+. Dari folder utama proyek:
 
 ```sh
-python3 -m http.server 4173
+npm ci
+npm run dev       # http://localhost:8790, langsung memuat ulang saat kode diubah
+npm run build     # hasil produksi di dist/ (minify, tanpa source map)
+npm run preview   # mencoba hasil dist/ di http://localhost:8790
 ```
 
-Buka <http://localhost:4173>. Saat deploy, sertakan `index.html`, `src/`, dan
-`assets/` sekaligus. Jangan hanya mengunggah HTML-nya.
+Saat deploy, unggah isi `dist/`. Cloudflare Pages: build command `npm ci && npm run build`, output `dist`.
+
+Di build produksi, klik kanan dan shortcut inspect (F12, Ctrl/Cmd+Shift+I/J/C, Ctrl/Cmd+U) dimatikan
+lewat `src/lib/protect.js`. Ini hanya penghalang ringan: kode web tetap bisa dibuka orang yang niat,
+jadi jangan simpan rahasia di kode. Data anak dijaga `firestore.rules`.
 
 ## Peta folder
 
 ```text
-index.html                 Kerangka halaman dan urutan pemuatan skrip
-manifest.webmanifest       Nama, warna, dan ikon saat dipasang sebagai aplikasi web
-sw.js                      Cache offline (jaringan dulu, cache saat offline)
-package.json               Perintah npm: start, test, build, app:sync
+index.html                 Kerangka halaman; React dipasang di #app lewat src/main.jsx
+public/                    assets/, manifest.webmanifest, dan sw.js (cache offline), disalin apa adanya ke dist/
+package.json               Perintah npm: dev, build, preview, lint, format, test, app:sync
+vite.config.js             Build Vite (dist/, tanpa source map) dan mesin pengenal ayat untuk app
 capacitor.config.json      Konfigurasi aplikasi iOS/Android (Capacitor)
 src/
-  app.js                   Titik masuk; tabel VIEWS berisi semua layar dan tujuan tombol Kembali
-  state.js                 Progres, favorit, XP, streak, dan state permainan
+  main.jsx                 Titik masuk React
+  App.jsx                  Tabel SCREENS: nama layar → komponen di src/screens/
+  app/                     store (render/refresh), aksi navigasi, aturan tombol Kembali, notif jawaban
+  screens/                 Satu file per kelompok layar (World, Lesson, Games, Quran, Race, Family, ...)
+  components/              Bagian tampilan yang dipakai ulang (Layout, Icons, EchoPanel, WelcomeDialog, ...)
+  hooks/                   useAppVersion, useFeedback, useAudioNote
+  lib/state.js             Progres, favorit, XP, streak, dan state permainan
   config/firebase-config.js  Satu-satunya tempat config Firebase (null = tanpa login)
   family/profiles.js       Profil anak, ganti pemain, gerbang orang tua
   family/cloud.js          Login Google orang tua dan sinkron Firestore
@@ -120,7 +131,7 @@ tambahan agar progres pengguna lama tidak bergeser.
 
 ## Web, iOS, dan Android
 
-Kode yang sama dipakai untuk ketiganya. Tidak ada bundler: `npm ci && npm run build` hanya menyalin berkas aplikasi ke `dist/`, ditambah mesin pengenal ayat (`@huggingface/transformers` 4.3.2, Apache-2.0, dan ONNX Runtime Web, MIT) dari `node_modules` ke `dist/vendor/transformers/`. Versi web memuat versi yang sama dari jsDelivr. Untuk memperbarui, ganti versi di `package.json` dan `RECITER_CDN` di `src/voice/recitation.js` bersamaan.
+Kode yang sama dipakai untuk ketiganya. `npm ci && npm run build` membangun aplikasi dengan Vite ke `dist/`, ditambah mesin pengenal ayat (`@huggingface/transformers` 4.3.2, Apache-2.0, dan ONNX Runtime Web, MIT) dari `node_modules` ke `dist/vendor/transformers/`. Versi web memuat versi yang sama dari jsDelivr. Untuk memperbarui, ganti versi di `package.json` dan `RECITER_CDN` di `src/voice/recitation.js` bersamaan.
 
 | Target | Cara |
 | --- | --- |
@@ -350,7 +361,8 @@ memotong ayat, menggabung kata, atau mengganti doa dengan redaksi berbeda.
 Dengan Node.js:
 
 ```sh
-node --test tests/*.test.cjs
+npm run lint
+npm test          # Vitest + jsdom
 ```
 
 Mencakup ketersediaan aset, audio tanpa suara Arab perangkat, urutan suku kata,

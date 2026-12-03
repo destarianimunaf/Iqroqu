@@ -111,7 +111,8 @@ function ScrapbookMotion({ turn, mod }) {
         </span>
       </div>
     );
-  if (turn === "next" || turn === "prev") return <div className="scrap-fx scrap-sheet" aria-hidden="true"></div>;
+  if (turn === "next" || turn === "prev")
+    return <div className="scrap-fx scrap-sheet" aria-hidden="true"></div>;
   return null;
 }
 
@@ -176,7 +177,8 @@ export function QuranReader() {
       showAnswerFeedback(true, [], "Masyaallah! Satu surah sudah kamu tandai.");
     }
   };
-  const turnMeaning = (step) => redrawReader({ meaningIndex: Math.max(0, Math.min(meanings.length - 1, meaningIndex + step)) });
+  const turnMeaning = (step) =>
+    redrawReader({ meaningIndex: Math.max(0, Math.min(meanings.length - 1, meaningIndex + step)) });
 
   let body;
   if (showMeaning)
@@ -184,7 +186,13 @@ export function QuranReader() {
       <>
         <p className="reader-meaning">{fitting ? longest : meanings[meaningIndex]}</p>
         <div className="meaning-pager">
-          <button className="mini-action" id="meaningPrev" disabled={meaningIndex === 0} aria-label="Arti sebelumnya" onClick={() => turnMeaning(-1)}>
+          <button
+            className="mini-action"
+            id="meaningPrev"
+            disabled={meaningIndex === 0}
+            aria-label="Arti sebelumnya"
+            onClick={() => turnMeaning(-1)}
+          >
             <WorldIcon name="left" />
           </button>
           <span>
@@ -228,12 +236,21 @@ export function QuranReader() {
           Ayat <b>{index + 1}</b> / {mod.kartu.length}
         </span>
         {compact && (
-          <button className="mini-action" id="toggleMeaning" aria-pressed={readerTranslation} onClick={() => redrawReader({ translation: !readerTranslation })}>
+          <button
+            className="mini-action"
+            id="toggleMeaning"
+            aria-pressed={readerTranslation}
+            onClick={() => redrawReader({ translation: !readerTranslation })}
+          >
             <WorldIcon name="book" />
             {showMeaning ? "Ayat" : "Arti"}
           </button>
         )}
-        <button className="mini-action" id="toggleMemorize" onClick={() => redrawReader({ hidden: !readerHidden, translation: false })}>
+        <button
+          className="mini-action"
+          id="toggleMemorize"
+          onClick={() => redrawReader({ hidden: !readerHidden, translation: false })}
+        >
           <WorldIcon name={readerHidden ? "book" : "leaf"} />
           {readerHidden ? "Lihat ayat" : "Coba hafalan"}
         </button>
@@ -267,20 +284,34 @@ export function QuranReader() {
             </button>
           )}
         </div>
-        <p className="reader-source">Al-Husary · Rekaman manusia{recording?.prefixedBasmala ? " · Diawali basmalah" : ""}</p>
+        <p className="reader-source">
+          Al-Husary · Rekaman manusia{recording?.prefixedBasmala ? " · Diawali basmalah" : ""}
+        </p>
       </section>
       <div className="reader-controls">
-        <button className="btn btn-secondary" id="readerPrev" disabled={index === 0} onClick={() => goAyah(-1)}>
+        <button
+          className="btn btn-secondary"
+          id="readerPrev"
+          disabled={index === 0}
+          onClick={() => goAyah(-1)}
+        >
           <WorldIcon name="left" /> <span>Sebelumnya</span>
         </button>
         <button className="btn btn-primary" id="readerKnown" onClick={memorized}>
           <WorldIcon name={seen ? "check" : "star"} /> {seen ? "Sudah ditandai" : "Aku hafal"}
         </button>
-        <button className="btn btn-secondary" id="readerNext" disabled={index + 1 === mod.kartu.length} onClick={() => goAyah(1)}>
+        <button
+          className="btn btn-secondary"
+          id="readerNext"
+          disabled={index + 1 === mod.kartu.length}
+          onClick={() => goAyah(1)}
+        >
           <span>Berikutnya</span> <WorldIcon name="arrow" />
         </button>
       </div>
-      <p className="quiet-note">Hafalan dan makhraj tetap didampingi orang tua atau guru. Mendengar saja tidak menambah progres.</p>
+      <p className="quiet-note">
+        Hafalan dan makhraj tetap didampingi orang tua atau guru. Mendengar saja tidak menambah progres.
+      </p>
     </Screen>
   );
 }

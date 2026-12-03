@@ -16,7 +16,14 @@ import {
   stopSpeech,
 } from "../lib/audio.js";
 import { arabSizeClass } from "../lib/cards.js";
-import { beginLessonAdvance, getProgress, lessonAdvanceId, markCardSeen, scheduleGameStep, state } from "../lib/state.js";
+import {
+  beginLessonAdvance,
+  getProgress,
+  lessonAdvanceId,
+  markCardSeen,
+  scheduleGameStep,
+  state,
+} from "../lib/state.js";
 import { openEchoPanel } from "../voice/echo-panel.js";
 import { voiceTargetClip } from "../voice/recorder.js";
 
@@ -74,37 +81,61 @@ export default function Lesson() {
           flowInNext = true;
         }
         render();
-        if (isLast) requestAnimationFrame(() => document.getElementById("tileQuiz")?.focus({ preventScroll: true }));
+        if (isLast)
+          requestAnimationFrame(() => document.getElementById("tileQuiz")?.focus({ preventScroll: true }));
       },
       prefersReducedMotion() ? 0 : 1100,
     );
   };
 
-  const cardClass = ["flashcard", flowIn && "card-flow-in", advancing && "card-flow-out"].filter(Boolean).join(" ");
+  const cardClass = ["flashcard", flowIn && "card-flow-in", advancing && "card-flow-out"]
+    .filter(Boolean)
+    .join(" ");
   return (
     <Screen title={mod.judul} inlineAudioNote>
       <Mascot message={mod.tujuan} />
-      <div className="progress-dots" role="status" aria-live="polite" aria-label={`Kartu ${index + 1} dari ${mod.kartu.length}`}>
+      <div
+        className="progress-dots"
+        role="status"
+        aria-live="polite"
+        aria-label={`Kartu ${index + 1} dari ${mod.kartu.length}`}
+      >
         {mod.kartu.map((_, i) => (
-          <span key={i} className={`dot ${i === index ? "active" : prog.seen.includes(i) ? "done" : ""}`}></span>
+          <span
+            key={i}
+            className={`dot ${i === index ? "active" : prog.seen.includes(i) ? "done" : ""}`}
+          ></span>
         ))}
       </div>
       <div className={cardClass}>
         <Rich as="div" className={`arabic ${arabSizeClass(kartu.arab)}`} html={kartu.arab} />
         <Rich as="div" className="latin" html={kartu.latin} />
         <Rich as="div" className="ket" html={kartu.ket} />
-        <button className="speaker-btn" id="btnSpeak" aria-label="Dengarkan pelafalan" disabled={advancing} onClick={() => playLessonAudio(kartu.arab)}>
+        <button
+          className="speaker-btn"
+          id="btnSpeak"
+          aria-label="Dengarkan pelafalan"
+          disabled={advancing}
+          onClick={() => playLessonAudio(kartu.arab)}
+        >
           <GameIcon name="sound" />
         </button>
         <div className="audio-tools-row">
-          <button className="audio-tool-btn" id="btnSlow" disabled={advancing} onClick={() => playLessonAudio(kartu.arab, 0.42)}>
+          <button
+            className="audio-tool-btn"
+            id="btnSlow"
+            disabled={advancing}
+            onClick={() => playLessonAudio(kartu.arab, 0.42)}
+          >
             <GameIcon name="slow" /> Pelan-pelan
           </button>
           <button
             className="audio-tool-btn"
             id="btnVoice"
             disabled={advancing}
-            onClick={() => (hasExample ? showAudioNote(audioSourceDescription(kartu.arab)) : cycleArabicVoice())}
+            onClick={() =>
+              hasExample ? showAudioNote(audioSourceDescription(kartu.arab)) : cycleArabicVoice()
+            }
           >
             <GameIcon name="sound" /> {hasExample ? "Tentang suara" : "Ganti suara"}
           </button>
@@ -113,7 +144,13 @@ export default function Lesson() {
               className="audio-tool-btn voice-tool"
               id="btnEcho"
               disabled={advancing}
-              onClick={() => openEchoPanel({ text: kartu.arab, latin: kartu.latin, key: `${state.category}:${mod.id}:${index}` })}
+              onClick={() =>
+                openEchoPanel({
+                  text: kartu.arab,
+                  latin: kartu.latin,
+                  key: `${state.category}:${mod.id}:${index}`,
+                })
+              }
             >
               <WorldIcon name="mic" /> Tirukan
             </button>
@@ -123,7 +160,13 @@ export default function Lesson() {
           {audioSourceLabel(kartu.arab)}
         </div>
       </div>
-      <div className="lesson-success" id="lessonSuccess" role="status" aria-live="polite" hidden={!advancing || prefersReducedMotion()}>
+      <div
+        className="lesson-success"
+        id="lessonSuccess"
+        role="status"
+        aria-live="polite"
+        hidden={!advancing || prefersReducedMotion()}
+      >
         <SuccessScene />
         <strong>Hebat! Kamu bisa!</strong>
         <small>{isLast ? "Ayo ke arena main!" : "Lanjut petualangan, yuk!"}</small>
@@ -132,7 +175,11 @@ export default function Lesson() {
       <div className="aku-bisa-row">
         <button className="btn btn-ok" id="btnBisa" ref={bisa} disabled={advancing} onClick={iCanDoIt}>
           {advancing ? (
-            isLast ? "Hebat! Ayo main!" : "Hebat! Lanjut yuk…"
+            isLast ? (
+              "Hebat! Ayo main!"
+            ) : (
+              "Hebat! Lanjut yuk…"
+            )
           ) : (
             <>
               <GameIcon name="check" /> {prog.seen.includes(index) ? "Sudah aku pelajari" : "Aku bisa!"}
@@ -141,7 +188,12 @@ export default function Lesson() {
         </button>
       </div>
       <div className="nav-row">
-        <button className="btn btn-secondary" id="btnPrev" disabled={index === 0 || advancing} onClick={() => goCard(-1)}>
+        <button
+          className="btn btn-secondary"
+          id="btnPrev"
+          disabled={index === 0 || advancing}
+          onClick={() => goCard(-1)}
+        >
           <GameIcon name="arrowLeft" /> Sebelumnya
         </button>
         {isLast ? (

@@ -27,6 +27,16 @@ export const VIEW_RULES = {
 
 // Focused play: the bottom dock steps aside and accidental zoom is blocked.
 export const FOCUSED_VIEWS = [
-  "lesson", "gamehub", "quiz", "match", "order", "tf", "sheet",
-  "reader", "challenge", "race", "playlab", "echo",
+  "lesson",
+  "gamehub",
+  "quiz",
+  "match",
+  "order",
+  "tf",
+  "sheet",
+  "reader",
+  "challenge",
+  "race",
+  "playlab",
+  "echo",
 ];

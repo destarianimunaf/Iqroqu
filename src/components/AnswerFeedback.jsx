@@ -40,7 +40,9 @@ export default function AnswerFeedback() {
         <>
           <img src={IMG_MASCOT} alt="" draggable="false" />
           <GameIcon name={current.correct ? "star" : "heart"} />
-          <strong>{current.message || (current.correct ? "Hebat! Jawabanmu benar!" : "Belum tepat, coba lagi yuk!")}</strong>
+          <strong>
+            {current.message || (current.correct ? "Hebat! Jawabanmu benar!" : "Belum tepat, coba lagi yuk!")}
+          </strong>
         </>
       )}
     </div>

@@ -31,7 +31,11 @@ export function AdventureHeader() {
   const streak = getStreak();
   return (
     <header className="adventure-header">
-      <button className="game-logo" onClick={() => route("dashboard")} aria-label="IqroQu, kembali ke dunia bermain">
+      <button
+        className="game-logo"
+        onClick={() => route("dashboard")}
+        aria-label="IqroQu, kembali ke dunia bermain"
+      >
         <span className="logo-book">
           <WorldIcon name="book" />
         </span>
@@ -117,13 +121,23 @@ export function Pager({ id, count, size = pageSize() }) {
   const page = Math.max(0, Math.min(pages[id] || 0, total - 1));
   return (
     <div className="page-controls" aria-label="Halaman pilihan">
-      <button className="round-control" onClick={() => turnPage(id, -1)} disabled={page === 0} aria-label="Halaman sebelumnya">
+      <button
+        className="round-control"
+        onClick={() => turnPage(id, -1)}
+        disabled={page === 0}
+        aria-label="Halaman sebelumnya"
+      >
         <WorldIcon name="left" />
       </button>
       <span>
         Halaman <b>{page + 1}</b> / {total}
       </span>
-      <button className="round-control" onClick={() => turnPage(id, 1)} disabled={page + 1 >= total} aria-label="Halaman berikutnya">
+      <button
+        className="round-control"
+        onClick={() => turnPage(id, 1)}
+        disabled={page + 1 >= total}
+        aria-label="Halaman berikutnya"
+      >
         <WorldIcon name="arrow" />
       </button>
     </div>

@@ -5,7 +5,16 @@ import { APP_DATA } from "../data/lessons.js";
 export const PROGRESS_KEY = "iqro-ceria-progress-v2";
 export const MUSIC_KEY = "iqro-ceria-music";
 
-export let state = { view: "dashboard", category: null, jilidId: null, cardIndex: 0, quiz: null, match: null, order: null, tf: null };
+export let state = {
+  view: "dashboard",
+  category: null,
+  jilidId: null,
+  cardIndex: 0,
+  quiz: null,
+  match: null,
+  order: null,
+  tf: null,
+};
 export const gameStepTimers = new Set();
 export let lessonAdvancing = false;
 export let lessonAdvanceId = 0;
@@ -28,14 +37,22 @@ export function scheduleGameStep(callback, delay) {
 
 // ---------------- Progress (localStorage, tanpa akun) ----------------
 export function loadProgress() {
-  try { return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {}; }
-  catch (e) { return {}; }
+  try {
+    return JSON.parse(localStorage.getItem(PROGRESS_KEY)) || {};
+  } catch (e) {
+    return {};
+  }
 }
 export function saveProgress(p) {
-  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); }
-  catch (e) { /* localStorage tidak tersedia */ }
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(p));
+  } catch (e) {
+    /* localStorage tidak tersedia */
+  }
 }
-export function progKey(cat, modId) { return cat + ":" + modId; }
+export function progKey(cat, modId) {
+  return cat + ":" + modId;
+}
 export function getProgress(cat, modId) {
   const p = loadProgress();
   return p[progKey(cat, modId)] || { seen: [], selesai: false };
@@ -44,7 +61,10 @@ export function getResumeCardIndex(cat, modId) {
   const mod = APP_DATA[cat].modules.find((m) => m.id === modId);
   if (!mod) return 0;
   const seen = getProgress(cat, modId).seen;
-  return Math.max(0, mod.kartu.findIndex((_, i) => !seen.includes(i)));
+  return Math.max(
+    0,
+    mod.kartu.findIndex((_, i) => !seen.includes(i)),
+  );
 }
 export function markCardSeen(cat, modId, cardIdx) {
   const p = loadProgress();
@@ -73,14 +93,20 @@ export function isModuleLocked(cat, modules, index) {
 // ---------------- Favorit (tanpa akun, tersimpan di perangkat) ----------------
 export const FAVORIT_KEY = "iqro-ceria-favorit";
 export function loadFavorites() {
-  try { return JSON.parse(localStorage.getItem(FAVORIT_KEY)) || []; }
-  catch (e) { return []; }
+  try {
+    return JSON.parse(localStorage.getItem(FAVORIT_KEY)) || [];
+  } catch (e) {
+    return [];
+  }
 }
 export function saveFavorites(arr) {
-  try { localStorage.setItem(FAVORIT_KEY, JSON.stringify(arr)); }
-  catch (e) {}
+  try {
+    localStorage.setItem(FAVORIT_KEY, JSON.stringify(arr));
+  } catch (e) {}
 }
-export function isFavorite(cat, modId) { return loadFavorites().includes(cat + ":" + modId); }
+export function isFavorite(cat, modId) {
+  return loadFavorites().includes(cat + ":" + modId);
+}
 export function toggleFavorite(cat, modId) {
   const key = cat + ":" + modId;
   let favs = loadFavorites();
@@ -96,7 +122,9 @@ export function getDailyXP() {
   try {
     const daily = JSON.parse(localStorage.getItem(DAILY_XP_KEY));
     return daily && daily.date === todayStr() ? Math.max(0, Number(daily.xp) || 0) : 0;
-  } catch (e) { return 0; }
+  } catch (e) {
+    return 0;
+  }
 }
 export function getXP() {
   const v = parseInt(localStorage.getItem(XP_KEY) || "0", 10);
@@ -131,5 +159,7 @@ export function getStreak() {
   try {
     const data = JSON.parse(localStorage.getItem(STREAK_KEY) || "null") || { count: 0, last: null };
     return data.count;
-  } catch (e) { return 0; }
+  } catch (e) {
+    return 0;
+  }
 }

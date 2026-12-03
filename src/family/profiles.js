@@ -12,19 +12,33 @@ import { VOICE_BEST_KEY } from "../voice/recorder.js";
 // ke profil anak sebelumnya, lalu diganti dengan milik anak berikutnya.
 export const FAMILY_KEY = "iqroqu-family-v1";
 export const CHILD_PICKED_KEY = "iqroqu-child-picked"; // sessionStorage: ask who plays once per launch
-export const CHILD_KEYS = [PROGRESS_KEY, FAVORIT_KEY, XP_KEY, STREAK_KEY, DAILY_XP_KEY, PROFILE_KEY, CHALLENGE_KEY, VOICE_BEST_KEY];
+export const CHILD_KEYS = [
+  PROGRESS_KEY,
+  FAVORIT_KEY,
+  XP_KEY,
+  STREAK_KEY,
+  DAILY_XP_KEY,
+  PROFILE_KEY,
+  CHALLENGE_KEY,
+  VOICE_BEST_KEY,
+];
 export const CHILD_NAME_MAX = 20;
 export const PARENT_GATE_MINUTES = 10;
 
 export function loadFamily() {
   try {
     const family = JSON.parse(localStorage.getItem(FAMILY_KEY));
-    if (family && Array.isArray(family.profiles)) return { removed: [], parent: null, ownerUid: null, ...family };
-  } catch (_) { /* Rusak atau tidak tersedia: mulai keluarga baru. */ }
+    if (family && Array.isArray(family.profiles))
+      return { removed: [], parent: null, ownerUid: null, ...family };
+  } catch (_) {
+    /* Rusak atau tidak tersedia: mulai keluarga baru. */
+  }
   return { profiles: [], activeId: null, removed: [], parent: null, ownerUid: null };
 }
 export function saveFamily(family) {
-  try { localStorage.setItem(FAMILY_KEY, JSON.stringify(family)); } catch (_) {}
+  try {
+    localStorage.setItem(FAMILY_KEY, JSON.stringify(family));
+  } catch (_) {}
 }
 export function activeChild(family = loadFamily()) {
   return family.profiles.find((child) => child.id === family.activeId) || null;
@@ -57,10 +71,16 @@ export function snapshotActiveChild(family) {
 }
 
 export function cleanChildName(name) {
-  return String(name || "").replace(/\s+/g, " ").trim().slice(0, CHILD_NAME_MAX);
+  return String(name || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, CHILD_NAME_MAX);
 }
 export function escapeHtml(text) {
-  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  return String(text).replace(
+    /[&<>"']/g,
+    (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
 }
 export function newChildId() {
   return "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -72,7 +92,14 @@ export function addChild({ name, age, avatar }) {
   const first = !family.profiles.length;
   const data = first ? readChildData() : {};
   data[PROFILE_KEY] = age;
-  const child = { id: newChildId(), name: cleanChildName(name), age, avatar: Number(avatar) || 0, data, updatedAt: Date.now() };
+  const child = {
+    id: newChildId(),
+    name: cleanChildName(name),
+    age,
+    avatar: Number(avatar) || 0,
+    data,
+    updatedAt: Date.now(),
+  };
   family.profiles.push(child);
   if (first) {
     family.activeId = child.id;
@@ -86,7 +113,12 @@ export function updateChild(id, { name, age, avatar }) {
   const family = snapshotActiveChild(loadFamily());
   const child = family.profiles.find((c) => c.id === id);
   if (!child) return;
-  Object.assign(child, { name: cleanChildName(name), age, avatar: Number(avatar) || 0, updatedAt: Date.now() });
+  Object.assign(child, {
+    name: cleanChildName(name),
+    age,
+    avatar: Number(avatar) || 0,
+    updatedAt: Date.now(),
+  });
   child.data = { ...child.data, [PROFILE_KEY]: age };
   if (family.activeId === id) localStorage.setItem(PROFILE_KEY, age);
   saveFamily(family);
@@ -113,11 +145,17 @@ export function switchChild(id) {
     writeChildData(child.data);
   }
   saveFamily(family);
-  try { sessionStorage.setItem(CHILD_PICKED_KEY, id); } catch (_) {}
+  try {
+    sessionStorage.setItem(CHILD_PICKED_KEY, id);
+  } catch (_) {}
   familyChanged();
 }
 export function childPickedThisLaunch() {
-  try { return !!sessionStorage.getItem(CHILD_PICKED_KEY); } catch (_) { return false; }
+  try {
+    return !!sessionStorage.getItem(CHILD_PICKED_KEY);
+  } catch (_) {
+    return false;
+  }
 }
 
 // Profiles from two devices: the newer copy of each child wins, and a child
@@ -138,7 +176,11 @@ export function mergeFamilies(local, remote) {
 export function childStats(child) {
   const data = child.data || {};
   const parse = (key, fallback) => {
-    try { return JSON.parse(data[key]) ?? fallback; } catch (_) { return fallback; }
+    try {
+      return JSON.parse(data[key]) ?? fallback;
+    } catch (_) {
+      return fallback;
+    }
   };
   const progress = parse(PROGRESS_KEY, {});
   const voices = Object.values(parse(VOICE_BEST_KEY, {}));

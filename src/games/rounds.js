@@ -10,15 +10,10 @@ import { getProgress, isModuleLocked, scheduleGameStep, state } from "../lib/sta
 export function startOrder(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
-  const longCards = mod.kartu.some(
-    (card) => card.arab.length > 35 || card.latin.length > 30,
-  );
+  const longCards = mod.kartu.some((card) => card.arab.length > 35 || card.latin.length > 30);
   const available = gameCardIndices(mod.kartu);
   const n = Math.min(longCards ? 3 : 5, available.length);
-  const startAt =
-    available.length > n
-      ? Math.floor(Math.random() * (available.length - n + 1))
-      : 0;
+  const startAt = available.length > n ? Math.floor(Math.random() * (available.length - n + 1)) : 0;
   const correctOrder = available.slice(startAt, startAt + n);
   state.view = "order";
   state.jilidId = jilidId;
@@ -109,9 +104,7 @@ export function startMatch(jilidId) {
   const cat = APP_DATA[state.category];
   const mod = cat.modules.find((j) => j.id === jilidId);
   // Long prayers and verses need readable faces, not twelve tiny cards.
-  const longFaces = mod.kartu.some(
-    (card) => card.arab.length > 35 || card.latin.length > 60,
-  );
+  const longFaces = mod.kartu.some((card) => card.arab.length > 35 || card.latin.length > 60);
   const available = gameCardIndices(mod.kartu);
   const n = Math.min(longFaces ? 3 : 6, available.length);
   const chosen = shuffle(available).slice(0, n);
@@ -161,9 +154,7 @@ export function onMatchCardClick(pos) {
     }
     showAnswerFeedback(
       isMatch,
-      m.flipped.map((flipped) =>
-        `.match-card[data-pos="${m.cards.indexOf(flipped)}"]`,
-      ),
+      m.flipped.map((flipped) => `.match-card[data-pos="${m.cards.indexOf(flipped)}"]`),
     );
     if (isMatch) {
       // Start inside the matching tap, not after the response timer: fresh
@@ -199,8 +190,7 @@ export function continueLearning() {
   const modules = APP_DATA[state.category].modules;
   const next = modules.find(
     (mod, index) =>
-      !isModuleLocked(state.category, modules, index) &&
-      !getProgress(state.category, mod.id).selesai,
+      !isModuleLocked(state.category, modules, index) && !getProgress(state.category, mod.id).selesai,
   );
   if (next) {
     openModule(state.category, next.id);

@@ -8,7 +8,16 @@ import { IMG_MASCOT } from "../data/images.js";
 import { APP_DATA } from "../data/lessons.js";
 import { RACE_FRIENDS } from "../data/race.js";
 import { activeChild, loadFamily } from "../family/profiles.js";
-import { ageGroup, goTo, openModule, pageItems, pageSize, pendingActivity, recommendedAdventure, setPendingActivity } from "../lib/learning.js";
+import {
+  ageGroup,
+  goTo,
+  openModule,
+  pageItems,
+  pageSize,
+  pendingActivity,
+  recommendedAdventure,
+  setPendingActivity,
+} from "../lib/learning.js";
 import { showWelcome } from "../lib/intro.js";
 import { getProgress, isFavorite, isModuleLocked, state } from "../lib/state.js";
 import { QuranHome } from "./Quran.jsx";
@@ -70,7 +79,12 @@ export function Dashboard() {
                 <WorldIcon name="repeat" /> Ganti pemain
               </button>
             )}
-            <button className="intro-replay" id="welcomeReplay" aria-label="Putar ulang motion pembuka" onClick={showWelcome}>
+            <button
+              className="intro-replay"
+              id="welcomeReplay"
+              aria-label="Putar ulang motion pembuka"
+              onClick={showWelcome}
+            >
               <WorldIcon name="play" /> Intro
             </button>
           </div>
@@ -127,7 +141,11 @@ export function Dashboard() {
           </span>
         </button>
       </div>
-      <button className="continue-ticket" id="continueAdventure" onClick={() => openModule(next.category, next.module.id)}>
+      <button
+        className="continue-ticket"
+        id="continueAdventure"
+        onClick={() => openModule(next.category, next.module.id)}
+      >
         <span className="ticket-icon">
           <WorldIcon name="trail" />
         </span>
@@ -214,7 +232,9 @@ function StageStop({ category, mod, modules, localIndex }) {
   const status = locked ? "is-locked" : prog.selesai ? "is-done" : "is-open";
   return (
     <article className={`stage-stop stop-${localIndex} ${status}`}>
-      <span className="stage-caption">{locked ? "SEGERA TERBUKA" : prog.selesai ? "SUDAH HEBAT!" : "AYO, MELANGKAH"}</span>
+      <span className="stage-caption">
+        {locked ? "SEGERA TERBUKA" : prog.selesai ? "SUDAH HEBAT!" : "AYO, MELANGKAH"}
+      </span>
       <button
         className="stage-node"
         data-open-module={mod.id}
@@ -231,7 +251,12 @@ function StageStop({ category, mod, modules, localIndex }) {
       </small>
       {!locked && (
         <div className="stage-actions">
-          <button className="mini-action" data-game-module={mod.id} aria-label={`Main ${mod.judul}`} onClick={() => openGame(category, mod.id)}>
+          <button
+            className="mini-action"
+            data-game-module={mod.id}
+            aria-label={`Main ${mod.judul}`}
+            onClick={() => openGame(category, mod.id)}
+          >
             <WorldIcon name="game" /> Main
           </button>
           <FavoriteButton category={category} mod={mod} className="mini-action" />
@@ -259,7 +284,12 @@ function ModuleCard({ category, mod, meta }) {
       <div className="module-actions">
         <FavoriteButton category={category} mod={mod} className="round-control" />
         {!picking && (
-          <button className="round-control" data-game-module={mod.id} aria-label={`Main ${mod.judul}`} onClick={() => openGame(category, mod.id)}>
+          <button
+            className="round-control"
+            data-game-module={mod.id}
+            aria-label={`Main ${mod.judul}`}
+            onClick={() => openGame(category, mod.id)}
+          >
             <WorldIcon name="game" />
           </button>
         )}
@@ -290,20 +320,37 @@ export function CategoryHome() {
     <Screen title={meta.title}>
       <div className="section-intro">
         <span className="eyebrow">{eyebrow}</span>
-        <h1>{picking ? "Mau main tentang apa?" : isPath ? "Jejak hebatmu dimulai di sini" : "Buka satu cerita hari ini"}</h1>
+        <h1>
+          {picking
+            ? "Mau main tentang apa?"
+            : isPath
+              ? "Jejak hebatmu dimulai di sini"
+              : "Buka satu cerita hari ini"}
+        </h1>
         {isPath ? (
           <p>
-            {completed} dari {cat.modules.length} tahap selesai. Selesaikan kartu untuk membuka langkah berikutnya.
+            {completed} dari {cat.modules.length} tahap selesai. Selesaikan kartu untuk membuka langkah
+            berikutnya.
           </p>
         ) : (
           <Rich as="p" html={cat.heroDesc} />
         )}
       </div>
       {isPath ? (
-        <section className={`stage-island scene-${meta.scene}`} data-stops={visible.length} aria-label={`Jalur belajar ${meta.title}`}>
+        <section
+          className={`stage-island scene-${meta.scene}`}
+          data-stops={visible.length}
+          aria-label={`Jalur belajar ${meta.title}`}
+        >
           <div className="trail-line" aria-hidden="true"></div>
           {visible.map((mod, localIndex) => (
-            <StageStop key={mod.id} category={category} mod={mod} modules={cat.modules} localIndex={localIndex} />
+            <StageStop
+              key={mod.id}
+              category={category}
+              mod={mod}
+              modules={cat.modules}
+              localIndex={localIndex}
+            />
           ))}
         </section>
       ) : (
@@ -315,7 +362,9 @@ export function CategoryHome() {
       )}
       <Pager id={pageKey} count={cat.modules.length} size={size} />
       <p className="quiet-note">
-        {isPath ? "Butuh variasi? Rumah Main dan Pohon Cerita selalu terbuka." : "Progresmu tersimpan. Boleh kembali kapan saja."}
+        {isPath
+          ? "Butuh variasi? Rumah Main dan Pohon Cerita selalu terbuka."
+          : "Progresmu tersimpan. Boleh kembali kapan saja."}
       </p>
     </Screen>
   );

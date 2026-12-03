@@ -1,7 +1,15 @@
 import { render } from "../app/store.js";
 import { FIREBASE_CONFIG } from "../config/firebase-config.js";
 import { openChildForm } from "./navigation.js";
-import { FAMILY_KEY, activeChild, loadFamily, mergeFamilies, saveFamily, snapshotActiveChild, writeChildData } from "./profiles.js";
+import {
+  FAMILY_KEY,
+  activeChild,
+  loadFamily,
+  mergeFamilies,
+  saveFamily,
+  snapshotActiveChild,
+  writeChildData,
+} from "./profiles.js";
 import { goTo } from "../lib/learning.js";
 import { state } from "../lib/state.js";
 
@@ -21,7 +29,9 @@ export function cloudConfigured() {
 }
 export function loadFirebase() {
   firebaseReady ||= Promise.all(
-    ["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map((file) => import(/* @vite-ignore */ FIREBASE_SDK + file)),
+    ["firebase-app.js", "firebase-auth.js", "firebase-firestore.js"].map(
+      (file) => import(/* @vite-ignore */ FIREBASE_SDK + file),
+    ),
   )
     .then(([app, auth, store]) => {
       const firebase = app.initializeApp(FIREBASE_CONFIG);
@@ -54,12 +64,18 @@ export async function signInParent() {
       await parentSignedIn(user);
       return true;
     } catch (error) {
-      if (!["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"].includes(error?.code)) throw error;
+      if (!["auth/popup-blocked", "auth/operation-not-supported-in-this-environment"].includes(error?.code))
+        throw error;
       sessionStorage.setItem(AUTH_REDIRECT_KEY, "1");
       await auth.signInWithRedirect(session, provider);
     }
   } catch (error) {
-    setFamilySync("error", error?.code === "auth/popup-closed-by-user" ? "Login dibatalkan." : "Login Google belum berhasil. Cek internet, lalu coba lagi.");
+    setFamilySync(
+      "error",
+      error?.code === "auth/popup-closed-by-user"
+        ? "Login dibatalkan."
+        : "Login Google belum berhasil. Cek internet, lalu coba lagi.",
+    );
   }
   return false;
 }
@@ -71,7 +87,9 @@ export async function signOutParent() {
   try {
     const { auth, session } = await loadFirebase();
     await auth.signOut(session);
-  } catch (_) { /* Sudah keluar atau sedang offline. */ }
+  } catch (_) {
+    /* Sudah keluar atau sedang offline. */
+  }
   setFamilySync("idle");
 }
 
@@ -89,7 +107,14 @@ export function savedFamily(uid) {
   return { profiles: [], activeId: null, removed: [], parent: null, ownerUid: uid };
 }
 export function cloudCopy(family) {
-  const profiles = family.profiles.map(({ id, name, age, avatar, data, updatedAt }) => ({ id, name, age, avatar, data: data || {}, updatedAt }));
+  const profiles = family.profiles.map(({ id, name, age, avatar, data, updatedAt }) => ({
+    id,
+    name,
+    age,
+    avatar,
+    data: data || {},
+    updatedAt,
+  }));
   return { profiles, removed: family.removed, updatedAt: Date.now() };
 }
 

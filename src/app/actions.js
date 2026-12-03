@@ -2,7 +2,15 @@
 import { startEchoGame } from "../voice/echo-game.js";
 import { openRace } from "../games/race.js";
 import { PLAYLAB_TYPES, startPlayLab } from "../games/playlab.js";
-import { goTo, launchActivity, openModule, pages, pendingActivity, saveAge, setPendingActivity } from "../lib/learning.js";
+import {
+  goTo,
+  launchActivity,
+  openModule,
+  pages,
+  pendingActivity,
+  saveAge,
+  setPendingActivity,
+} from "../lib/learning.js";
 import { state, toggleFavorite } from "../lib/state.js";
 import { render } from "./store.js";
 import { VIEW_RULES } from "./views.js";

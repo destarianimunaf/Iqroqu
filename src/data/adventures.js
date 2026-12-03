@@ -164,10 +164,34 @@ export const AGE_GROUPS = [
   },
 ];
 export const ACTIVITY_TYPES = [
-  { id: "harakat", title: "Lampu Harakat", description: "Kelompokkan huruf ke bunyi a, i, atau u.", icon: "sun", color: "#e9bf74" },
-  { id: "different", title: "Kunang-Kunang", description: "Cari satu huruf yang harakatnya berbeda.", icon: "search", color: "#a9bf91" },
-  { id: "recall", title: "Jejak Ingatan", description: "Ingat tiga huruf, lalu susun kembali.", icon: "trail", color: "#c3add1" },
-  { id: "echo", title: "Gema Raqi", description: "Dengar Raqi, tirukan, kumpulkan stiker.", icon: "mic", color: "#d9a3b3" },
+  {
+    id: "harakat",
+    title: "Lampu Harakat",
+    description: "Kelompokkan huruf ke bunyi a, i, atau u.",
+    icon: "sun",
+    color: "#e9bf74",
+  },
+  {
+    id: "different",
+    title: "Kunang-Kunang",
+    description: "Cari satu huruf yang harakatnya berbeda.",
+    icon: "search",
+    color: "#a9bf91",
+  },
+  {
+    id: "recall",
+    title: "Jejak Ingatan",
+    description: "Ingat tiga huruf, lalu susun kembali.",
+    icon: "trail",
+    color: "#c3add1",
+  },
+  {
+    id: "echo",
+    title: "Gema Raqi",
+    description: "Dengar Raqi, tirukan, kumpulkan stiker.",
+    icon: "mic",
+    color: "#d9a3b3",
+  },
   {
     id: "race",
     title: "Lari Bintang",

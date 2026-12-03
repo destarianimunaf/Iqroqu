@@ -1,22 +1,42 @@
 /* Keep the welcome movie-like, using cached artwork and CSS rather than video. */
-.intro-orbit { display: grid; }
-.intro-orbit .world-icon { width: 68%; height: 68%; }
+.intro-orbit {
+  display: grid;
+}
+.intro-orbit .world-icon {
+  width: 68%;
+  height: 68%;
+}
 .intro-sun,
-.intro-spark { display: block; }
+.intro-spark {
+  display: block;
+}
 .intro-raqi {
   left: 50%;
   translate: -50% 0;
   transform: none;
-  animation: introRaqi 900ms 150ms both, raqiSway 3.8s 1100ms ease-in-out infinite;
+  animation:
+    introRaqi 900ms 150ms both,
+    raqiSway 3.8s 1100ms ease-in-out infinite;
 }
 .intro-orbit {
-  animation: introFeature 700ms both, introFloat 3s 1000ms ease-in-out infinite;
+  animation:
+    introFeature 700ms both,
+    introFloat 3s 1000ms ease-in-out infinite;
 }
-.orbit-arab { animation-delay: 200ms, 1200ms; }
-.orbit-pray { animation-delay: 400ms, 1400ms; }
+.orbit-arab {
+  animation-delay: 200ms, 1200ms;
+}
+.orbit-pray {
+  animation-delay: 400ms, 1400ms;
+}
 @keyframes introFloat {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-10px) rotate(4deg); }
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(4deg);
+  }
 }
 
 /* The old fixed popup's -50% translate was inherited by a full-stage overlay,
@@ -46,9 +66,13 @@
   font-size: clamp(24px, 4vw, 34px);
   color: #517149;
 }
-.lesson-success small { color: #88703e; }
+.lesson-success small {
+  color: #88703e;
+}
 .flashcard.card-flow-out,
-.flashcard.card-flow-out::after { animation-delay: 700ms; }
+.flashcard.card-flow-out::after {
+  animation-delay: 700ms;
+}
 
 /* Percentage-based artwork stays inside small result panels too. */
 .success-scene .success-raqi {
@@ -58,18 +82,36 @@
   translate: -50% 0;
   width: 78%;
   height: 84%;
-  animation: raqiCheer 760ms both, raqiSway 3s 850ms ease-in-out infinite;
+  animation:
+    raqiCheer 760ms both,
+    raqiSway 3s 850ms ease-in-out infinite;
 }
 .success-star {
   width: 25%;
   height: 25%;
   font-size: inherit;
 }
-.success-star .game-icon { width: 100%; height: 100%; }
-.star-left { left: 0; top: 37%; }
-.star-right { right: 0; top: 25%; }
-.star-top { left: 38%; top: 0; }
-.success-ripple { width: 70%; height: 12%; bottom: 0; }
+.success-star .game-icon {
+  width: 100%;
+  height: 100%;
+}
+.star-left {
+  left: 0;
+  top: 37%;
+}
+.star-right {
+  right: 0;
+  top: 25%;
+}
+.star-top {
+  left: 38%;
+  top: 0;
+}
+.success-ripple {
+  width: 70%;
+  height: 12%;
+  bottom: 0;
+}
 
 /* Centred on screen, clear of the next button at the bottom. */
 .answer-feedback {
@@ -94,19 +136,37 @@
   height: 54px;
   animation: raqiCheer 740ms both;
 }
-.answer-feedback strong { font-size: 14px; }
+.answer-feedback strong {
+  font-size: 14px;
+}
 .answer-feedback[data-result="correct"] .game-icon {
   animation: rewardPop 650ms both;
 }
-.race-result-art { animation: rewardPop 800ms both; }
+.race-result-art {
+  animation: rewardPop 800ms both;
+}
 .race-result-art > .world-icon {
-  animation: rewardPop 800ms 150ms both, raqiSway 3s 1s ease-in-out infinite;
+  animation:
+    rewardPop 800ms 150ms both,
+    raqiSway 3s 1s ease-in-out infinite;
 }
 @media (max-width: 700px) {
-  .intro-orbit { width: 62px; height: 62px; }
-  .orbit-book { top: 34%; left: 4%; }
-  .orbit-arab { top: 14%; right: 4%; }
-  .orbit-pray { bottom: 15%; right: 8%; }
+  .intro-orbit {
+    width: 62px;
+    height: 62px;
+  }
+  .orbit-book {
+    top: 34%;
+    left: 4%;
+  }
+  .orbit-arab {
+    top: 14%;
+    right: 4%;
+  }
+  .orbit-pray {
+    bottom: 15%;
+    right: 8%;
+  }
 }
 @media (max-height: 599px) and (min-width: 480px) {
   .welcome-dialog[open] {
@@ -114,24 +174,67 @@
     gap: 8px;
     max-height: calc(100dvh - 20px);
   }
-  .intro-scene { height: 74vh; min-height: 0; }
-  .intro-copy { padding: 30px 18px 12px 0; text-align: left; }
-  .intro-copy h1 { font-size: 27px; margin: 6px 0; }
-  .intro-copy p { font-size: 10px; margin: 7px 0; }
-  .intro-logo { font-size: 23px; }
-  .intro-eyebrow { font-size: 6px; margin: 6px 0; }
-  .intro-features, .intro-footnote { display: none; }
-  .intro-orbit { width: 48px; height: 48px; }
-  .orbit-book { top: 35%; left: 2%; }
-  .orbit-arab { top: 12%; right: 2%; }
-  .orbit-pray { bottom: 22%; right: 1%; }
-  .answer-feedback { padding: 5px 12px 5px 6px; }
-  .answer-feedback img { width: 32px; height: 36px; }
-  .answer-feedback strong { font-size: 11px; }
+  .intro-scene {
+    height: 74vh;
+    min-height: 0;
+  }
+  .intro-copy {
+    padding: 30px 18px 12px 0;
+    text-align: left;
+  }
+  .intro-copy h1 {
+    font-size: 27px;
+    margin: 6px 0;
+  }
+  .intro-copy p {
+    font-size: 10px;
+    margin: 7px 0;
+  }
+  .intro-logo {
+    font-size: 23px;
+  }
+  .intro-eyebrow {
+    font-size: 6px;
+    margin: 6px 0;
+  }
+  .intro-features,
+  .intro-footnote {
+    display: none;
+  }
+  .intro-orbit {
+    width: 48px;
+    height: 48px;
+  }
+  .orbit-book {
+    top: 35%;
+    left: 2%;
+  }
+  .orbit-arab {
+    top: 12%;
+    right: 2%;
+  }
+  .orbit-pray {
+    bottom: 22%;
+    right: 1%;
+  }
+  .answer-feedback {
+    padding: 5px 12px 5px 6px;
+  }
+  .answer-feedback img {
+    width: 32px;
+    height: 36px;
+  }
+  .answer-feedback strong {
+    font-size: 11px;
+  }
 }
 /* Next buttons: the arrow leans forward while idle and scatters small stars on tap. */
-.btn .icon-arrow { animation: arrow-nudge 1.6s ease-in-out infinite; }
-.btn:disabled .icon-arrow { animation: none; }
+.btn .icon-arrow {
+  animation: arrow-nudge 1.6s ease-in-out infinite;
+}
+.btn:disabled .icon-arrow {
+  animation: none;
+}
 .star-burst {
   position: fixed;
   z-index: 60;
@@ -148,18 +251,40 @@
   rotate: var(--angle);
   animation: star-spread 0.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
 }
-.star-burst span:nth-child(even) { animation-delay: 60ms; }
-.star-burst span:nth-child(3n) path { fill: #fff3c4; }
-.star-burst .world-icon { width: 100%; height: 100%; stroke: none; }
-@keyframes arrow-nudge { 50% { transform: translateX(4px); } }
+.star-burst span:nth-child(even) {
+  animation-delay: 60ms;
+}
+.star-burst span:nth-child(3n) path {
+  fill: #fff3c4;
+}
+.star-burst .world-icon {
+  width: 100%;
+  height: 100%;
+  stroke: none;
+}
+@keyframes arrow-nudge {
+  50% {
+    transform: translateX(4px);
+  }
+}
 @keyframes star-spread {
-  from { transform: translateX(0) scale(0.4) rotate(0deg); opacity: 1; }
-  70% { opacity: 1; }
-  to { transform: translateX(56px) scale(1) rotate(180deg); opacity: 0; }
+  from {
+    transform: translateX(0) scale(0.4) rotate(0deg);
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(56px) scale(1) rotate(180deg);
+    opacity: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn .icon-arrow { animation: none; }
+  .btn .icon-arrow {
+    animation: none;
+  }
   .lesson-success,
   .intro-raqi,
   .intro-orbit,
@@ -167,5 +292,7 @@
   .race-result-art,
   .race-result-art > .world-icon,
   .answer-feedback img,
-  .answer-feedback .game-icon { animation: none; }
+  .answer-feedback .game-icon {
+    animation: none;
+  }
 }

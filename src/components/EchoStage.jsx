@@ -30,7 +30,11 @@ function RecitationWords({ words }) {
           </span>
         ))}
       </p>
-      <p>{missed ? `${missed} kata yang berwarna jingga belum terdengar jelas.` : "Semua kata terdengar jelas."}</p>
+      <p>
+        {missed
+          ? `${missed} kata yang berwarna jingga belum terdengar jelas.`
+          : "Semua kata terdengar jelas."}
+      </p>
     </>
   );
 }
@@ -72,7 +76,8 @@ export default function EchoStage({ target, autoFocus = false }) {
     body = (
       <>
         <p className="echo-consent">
-          Raqi akan mendengar suaramu lewat mikrofon. Suaramu dinilai di HP ini saja, tidak dikirim dan tidak disimpan. Minta izin ayah atau bunda dulu, ya.
+          Raqi akan mendengar suaramu lewat mikrofon. Suaramu dinilai di HP ini saja, tidak dikirim dan tidak
+          disimpan. Minta izin ayah atau bunda dulu, ya.
         </p>
         <div className="echo-actions">
           <button className="btn btn-primary" onClick={session.allow}>
@@ -129,7 +134,11 @@ export default function EchoStage({ target, autoFocus = false }) {
           <WorldIcon name="search" />
         </span>
         <strong className="echo-line">Raqi sedang mendengarkan…</strong>
-        {data && <small className="echo-note">Pertama kali, Raqi mengunduh pendengar ayat (~40 MB). Berikutnya langsung.</small>}
+        {data && (
+          <small className="echo-note">
+            Pertama kali, Raqi mengunduh pendengar ayat (~40 MB). Berikutnya langsung.
+          </small>
+        )}
       </>
     );
   else if (step === "result") {
@@ -173,7 +182,9 @@ export default function EchoStage({ target, autoFocus = false }) {
             </button>
           )}
         </div>
-        <small className="echo-note">Perkiraan latihan, bukan penilaian tajwid. Makhraj tetap dicek guru.</small>
+        <small className="echo-note">
+          Perkiraan latihan, bukan penilaian tajwid. Makhraj tetap dicek guru.
+        </small>
       </>
     );
   } else if (step === "error")

@@ -6,7 +6,15 @@ import { WorldIcon } from "../components/Icons.jsx";
 import { RunnerSprite, Screen } from "../components/Layout.jsx";
 import { IMG_MASCOT } from "../data/images.js";
 import { RACE_FRIENDS, RACE_GATES } from "../data/race.js";
-import { beginRace, createRace, jumpRace, pauseRace, resumeRace, startRaceLoop, stopRaceLoop } from "../games/race.js";
+import {
+  beginRace,
+  createRace,
+  jumpRace,
+  pauseRace,
+  resumeRace,
+  startRaceLoop,
+  stopRaceLoop,
+} from "../games/race.js";
 import { speak } from "../lib/audio.js";
 import { state } from "../lib/state.js";
 
@@ -159,7 +167,10 @@ function RaceTrack({ race }) {
   };
   return (
     <Screen title="Lari Bintang">
-      <section className={`race-play ${race.phase === "paused" ? "is-paused" : ""}`} aria-label="Lomba lari tiga teman">
+      <section
+        className={`race-play ${race.phase === "paused" ? "is-paused" : ""}`}
+        aria-label="Lomba lari tiga teman"
+      >
         <div className="race-scoreboard">
           <span>
             <WorldIcon name="star" /> Huruf{" "}
@@ -167,7 +178,12 @@ function RaceTrack({ race }) {
               {race.stars} / {RACE_GATES.length}
             </b>
           </span>
-          <progress id="raceDistance" max="100" value={player.distance} aria-label="Jarak menuju garis akhir"></progress>
+          <progress
+            id="raceDistance"
+            max="100"
+            value={player.distance}
+            aria-label="Jarak menuju garis akhir"
+          ></progress>
           <button className="mini-action" id="racePause" onClick={pauseRace}>
             <WorldIcon name="pause" /> Jeda
           </button>
@@ -201,7 +217,11 @@ function RaceTrack({ race }) {
                         <i></i>
                       </span>
                     ))}
-                  <div className={`race-runner${jumping ? " is-jumping" : ""}`} id={"raceRunner" + index} style={{ "--distance": trackLeft(runner.distance) }}>
+                  <div
+                    className={`race-runner${jumping ? " is-jumping" : ""}`}
+                    id={"raceRunner" + index}
+                    style={{ "--distance": trackLeft(runner.distance) }}
+                  >
                     <span className="runner-body">
                       <RunnerSprite index={runner.friend} />
                     </span>
