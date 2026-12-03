@@ -32,7 +32,7 @@ const context = vm.createContext({
   localStorage: store(storage),
   sessionStorage: store(session),
 });
-loadApp(context);
+loadApp(context, { firebase: false });
 const run = (code) => vm.runInContext(code, context);
 
 test('first launch asks the parent to set up the family, without Firebase config', () => {
@@ -40,6 +40,21 @@ test('first launch asks the parent to set up the family, without Firebase config
   assert.equal(run('cloudConfigured()'), false);
   assert.match(node('app').innerHTML, /Coba dulu tanpa akun/);
   assert.match(node('app').innerHTML, /privacy\.html/);
+  assert.doesNotMatch(node('app').innerHTML, /Masuk dengan Google/);
+});
+
+test('with the Firebase config, first launch offers Google sign-in', () => {
+  const configured = vm.createContext({
+    Date, console, setTimeout, clearTimeout, setInterval, clearInterval, Math, JSON,
+    window: { scrollTo() {}, innerWidth: 1024, innerHeight: 768 },
+    document: { getElementById: (id) => node('configured-' + id), querySelectorAll() { return []; }, addEventListener() {} },
+    localStorage: store(new Map()),
+    sessionStorage: store(new Map()),
+  });
+  loadApp(configured);
+  assert.equal(vm.runInContext('cloudConfigured()', configured), true);
+  assert.equal(vm.runInContext('FIREBASE_CONFIG.projectId', configured), 'iqroquid');
+  assert.match(node('configured-app').innerHTML, /Masuk dengan Google/);
 });
 
 test('the first child keeps existing progress and is greeted by name', () => {
