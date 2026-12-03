@@ -125,9 +125,9 @@ tambahan agar progres pengguna lama tidak bergeser.
 
 ## Menambah layar baru
 
-1. Buat fungsi `renderNamaLayar()` di `src/screens/` dan muat berkasnya di `index.html` sebelum `src/app.js`.
-2. Tambahkan satu baris di tabel `VIEWS` (`src/app.js`): `render`, `back` (layar tujuan tombol Kembali), dan `live: true` bila layar memutar audio atau timer sehingga tidak boleh digambar ulang saat layar diputar.
-3. Buka layar dengan `goTo("nama-layar")`.
+1. Buat komponen React di `src/screens/`, misalnya `export function NamaLayar() { ... }`, dan bungkus isinya dengan `<Screen>` dari `src/components/Layout.jsx`.
+2. Daftarkan di tabel `SCREENS` (`src/App.jsx`) dan tulis layar tujuan tombol Kembali di `src/app/views.js`.
+3. Buka layar dengan `goTo("nama-layar")`. Setelah mengubah `state`, panggil `render()` (ganti layar) atau `refresh()` (gambar ulang tanpa menghentikan audio/timer) dari `src/app/store.js`.
 
 ## Web, iOS, dan Android
 
