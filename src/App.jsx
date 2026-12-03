@@ -10,7 +10,7 @@ import { useAppVersion } from "./hooks/useStore.js";
 import { updateMusicPlayback } from "./lib/audio.js";
 import { readerTranslation } from "./lib/learning.js";
 import { state } from "./lib/state.js";
-import { echoPanelTarget } from "./voice/echo-panel.js";
+import { echoPanelTarget, subscribeEchoPanel } from "./voice/echo-panel.js";
 import { CategoryHome, Dashboard, MainPage, Topics } from "./screens/World.jsx";
 import Lesson from "./screens/Lesson.jsx";
 import { Favorit, Pengaturan, Progres } from "./screens/Menu.jsx";
@@ -66,24 +66,37 @@ export default function App() {
   useEffect(() => updateMusicPlayback(), [view]);
   useEffect(() => {
     // Re-page menus and the Quran reader after rotation without interrupting a live game.
+    // While the child types or records a Tirukan attempt, the redraw waits until they finish.
     let timer;
+    let pending = false;
     let compact = window.innerHeight < 600;
+    const relayout = () => {
+      if (echoPanelTarget() || document.activeElement?.matches?.("input, textarea, select")) {
+        pending = true;
+        return;
+      }
+      pending = false;
+      const compactChanged = window.innerHeight < 600 !== compact;
+      compact = window.innerHeight < 600;
+      if (state.view === "reader") {
+        if (readerTranslation || compactChanged) redrawReader();
+      } else if (!VIEW_RULES[state.view]?.live) render();
+    };
     const onResize = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => {
-        // A phone keyboard or an open Tirukan attempt must not be interrupted by a redraw.
-        if (echoPanelTarget() || document.activeElement?.matches?.("input, textarea, select")) return;
-        const compactChanged = window.innerHeight < 600 !== compact;
-        compact = window.innerHeight < 600;
-        if (state.view === "reader") {
-          if (readerTranslation || compactChanged) redrawReader();
-        } else if (!VIEW_RULES[state.view]?.live) render();
-      }, 150);
+      timer = setTimeout(relayout, 150);
+    };
+    const retry = () => {
+      if (pending) setTimeout(relayout, 0);
     };
     window.addEventListener("resize", onResize);
+    document.addEventListener("focusout", retry);
+    const unsubscribe = subscribeEchoPanel(retry);
     return () => {
       clearTimeout(timer);
       window.removeEventListener("resize", onResize);
+      document.removeEventListener("focusout", retry);
+      unsubscribe();
     };
   }, []);
 
