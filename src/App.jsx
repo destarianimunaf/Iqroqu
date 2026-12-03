@@ -10,6 +10,7 @@ import { useAppVersion } from "./hooks/useStore.js";
 import { updateMusicPlayback } from "./lib/audio.js";
 import { readerTranslation } from "./lib/learning.js";
 import { state } from "./lib/state.js";
+import { echoPanelTarget } from "./voice/echo-panel.js";
 import { CategoryHome, Dashboard, MainPage, Topics } from "./screens/World.jsx";
 import Lesson from "./screens/Lesson.jsx";
 import { Favorit, Pengaturan, Progres } from "./screens/Menu.jsx";
@@ -70,6 +71,8 @@ export default function App() {
     const onResize = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
+        // A phone keyboard or an open Tirukan attempt must not be interrupted by a redraw.
+        if (echoPanelTarget() || document.activeElement?.matches?.("input, textarea, select")) return;
         const compactChanged = window.innerHeight < 600 !== compact;
         compact = window.innerHeight < 600;
         if (state.view === "reader") {
