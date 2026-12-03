@@ -1,13 +1,14 @@
 import { useEffect, useLayoutEffect } from "react";
 import { createPortal } from "react-dom";
-import { getRenderCount } from "./app/store.js";
-import { FOCUSED_VIEWS } from "./app/views.js";
+import { getRenderCount, render } from "./app/store.js";
+import { FOCUSED_VIEWS, VIEW_RULES } from "./app/views.js";
 import BottomNav from "./components/BottomNav.jsx";
 import MusicButton from "./components/MusicButton.jsx";
 import EchoPanel from "./components/EchoPanel.jsx";
 import WelcomeDialog from "./components/WelcomeDialog.jsx";
 import { useAppVersion } from "./hooks/useStore.js";
 import { updateMusicPlayback } from "./lib/audio.js";
+import { readerTranslation } from "./lib/learning.js";
 import { state } from "./lib/state.js";
 import { CategoryHome, Dashboard, MainPage, Topics } from "./screens/World.jsx";
 import Lesson from "./screens/Lesson.jsx";
@@ -16,7 +17,7 @@ import { GameHub, Match, Order, Quiz, Sheet, TrueFalse } from "./screens/Games.j
 import { Challenge, Exams } from "./screens/Challenges.jsx";
 import PlayLab from "./screens/PlayLab.jsx";
 import Race from "./screens/Race.jsx";
-import { QuranHome, QuranReader } from "./screens/Quran.jsx";
+import { QuranHome, QuranReader, redrawReader } from "./screens/Quran.jsx";
 import EchoGame from "./screens/EchoGame.jsx";
 import { ChildForm, FamilyStart, Parent, ParentGate, Profiles } from "./screens/Family.jsx";
 
@@ -62,6 +63,26 @@ export default function App() {
     document.documentElement.classList.toggle("game-session", FOCUSED_VIEWS.includes(view));
   }, [view]);
   useEffect(() => updateMusicPlayback(), [view]);
+  useEffect(() => {
+    // Re-page menus and the Quran reader after rotation without interrupting a live game.
+    let timer;
+    let compact = window.innerHeight < 600;
+    const onResize = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const compactChanged = window.innerHeight < 600 !== compact;
+        compact = window.innerHeight < 600;
+        if (state.view === "reader") {
+          if (readerTranslation || compactChanged) redrawReader();
+        } else if (!VIEW_RULES[state.view]?.live) render();
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+    };
+  }, []);
 
   return (
     <>

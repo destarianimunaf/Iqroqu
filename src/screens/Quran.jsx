@@ -82,8 +82,8 @@ let redrawing = false;
 // The fitted meaning page size, kept while paging the same ayah on the same screen.
 let fitted = { key: "", limit: 120 };
 
-function redrawReader(change) {
-  setReader(change);
+export function redrawReader(change) {
+  if (change) setReader(change);
   redrawing = true;
   render({ preserveSpeech: true });
 }
