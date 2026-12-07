@@ -276,6 +276,10 @@ export function showAudioNote(message) {
   setAudioNote({ message });
   audioNoteTimer = setTimeout(() => setAudioNote(null), 4500);
 }
+export function clearAudioNote() {
+  clearTimeout(audioNoteTimer);
+  if (audioNote) setAudioNote(null);
+}
 
 // ---------------- Musik latar ringan (Web Audio, tanpa file audio) ----------------
 export let musicOn = localStorage.getItem(MUSIC_KEY) !== "off";

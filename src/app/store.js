@@ -3,7 +3,7 @@
 import { stopEcho } from "../voice/echo-session.js";
 import { closeEchoPanel } from "../voice/echo-panel.js";
 import { stopRaceLoop } from "../games/race.js";
-import { stopSpeech } from "../lib/audio.js";
+import { clearAudioNote, stopSpeech } from "../lib/audio.js";
 import { gameStepTimers, resetLessonAdvance, state } from "../lib/state.js";
 import { NO_CHILD_VIEWS } from "../family/cloud.js";
 import { familyStartView } from "../family/navigation.js";
@@ -38,6 +38,8 @@ export function render({ preserveSpeech = false } = {}) {
   resetLessonAdvance();
   // In-place game redraws may keep reading; navigation uses the default stop.
   if (!preserveSpeech) stopSpeech();
+  // Notes and retry buttons belong to the screen that showed them, as in the old full redraw.
+  clearAudioNote();
   // A pending game response must not redraw a screen the player has left.
   gameStepTimers.forEach((timer) => clearTimeout(timer));
   gameStepTimers.clear();

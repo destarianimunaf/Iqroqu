@@ -22,6 +22,16 @@ describe("progress", () => {
     expect(getDailyXP()).toBe(0);
   });
 
+  test("navigation clears an audio retry left by the previous screen", async () => {
+    const { load } = await bootApp();
+    const { getAudioNote, showAudioRetry } = await load("lib/audio.js");
+    const { render } = await load("app/store.js");
+    showAudioRetry("Browser meminta satu ketukan untuk mengaktifkan suara.", () => {});
+    expect(getAudioNote()).not.toBeNull();
+    render();
+    expect(getAudioNote()).toBeNull();
+  });
+
   test("the header level changes at 100 XP", async () => {
     const { app, load, show } = await bootApp({ local: { "iqro-ceria-xp": "98", "iqroqu-family-v1": "" } });
     const { addChild } = await load("family/profiles.js");
