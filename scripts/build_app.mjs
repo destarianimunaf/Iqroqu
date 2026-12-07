@@ -3,7 +3,8 @@
 // root, plus the speech recognition runtime from node_modules (run `npm ci` first).
 import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
 
-const ENTRIES = ["index.html", "manifest.webmanifest", "sw.js", "src", "assets"];
+const ENTRIES = ["index.html", "manifest.webmanifest", "sw.js",
+  "privacy.html", "src", "assets"];
 const RUNTIME = {
   "node_modules/@huggingface/transformers/dist/transformers.min.js": "transformers.min.js",
   "node_modules/@huggingface/transformers/LICENSE": "LICENSE-transformers",

@@ -140,6 +140,33 @@ function preventGameZoom(event) {
 ["gesturestart", "gesturechange", "wheel", "keydown"].forEach((event) => {
   document.addEventListener(event, preventGameZoom, { passive: false });
 });
+// The empty band nearest the middle of the screen, clear of text and controls.
+function freeFeedbackTop(height) {
+  const viewHeight = window.innerHeight || 0;
+  const blocked = [...document.querySelectorAll(".adventure-header, .bottom-nav, #screenStage *")]
+    .filter(
+      (el) =>
+        el.matches(".adventure-header, .bottom-nav, button, a, input") ||
+        [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent.trim()),
+    )
+    .map((el) => el.getBoundingClientRect())
+    .filter((rect) => rect.width && rect.height)
+    .sort((a, b) => a.top - b.top);
+  const middle = viewHeight / 2 - height / 2;
+  let best = null;
+  let free = 0;
+  const consider = (top, bottom) => {
+    if (bottom - top < height + 16) return;
+    const y = Math.min(Math.max(middle, top + 8), bottom - height - 8);
+    if (best === null || Math.abs(y - middle) < Math.abs(best - middle)) best = y;
+  };
+  blocked.forEach((rect) => {
+    consider(free, rect.top);
+    free = Math.max(free, rect.bottom);
+  });
+  consider(free, viewHeight);
+  return best;
+}
 function showAnswerFeedback(correct, targets = [], message) {
   const scene = document.getElementById("answerFeedback");
   if (!scene) return;
@@ -149,6 +176,9 @@ function showAnswerFeedback(correct, targets = [], message) {
   // Restart the same small CSS scene even for consecutive answers in one view.
   void scene.offsetWidth;
   scene.hidden = false;
+  const top = freeFeedbackTop(scene.offsetHeight);
+  scene.classList.toggle("is-placed", top !== null);
+  scene.style.setProperty("--feedback-top", `${Math.round(top || 0)}px`);
   targets.forEach((target) => {
     if (target)
       target.classList.add(correct ? "answer-correct" : "answer-wrong");
@@ -211,7 +241,7 @@ function adventureHeader() {
   const xp = getXP();
   const streak = getStreak();
   return `<header class="adventure-header"><button class="game-logo" data-route="dashboard" aria-label="IqroQu, kembali ke dunia bermain"><span class="logo-book">${worldIcon("book")}</span><span>iqro<span>qu</span><small>DUNIA KECIL, ILMU BESAR</small></span></button>
-    <div class="player-stats"><span class="player-level">Level ${Math.floor(xp / 100) + 1}</span><div class="player-stat flame" aria-label="${streak} hari belajar berturut-turut">${worldIcon("sun")} <strong>${streak}</strong><small>hari</small></div><div class="player-stat" aria-label="${xp} XP">${worldIcon("star")} <strong>${xp}</strong><small>XP</small></div><button class="parent-control" data-route="pengaturan" aria-label="Ruang orang tua">${worldIcon("settings")}</button></div>
+    <div class="player-stats"><span class="player-level">Level ${Math.floor(xp / 100) + 1}</span><div class="player-stat flame" aria-label="${streak} hari belajar berturut-turut">${worldIcon("sun")} <strong>${streak}</strong><small>hari</small></div><div class="player-stat" aria-label="${xp} XP">${worldIcon("star")} <strong>${xp}</strong><small>XP</small></div><button class="parent-control" data-route="parent" aria-label="Ruang orang tua">${worldIcon("settings")}</button></div>
   </header>`;
 }
 function screenHeading(label, title) {

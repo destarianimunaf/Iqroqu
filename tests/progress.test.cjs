@@ -9,6 +9,7 @@ function node(id) {
   if (!nodes.has(id)) nodes.set(id, {
     innerHTML: '', dataset: {}, handlers: {},
     classList: { toggle() {}, add() {}, remove() {} },
+    style: { setProperty() {} },
     setAttribute() {}, removeAttribute() {},
     addEventListener(event, callback) { this.handlers[event] = callback; },
     querySelectorAll() { return []; },
@@ -71,6 +72,10 @@ run('state.view="dashboard"; render()');
 assert.equal(storage.get('iqro-ceria-progress-v2'), saved, 'redrawing never mutates saved progress');
 run('state.view="pengaturan"; render()');
 context.confirm = () => true;
+node('setReset').handlers.click();
+assert.equal(run('state.view'), 'gate', 'reset asks the parent gate first');
+assert.equal(storage.has('iqro-ceria-progress-v2'), true, 'nothing is reset before the gate');
+run('parentUnlockedAt = Date.now(); state.view="pengaturan"; render()');
 node('setReset').handlers.click();
 for (const key of ['iqro-ceria-progress-v2', 'iqro-ceria-xp', 'iqro-ceria-streak', 'iqro-ceria-favorit', 'iqroqu-daily-xp']) {
   assert.equal(storage.has(key), false, `reset clears ${key}`);

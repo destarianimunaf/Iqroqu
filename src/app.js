@@ -25,7 +25,12 @@ const VIEWS = {
   main: { render: renderMainPage },
   progres: { render: renderProgres },
   favorit: { render: renderFavorit },
-  pengaturan: { render: renderPengaturan },
+  pengaturan: { render: renderPengaturan, back: () => "parent" },
+  "family-start": { render: renderFamilyStart },
+  profiles: { render: renderProfiles },
+  gate: { render: renderParentGate, back: () => (state.gate.returnTo === "parent" ? "dashboard" : state.gate.returnTo) },
+  "child-form": { render: renderChildForm, back: () => state.childForm.returnTo },
+  parent: { render: renderParent, back: () => (activeChild() ? "dashboard" : "profiles") },
 };
 
 function render({ preserveSpeech = false } = {}) {
@@ -38,6 +43,8 @@ function render({ preserveSpeech = false } = {}) {
   // A pending game response must not redraw a screen the player has left.
   gameStepTimers.forEach((timer) => clearTimeout(timer));
   gameStepTimers.clear();
+  // With several children, nothing is played until this launch's player is picked.
+  if (!NO_CHILD_VIEWS.includes(state.view) && familyStartView() === "profiles") state.view = "profiles";
   root.classList.toggle("dashboard-view", state.view === "dashboard");
   root.dataset.view = state.view;
   VIEWS[state.view]?.render();
@@ -148,6 +155,8 @@ window.addEventListener?.("resize", () => {
   }, 150);
 });
 
+state.view = familyStartView();
+resumeParentSession();
 render();
 try {
   if (!sessionStorage.getItem(WELCOME_SEEN_KEY)) showWelcome();

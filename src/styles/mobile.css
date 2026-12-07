@@ -314,3 +314,28 @@
   .exam-description p { line-height: 1.3; }
   .exam-meta { margin: 6px 0; }
 }
+
+/* Readable text floor for regular phones; very short screens keep the compact sizes above. */
+@media (max-width: 699px) and (min-height: 600px) and (orientation: portrait) {
+  .eyebrow { font-size: 12px; letter-spacing: 1px; }
+  .footer-note { font-size: 11px; }
+  .topbar .brand-title { font-size: 17px !important; }
+  .back-btn { font-size: 15px; }
+  .mini-action { font-size: 14px; }
+  .family-copy .quiet-note, .child-form .quiet-note { font-size: 14px; line-height: 1.3; }
+  .age-chip { font-size: 15px; }
+  .setting-btn, .privacy-link, .family-sync { font-size: 15px; }
+  .parent-panel p, .parent-panel small, .profile-card small, .child-row h2 small { font-size: 15px; }
+  .destination-label small, .continue-ticket small, .topic-card small, .activity-copy small { font-size: 12px; }
+  .continue-ticket > span:nth-child(2) > span { font-size: 14px; }
+  .world-welcome-actions .intro-replay { font-size: 15px; }
+  .page-controls > span { font-size: 15px; }
+  .parent-panel .child-row h2 small { font-size: 15px; }
+  .bottom-nav .bn-label { font-size: 13px; }
+  .intro-eyebrow { font-size: 12px; letter-spacing: 1px; }
+  .intro-footnote, .intro-raqi-name { font-size: 13px; }
+  .intro-skip { font-size: 14px; }
+  .intro-features > span { font-size: 12px; }
+  .intro-copy p { font-size: 15px; line-height: 1.45; }
+  .intro-start { font-size: 18px; }
+}
