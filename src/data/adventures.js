@@ -1,5 +1,8 @@
+import { CATEGORY_META } from "./categories.js";
+import { IMG_CARD_IQRO } from "./images.js";
+
 // Pilihan dunia, pola belajar, dan tantangan usia. Konten tetap di lessons.js.
-const WORLD_DESTINATIONS = [
+export const WORLD_DESTINATIONS = [
   {
     id: "path",
     title: "Jejak Iqro",
@@ -62,7 +65,7 @@ const WORLD_DESTINATIONS = [
     y: 83,
   },
 ];
-const TOPIC_META = {
+export const TOPIC_META = {
   iqro: {
     title: "Huruf & Iqro",
     mode: "path",
@@ -113,7 +116,7 @@ const TOPIC_META = {
     color: "#4b8a72",
   },
 };
-const AGE_GROUPS = [
+export const AGE_GROUPS = [
   {
     id: "3-5",
     label: "3–5 tahun",
@@ -160,11 +163,35 @@ const AGE_GROUPS = [
     ],
   },
 ];
-const ACTIVITY_TYPES = [
-  { id: "harakat", title: "Lampu Harakat", description: "Kelompokkan huruf ke bunyi a, i, atau u.", icon: "sun", color: "#e9bf74" },
-  { id: "different", title: "Kunang-Kunang", description: "Cari satu huruf yang harakatnya berbeda.", icon: "search", color: "#a9bf91" },
-  { id: "recall", title: "Jejak Ingatan", description: "Ingat tiga huruf, lalu susun kembali.", icon: "trail", color: "#c3add1" },
-  { id: "echo", title: "Gema Raqi", description: "Dengar Raqi, tirukan, kumpulkan stiker.", icon: "mic", color: "#d9a3b3" },
+export const ACTIVITY_TYPES = [
+  {
+    id: "harakat",
+    title: "Lampu Harakat",
+    description: "Kelompokkan huruf ke bunyi a, i, atau u.",
+    icon: "sun",
+    color: "#e9bf74",
+  },
+  {
+    id: "different",
+    title: "Kunang-Kunang",
+    description: "Cari satu huruf yang harakatnya berbeda.",
+    icon: "search",
+    color: "#a9bf91",
+  },
+  {
+    id: "recall",
+    title: "Jejak Ingatan",
+    description: "Ingat tiga huruf, lalu susun kembali.",
+    icon: "trail",
+    color: "#c3add1",
+  },
+  {
+    id: "echo",
+    title: "Gema Raqi",
+    description: "Dengar Raqi, tirukan, kumpulkan stiker.",
+    icon: "mic",
+    color: "#d9a3b3",
+  },
   {
     id: "race",
     title: "Lari Bintang",

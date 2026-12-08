@@ -1,3 +1,5 @@
+import { resampleVoice } from "./analysis.js";
+
 // Pengenal bacaan Quran untuk ayat: model tarteel-ai whisper-tiny-ar-quran
 // (Apache-2.0) berjalan di perangkat lewat transformers.js. Suara anak tidak
 // dikirim ke server; hanya model (~40 MB) yang diunduh sekali lalu disimpan browser.
@@ -5,28 +7,28 @@
 // iOS/Android builds bundle transformers.js and the ONNX runtime in vendor/
 // (copied by scripts/build_app.mjs), so the app never downloads code at runtime.
 // The website has no vendor/ folder and loads the same pinned version from jsDelivr.
-const RECITER_VENDOR = "vendor/transformers/";
-const RECITER_CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/";
-const RECITER_MODEL = "Sharjeelbaig/whisper-tiny-ar-quran-onnx";
-const RECITATION_LIMITS = { good: 0.9, close: 0.5, sameWord: 0.7, clearWord: 0.85 };
-let reciterReady = null;
-let reciterLoaded = false;
+export const RECITER_VENDOR = "vendor/transformers/";
+export const RECITER_CDN = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/";
+export const RECITER_MODEL = "Sharjeelbaig/whisper-tiny-ar-quran-onnx";
+export const RECITATION_LIMITS = { good: 0.9, close: 0.5, sameWord: 0.7, clearWord: 0.85 };
+export let reciterReady = null;
+export let reciterLoaded = false;
 
-async function importReciterLibrary() {
+export async function importReciterLibrary() {
   const vendor = (file) => new URL(RECITER_VENDOR + file, document.baseURI).href;
   try {
-    const library = await import(vendor("transformers.min.js"));
+    const library = await import(/* @vite-ignore */ vendor("transformers.min.js"));
     library.env.backends.onnx.wasm.wasmPaths = {
       mjs: vendor("ort-wasm-simd-threaded.mjs"),
       wasm: vendor("ort-wasm-simd-threaded.wasm"),
     };
     return library;
   } catch {
-    return import(RECITER_CDN + "transformers.min.js");
+    return import(/* @vite-ignore */ RECITER_CDN + "transformers.min.js");
   }
 }
 
-function loadReciter() {
+export function loadReciter() {
   reciterReady ||= importReciterLibrary()
     .then(({ pipeline }) => {
       return pipeline("automatic-speech-recognition", RECITER_MODEL, {
@@ -44,7 +46,7 @@ function loadReciter() {
   return reciterReady;
 }
 
-async function transcribeRecitation(samples, rate) {
+export async function transcribeRecitation(samples, rate) {
   const recognize = await loadReciter();
   const result = await recognize(resampleVoice(samples, rate), {
     language: "ar",
@@ -62,7 +64,7 @@ async function transcribeRecitation(samples, rate) {
 // letters, so جاءا (they two came) is not read as جاء. Alef itself is kept: قل and قال are different words.
 // A dagger alef is sometimes written as a full alef (ٱلْعَٰلَمِينَ, العالمين) and
 // sometimes not (إِلَٰهِ, إله), so `daggerAlef: false` gives the other spelling.
-function arabicSkeleton(word, { daggerAlef = true } = {}) {
+export function arabicSkeleton(word, { daggerAlef = true } = {}) {
   return word
     .replace(/ىٰ/g, "ى")
     .replace(/\u0670/g, daggerAlef ? "ا" : "")
@@ -76,9 +78,9 @@ function arabicSkeleton(word, { daggerAlef = true } = {}) {
     .replace(/ئ/g, "ي")
     .replace(/[^\u0621-\u064A]/g, "");
 }
-const recitationWords = (text) => text.split(/\s+/).map(arabicSkeleton).filter(Boolean);
+export const recitationWords = (text) => text.split(/\s+/).map(arabicSkeleton).filter(Boolean);
 
-function wordSimilarity(a, b) {
+export function wordSimilarity(a, b) {
   if (a === b) return 1;
   const row = Array.from({ length: b.length + 1 }, (_, j) => j);
   for (let i = 1; i <= a.length; i++) {
@@ -93,23 +95,27 @@ function wordSimilarity(a, b) {
   return 1 - row[b.length] / Math.max(a.length, b.length, 1);
 }
 
-const BASMALAH = recitationWords("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ");
+export const BASMALAH = recitationWords("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ");
 
 // Aligns heard words to the ayah, so each ayah word is found or missed.
 // A basmalah printed before a surah's first ayah is optional, and a few extra
 // heard words are allowed, but reading a much longer passage is not "benar".
 // Returns { level, score, words: [{ text, ok }] } with level benar/hampir/ulang/diam.
-function matchRecitation(expected, heard) {
+export function matchRecitation(expected, heard) {
   // Standalone pause or sajdah marks (e.g. ۛ ۩) have no letters to read.
   const shown = expected
     .replace(/\uFEFF/g, "")
     .split(/\s+/)
     .filter((word) => arabicSkeleton(word));
   const target = shown.map((word) => [arabicSkeleton(word), arabicSkeleton(word, { daggerAlef: false })]);
-  const similarity = (spellings, said) => Math.max(...spellings.map((spelling) => wordSimilarity(spelling, said)));
+  const similarity = (spellings, said) =>
+    Math.max(...spellings.map((spelling) => wordSimilarity(spelling, said)));
   const said = recitationWords(heard.replace(/<\|[^|]*\|>/g, " "));
   if (!said.length) return { level: "diam", score: 0, words: shown.map((text) => ({ text, ok: false })) };
-  const optional = target.length > BASMALAH.length && BASMALAH.every((word, i) => target[i].includes(word)) ? BASMALAH.length : 0;
+  const optional =
+    target.length > BASMALAH.length && BASMALAH.every((word, i) => target[i].includes(word))
+      ? BASMALAH.length
+      : 0;
   // A printed word can be heard as two (يَٰٓأَيُّهَا is often written يا أيها), so
   // each ayah word is matched against one heard word or two heard words joined.
   const credit = (i, j, span) => {
@@ -128,7 +134,7 @@ function matchRecitation(expected, heard) {
     }
   const found = new Array(target.length).fill(0);
   let heardMatched = 0;
-  for (let i = target.length, j = said.length; i > 0 && j > 0; ) {
+  for (let i = target.length, j = said.length; i > 0 && j > 0;) {
     const span = [1, 2].find((n) => {
       const hit = credit(i, j, n);
       return hit && best[i][j] === best[i - 1][j - n] + hit;
@@ -146,8 +152,10 @@ function matchRecitation(expected, heard) {
   const extra = said.length - heardMatched;
   // A word that only roughly matches (e.g. أيها for يَٰٓأَيُّهَا, a skipped يا) is shown as missed.
   const clear = (value) => value >= RECITATION_LIMITS.clearWord;
-  let level = score >= RECITATION_LIMITS.good ? "benar" : score >= RECITATION_LIMITS.close ? "hampir" : "ulang";
-  if (level === "benar" && (extra > Math.max(1, required.length / 2) || !required.every(clear))) level = "hampir";
+  let level =
+    score >= RECITATION_LIMITS.good ? "benar" : score >= RECITATION_LIMITS.close ? "hampir" : "ulang";
+  if (level === "benar" && (extra > Math.max(1, required.length / 2) || !required.every(clear)))
+    level = "hampir";
   return {
     level,
     score: Math.round(score * 100),

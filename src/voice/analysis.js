@@ -1,17 +1,17 @@
 // Perbandingan suara anak dengan rekaman contoh. Semua dihitung di perangkat.
 // Bentuk bunyi (MFCC) dibandingkan dengan DTW, panjang bacaan dari bagian bersuara.
 // Ini perkiraan untuk menyemangati anak, bukan penilaian makhraj atau tajwid.
-const VOICE_RATE = 16000;
-const VOICE_FRAME = 400; // 25 ms
-const VOICE_HOP = 160; // 10 ms
-const VOICE_FFT = 512;
-const VOICE_MELS = 26;
-const VOICE_CEPSTRA = 12;
-const VOICE_RANGE = 1e-2; // 20 dB below the loudest band
+export const VOICE_RATE = 16000;
+export const VOICE_FRAME = 400; // 25 ms
+export const VOICE_HOP = 160; // 10 ms
+export const VOICE_FFT = 512;
+export const VOICE_MELS = 26;
+export const VOICE_CEPSTRA = 12;
+export const VOICE_RANGE = 1e-2; // 20 dB below the loudest band
 // Calibrated with scripts/calibrate_voice_check.cjs against the bundled recordings.
-const VOICE_LIMITS = { good: 5.5, close: 8, shortest: 0.5, longest: 2.2, minVoiced: 0.12 };
+export const VOICE_LIMITS = { good: 5.5, close: 8, shortest: 0.5, longest: 2.2, minVoiced: 0.12 };
 
-function resampleVoice(samples, rate) {
+export function resampleVoice(samples, rate) {
   if (rate === VOICE_RATE) return Float32Array.from(samples);
   const ratio = rate / VOICE_RATE;
   const out = new Float32Array(Math.floor(samples.length / ratio));
@@ -26,7 +26,7 @@ function resampleVoice(samples, rate) {
   return out;
 }
 
-function fftPower(frame) {
+export function fftPower(frame) {
   const re = new Float64Array(VOICE_FFT);
   const im = new Float64Array(VOICE_FFT);
   re.set(frame);
@@ -57,7 +57,7 @@ function fftPower(frame) {
   return power;
 }
 
-const melBank = (() => {
+export const melBank = (() => {
   const mel = (hz) => 2595 * Math.log10(1 + hz / 700);
   const hz = (m) => 700 * (10 ** (m / 2595) - 1);
   const low = mel(80);
@@ -67,15 +67,20 @@ const melBank = (() => {
   );
   return Array.from({ length: VOICE_MELS }, (_, m) => {
     const weights = new Float64Array(VOICE_FFT / 2 + 1);
-    for (let k = edges[m]; k < edges[m + 1]; k++) weights[k] = (k - edges[m]) / (edges[m + 1] - edges[m] || 1);
-    for (let k = edges[m + 1]; k < edges[m + 2]; k++) weights[k] = (edges[m + 2] - k) / (edges[m + 2] - edges[m + 1] || 1);
+    for (let k = edges[m]; k < edges[m + 1]; k++)
+      weights[k] = (k - edges[m]) / (edges[m + 1] - edges[m] || 1);
+    for (let k = edges[m + 1]; k < edges[m + 2]; k++)
+      weights[k] = (edges[m + 2] - k) / (edges[m + 2] - edges[m + 1] || 1);
     return weights;
   });
 })();
-const hannWindow = Float64Array.from({ length: VOICE_FRAME }, (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (VOICE_FRAME - 1)));
+export const hannWindow = Float64Array.from(
+  { length: VOICE_FRAME },
+  (_, i) => 0.5 - 0.5 * Math.cos((2 * Math.PI * i) / (VOICE_FRAME - 1)),
+);
 
 // Returns per-frame cepstra of the voiced part only, plus its duration in seconds.
-function voiceFeatures(samples, rate) {
+export function voiceFeatures(samples, rate) {
   const audio = resampleVoice(samples, rate);
   const mels = [];
   const energy = [];
@@ -89,18 +94,26 @@ function voiceFeatures(samples, rate) {
       sum += audio[start + i] * audio[start + i];
     }
     const power = fftPower(frame);
-    mels.push(melBank.map((weights) => {
-      let total = 0;
-      for (let k = 0; k < power.length; k++) total += weights[k] * power[k];
-      return total;
-    }));
+    mels.push(
+      melBank.map((weights) => {
+        let total = 0;
+        for (let k = 0; k < power.length; k++) total += weights[k] * power[k];
+        return total;
+      }),
+    );
     energy.push(10 * Math.log10(sum / VOICE_FRAME + 1e-12));
   }
   if (!mels.length) return { frames: [], seconds: 0 };
   // Background noise per band comes from the quietest tenth of the recording
   // and is subtracted, so a fan or a busy room does not look like speech.
-  const quiet = energy.map((db, i) => [db, i]).sort((x, y) => x[0] - y[0]).slice(0, Math.max(1, Math.floor(mels.length / 10)));
-  const noise = Array.from({ length: VOICE_MELS }, (_, m) => quiet.reduce((sum, [, i]) => sum + mels[i][m], 0) / quiet.length);
+  const quiet = energy
+    .map((db, i) => [db, i])
+    .sort((x, y) => x[0] - y[0])
+    .slice(0, Math.max(1, Math.floor(mels.length / 10)));
+  const noise = Array.from(
+    { length: VOICE_MELS },
+    (_, m) => quiet.reduce((sum, [, i]) => sum + mels[i][m], 0) / quiet.length,
+  );
   const floor = quiet.reduce((sum, [db]) => sum + db, 0) / quiet.length;
   const peak = Math.max(...energy);
   // Voiced: within 35 dB of the loudest frame and clearly above the room.
@@ -116,7 +129,8 @@ function voiceFeatures(samples, rate) {
     const logMel = bands.map((e, m) => Math.log(Math.max(e - 1.5 * noise[m], 0) + ceiling * VOICE_RANGE));
     const cepstra = new Float64Array(VOICE_CEPSTRA);
     for (let c = 1; c <= VOICE_CEPSTRA; c++)
-      for (let m = 0; m < VOICE_MELS; m++) cepstra[c - 1] += logMel[m] * Math.cos((Math.PI * c * (m + 0.5)) / VOICE_MELS);
+      for (let m = 0; m < VOICE_MELS; m++)
+        cepstra[c - 1] += logMel[m] * Math.cos((Math.PI * c * (m + 0.5)) / VOICE_MELS);
     return cepstra;
   });
   // Per-recording mean removal cancels microphone and room colouring.
@@ -128,7 +142,7 @@ function voiceFeatures(samples, rate) {
 }
 
 // Average frame distance along the cheapest time alignment of the two voices.
-function dtwDistance(a, b) {
+export function dtwDistance(a, b) {
   const n = a.length;
   const m = b.length;
   const band = Math.max(Math.abs(n - m), Math.ceil(Math.max(n, m) * 0.4));
@@ -159,13 +173,20 @@ function dtwDistance(a, b) {
 }
 
 // level: "benar", "hampir", "ulang", or "diam" when no voice was heard.
-function compareVoice(reference, attempt) {
+export function compareVoice(reference, attempt) {
   if (attempt.seconds < VOICE_LIMITS.minVoiced || !attempt.frames.length)
     return { level: "diam", score: 0, length: 0 };
   const distance = dtwDistance(reference.frames, attempt.frames);
   const length = attempt.seconds / Math.max(reference.seconds, 0.05);
   const score = Math.round(
-    100 * Math.max(0, Math.min(1, (VOICE_LIMITS.close * 1.5 - distance) / (VOICE_LIMITS.close * 1.5 - VOICE_LIMITS.good * 0.6))),
+    100 *
+      Math.max(
+        0,
+        Math.min(
+          1,
+          (VOICE_LIMITS.close * 1.5 - distance) / (VOICE_LIMITS.close * 1.5 - VOICE_LIMITS.good * 0.6),
+        ),
+      ),
   );
   const lengthOk = length >= VOICE_LIMITS.shortest && length <= VOICE_LIMITS.longest;
   let level = "ulang";

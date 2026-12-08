@@ -3,7 +3,7 @@
 // Your apps → SDK setup and configuration → Config. These values are public
 // identifiers, not secrets; access is limited by firestore.rules.
 // While this is null the app runs without sign-in: profiles stay on this device.
-const FIREBASE_CONFIG = {
+export const FIREBASE_CONFIG = {
   apiKey: "AIzaSyAA376dCQACSg7HeKpS3F3FRMs5taPBCS4",
   authDomain: "iqroquid.firebaseapp.com",
   projectId: "iqroquid",
