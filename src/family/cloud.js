@@ -156,9 +156,24 @@ export async function syncFamilyNow(parent) {
   if (!after && family.profiles.length && !NO_CHILD_VIEWS.includes(state.view)) goTo("profiles");
 }
 export async function parentSignedIn(user) {
+  const parent = { uid: user.uid, email: user.email || "", name: user.displayName || "" };
   setFamilySync("busy", "Menyambungkan akun…");
-  await syncFamily({ uid: user.uid, email: user.email || "", name: user.displayName || "" });
-  setFamilySync("saved", "Tersimpan di akun " + (user.email || ""));
+  try {
+    await syncFamily(parent);
+  } catch (error) {
+    // Google sign-in worked but the account copy is unreachable (offline, or
+    // Firestore not set up yet). Keep the parent on this device and sync later,
+    // unless the profiles here belong to another parent.
+    const family = loadFamily();
+    if (family.ownerUid && family.ownerUid !== parent.uid) throw error;
+    saveFamily({ ...family, parent, ownerUid: parent.uid });
+    setFamilySync(
+      "error",
+      "Masuk sebagai " + parent.email + ". Progres belum tersimpan ke akun, nanti dicoba lagi.",
+    );
+    return;
+  }
+  setFamilySync("saved", "Tersimpan di akun " + parent.email);
 }
 export async function pushFamily() {
   clearTimeout(familySyncTimer);

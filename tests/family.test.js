@@ -27,6 +27,20 @@ describe("family profiles", () => {
     expect(app.textContent).not.toMatch(/Firebase/);
   });
 
+  test("a parent stays signed in when the account copy cannot be reached", async () => {
+    const { run, load, loadFamily, saveFamily } = await family();
+    const cloud = await load("family/cloud.js");
+    // The Firebase SDK cannot load in tests, like a sync that fails after Google sign-in.
+    await run(() => cloud.parentSignedIn({ uid: "u1", email: "ortu@example.com", displayName: "Ortu" }));
+    expect(loadFamily()).toMatchObject({ ownerUid: "u1", parent: { uid: "u1", email: "ortu@example.com" } });
+    expect(cloud.familySync.state).toBe("error");
+    saveFamily({ ...loadFamily(), parent: null });
+    await expect(
+      run(() => cloud.parentSignedIn({ uid: "u2", email: "lain@example.com" })),
+    ).rejects.toBeTruthy();
+    expect(loadFamily()).toMatchObject({ ownerUid: "u1", parent: null });
+  });
+
   test("the first child keeps existing progress and is greeted by name", async () => {
     const { app, run, addChild, loadFamily, state, render, load } = await family({
       local: { "iqro-ceria-xp": "40" },
